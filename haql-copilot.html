@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>haql-copilot — reservoir what-if studio | Haql Labs</title>
+<meta name="description" content="A local-first well-surveillance studio: ask a what-if in plain language and a physics-informed reservoir model recomputes the field. Every number comes from the solver; disagreement with the finite-difference reference stays on screen.">
+<link rel="canonical" href="https://haql-lab.github.io/haql-copilot.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="haql-copilot — reservoir what-if studio">
+<meta property="og:description" content="Chat in, deterministic reservoir state out. A local-first studio where the assistant routes the question and the solver supplies every number.">
+<meta property="og:url" content="https://haql-lab.github.io/haql-copilot.html">
+<meta property="og:image" content="https://haql-lab.github.io/assets/img/copilot/studio-light.png">
+<meta property="og:image:width" content="2880">
+<meta property="og:image:height" content="1800">
+<meta property="og:image:alt" content="The haql-copilot interface: a chat transcript beside a live reservoir state panel and plan-view well map.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="haql-copilot — reservoir what-if studio">
+<meta name="twitter:description" content="Chat in, deterministic reservoir state out. Every number from the solver, every disagreement left visible.">
+<meta name="twitter:image" content="https://haql-lab.github.io/assets/img/copilot/studio-light.png">
+<meta name="theme-color" content="#0c100f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:site_name" content="Haql Labs">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "haql-copilot",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Linux",
+  "description": "A local-first reservoir what-if studio. The assistant routes the question; a physics-informed solver supplies every number.",
+  "url": "https://haql-lab.github.io/haql-copilot.html",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Haql Labs",
+    "url": "https://haql-lab.github.io/"
+  }
+}
+</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="brand" href="index.html" aria-label="Haql Labs — home">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" focusable="false"><rect width="32" height="32" rx="7" fill="#0B1B33"/><path fill="#F6F4EE" d="M6.5 8.6 L10.5 7.75 L10.5 24.25 L6.5 23.4 Z"/><path fill="#F6F4EE" d="M21.5 7.75 L25.5 8.6 L25.5 23.4 L21.5 24.25 Z"/><path d="M3.6 18.75 C 9.9 18.75, 11.4 15.6, 16 15.6 C 20.6 15.6, 22.1 12.9, 28.4 12.9" fill="none" stroke="#4F9BFF" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+      <span class="brand__word">haql<span class="brand__lab">Labs</span></span>
+    </a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <details class="menu">
+        <summary>Products</summary>
+        <div class="menu__panel">
+          <a class="menu__item" href="haql-qc.html"><b>haql-qc</b><span>Production data quality</span></a>
+          <a class="menu__item" href="haql-closeout.html"><b>haql-closeout</b><span>Month-end closeout</span></a>
+          <a class="menu__item" href="haql-45q.html"><b>haql-45q</b><span>45Q credit claims</span></a>
+          <a class="menu__item" href="haql-emission.html"><b>haql-emission</b><span>GHG &amp; EU ETS MRV</span></a>
+          <a class="menu__item" href="haql-rrc.html"><b>haql-rrc</b><span>Texas RRC Form PR</span></a>
+          <a class="menu__item" href="haql-dataroom.html"><b>haql-dataroom</b><span>A&amp;D dataroom QC</span></a>
+          <a class="menu__item" href="haql-revenue.html"><b>haql-revenue</b><span>Purchaser statements</span></a>
+          <a class="menu__item" href="haql-engine.html"><b>haql-engine</b><span>Simulation audit</span></a>
+          <a class="menu__item" href="haql-units.html"><b>haql-units</b><span>Unit conversions · MIT</span></a>
+          <a class="menu__item" href="haql-coords.html"><b>haql-coords</b><span>Wellbore math · MIT</span></a>
+          <a class="menu__all" href="index.html#tools">All ten tools →</a>
+        </div>
+      </details>
+      <a href="haql-copilot.html" aria-current="page">Copilot</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="docs/index.html">Docs</a>
+      <a href="downloads.html">Downloads</a>
+      <a class="nav__cta" href="mailto:kunleaz100@gmail.com?subject=haql-copilot%20build%20request">Request a build</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap hero__in">
+    <div class="hero__copy">
+      <p class="eyebrow">haql-copilot · Reservoir studio</p>
+      <h1>Ask the field a question. <em>Get a number back.</em></h1>
+      <p class="lede">haql-copilot is a local-first well-surveillance studio. Type a what-if in plain language and a physics-informed reservoir model recomputes the field — the assistant routes the question, the solver supplies every number. When the model and the finite-difference reference disagree, the answer says so.</p>
+      <div class="cta">
+        <a class="btn btn--p" href="mailto:kunleaz100@gmail.com?subject=haql-copilot%20build%20request">Request a build</a>
+        <a class="btn btn--s" href="#interface">See the interface</a>
+        <a class="btn btn--s" href="#limits">Read the limits</a>
+      </div>
+      <p class="reassure"><b>Offline by construction:</b> the interface, the fonts and the charts are served from your machine. No account, no cloud call, no CDN, no telemetry.</p>
+    </div>
+
+    <div class="hero__panel">
+      <div class="panel__bar"><span class="dot"></span>one what-if</div>
+      <pre class="panel__body" tabindex="0" aria-label="Example copilot session">
+<span class="c"># you</span>
+what if the injector is 800 bbl/d?
+
+<span class="c"># haql · what-if · re-ran the scenario</span>
+PINN   4800 psi inj   3930 psi prd   6.6% Sg
+ref    4801 psi inj   3840 psi prd   8.6% Sg
+       <span class="r">producer gap 90 psi · left visible</span>
+trust  best checkpoint, not last epoch</pre>
+      <p class="panel__cap">A real reply shape, not a mock-up: the card carries the PINN result and the reference side by side, names the gap, and reports trust at the best checkpoint. The assistant never types a pressure.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTERFACE ============ -->
+<section class="sec" id="interface">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="kicker"><b>01</b> The interface</p>
+        <h2>A report you can operate.</h2>
+      </div>
+      <p class="lede">The same rules as the written reports: hairline rules, tabular figures and one accent colour for measurement. Red appears only when two answers disagree.</p>
+    </div>
+
+    <div class="shots">
+      <figure class="shot">
+        <img src="assets/img/copilot/studio-light.png" alt="haql-copilot in daylight: a chat transcript on the left, live reservoir state and a plan-view well map on the right." width="2880" height="1800" loading="lazy" decoding="async">
+        <figcaption class="shot__cap">
+          <span class="shot__num">Plate 01</span>
+          <p><b>Daylight.</b> The transcript reads as a log, not a chat bubble. Each reply is a record with the numbers that produced it.</p>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/img/copilot/studio-dark.png" alt="The same haql-copilot layout in dark mode, with the paper palette re-derived for low light." width="2880" height="1800" loading="lazy" decoding="async">
+        <figcaption class="shot__cap">
+          <span class="shot__num">Plate 02</span>
+          <p><b>Low light.</b> The same tokens, re-derived. No second stylesheet, no inverted photography, no dimmed text.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT IT DOES ============ -->
+<section class="sec sec--alt" id="what">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="kicker"><b>02</b> What it does</p>
+        <h2>Language in. Deterministic state out.</h2>
+      </div>
+      <p class="lede">Most “AI copilots” generate an answer and hope it matches the model. This one separates routing from computation, then shows the computation.</p>
+    </div>
+
+    <div class="pains">
+      <article class="pain">
+        <h3>Every number is computed</h3>
+        <p>The language layer classifies intent and writes prose. It cannot emit a pressure. Simulation values arrive from the solver and are rendered with units, rates and saturation — the same numbers the engine would return to a script.</p>
+      </article>
+      <article class="pain">
+        <h3>Best checkpoint, not last epoch</h3>
+        <p>Training does not always end on its best epoch. The state panel and every what-if card report the best checkpoint, and label reduced fidelity when a budget was cut short instead of presenting the final epoch as converged.</p>
+      </article>
+      <article class="pain">
+        <h3>Disagreement stays on screen</h3>
+        <p>The what-if card puts the PINN result next to the finite-difference reference and names the gap: 90 psi on the producer, two points of saturation in the 800 bbl/d case. It does not average the two or hide the loser.</p>
+      </article>
+      <article class="pain">
+        <h3>The field is spatial</h3>
+        <p>A plan view draws the actual well configuration from the reservoir definition — injector at the low corner, producer at the high corner — so the state panel is a field, not four unattached numbers.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW ============ -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="kicker"><b>03</b> The chain</p>
+        <h2>Four steps, one of which is allowed to guess.</h2>
+      </div>
+      <p class="lede">Intention is language. Everything downstream is arithmetic, and it is reproducible on one CPU thread.</p>
+    </div>
+
+    <ol class="flow">
+      <li><b>Ask</b><span>Plain language, no query syntax: “what if the injector is 800 bbl/d?”, “run a baseline”, “what is Archie’s equation?”.</span></li>
+      <li><b>Route</b><span>The chat layer resolves intent and parses the rate. This is the only step an LLM may touch, and it can be a local model or no model at all.</span></li>
+      <li><b>Solve</b><span>The scenario runner trains a two-phase black-oil PINN — SPE-1 PVT, Corey relperm, Peaceman wells, ~17K parameters — and returns pressure, saturation and rates.</span></li>
+      <li><b>Report</b><span>The reply card states the result, the reference, the gap and the checkpoint it trusts. The live state panel updates from the same record.</span></li>
+    </ol>
+
+    <p class="fine">The solver is the same verification work behind <a href="haql-engine.html">haql-engine</a>: a from-scratch physics-informed model used as an independent cross-check, not a production simulator. <a href="docs/index.html">Read the documentation →</a></p>
+  </div>
+</section>
+
+<!-- ============ LIMITS ============ -->
+<section class="sec sec--alt" id="limits">
+  <div class="wrap wrap--narrow">
+    <p class="eyebrow">Honest limits</p>
+    <h2>What this is not.</h2>
+    <ul class="plain">
+      <li><b>Not a field simulator.</b> Two-phase, two wells, a 1×1 domain and SPE-1-class PVT. It demonstrates the interaction model on a case small enough to audit by hand. It does not replace Eclipse, OPM or CMG.</li>
+      <li><b>The well source is still hard.</b> A localized source is the weakness of uniform collocation. The 800 bbl/d case leaves a 90 psi producer gap against the finite-difference reference; the interface reports it rather than smoothing it away.</li>
+      <li><b>The model is optional.</b> With no provider configured, routing and every simulation still work; only the prose gets plainer. Local models are supported, and no key is required for the arithmetic.</li>
+      <li><b>Not the whole repository.</b> The public repo carries the simulation wrapper and the server-rendered dashboard. The chat brain, the license verifier and this React client ship in the private build. Simulation endpoints are license-gated.</li>
+      <li><b>Not a hosted demo.</b> There is no public instance to log into. The studio is installed and run on your machine, which is the point.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ GET IT ============ -->
+<section class="sec" id="get">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="kicker"><b>04</b> Availability</p>
+        <h2>Run it on your own machine.</h2>
+      </div>
+      <p class="lede">Linux x86_64 today; Windows and macOS builds on request. The package is a local server plus a static client — nothing leaves the box.</p>
+    </div>
+
+    <div class="io">
+      <div class="io__b">
+        <h4>What you get</h4>
+        <p>The studio server, the client bundle with fonts and charts included, a launcher, and a sample reservoir definition. Point it at the <code>haql-rs</code> binary and it runs on <code>127.0.0.1</code> with no Python environment to assemble.</p>
+      </div>
+      <div class="io__b">
+        <h4>What it needs</h4>
+        <p>Linux x86_64, one CPU thread, and a license for the simulation endpoints. No GPU, no cloud account, no outbound connection. The chat layer can use a local model, a hosted provider, or none at all.</p>
+      </div>
+    </div>
+
+    <div class="cta">
+      <a class="btn btn--p btn--lg" href="mailto:kunleaz100@gmail.com?subject=haql-copilot%20build%20request">Request a build</a>
+    </div>
+
+    <div class="links">
+      <div><b>Public source</b><a href="https://github.com/haql-lab/haql-copilot" rel="noopener">github.com/haql-lab/haql-copilot</a></div>
+      <div><b>Downloads</b><a href="downloads.html">Build request and hashes</a></div>
+      <div><b>Engine</b><a href="haql-engine.html">Simulation audit</a></div>
+    </div>
+
+    <p class="fine">The repository is a partial snapshot: it carries the engine wrapper, scenario runner and server-rendered dashboard, not the chat brain or this client. It is published for inspection, not as a runnable distribution.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div class="ftr__brand">
+        <a class="brand" href="index.html" aria-label="Haql Labs — home">
+          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" focusable="false"><rect width="32" height="32" rx="7" fill="#0B1B33"/><path fill="#F6F4EE" d="M6.5 8.6 L10.5 7.75 L10.5 24.25 L6.5 23.4 Z"/><path fill="#F6F4EE" d="M21.5 7.75 L25.5 8.6 L25.5 23.4 L21.5 24.25 Z"/><path d="M3.6 18.75 C 9.9 18.75, 11.4 15.6, 16 15.6 C 20.6 15.6, 22.1 12.9, 28.4 12.9" fill="none" stroke="#4F9BFF" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+          <span class="brand__word">haql<span class="brand__lab">Labs</span></span>
+        </a>
+        <p>Deterministic, offline software for oil and gas production data. Every finding cites the rule, the source row and the input hash. Findings are advisory; the judgment is yours.</p>
+      </div>
+      <div class="ftr__col">
+        <h2>Products</h2>
+        <ul>
+          <li><a href="haql-qc.html">haql-qc</a></li>
+          <li><a href="haql-closeout.html">haql-closeout</a></li>
+          <li><a href="haql-45q.html">haql-45q</a></li>
+          <li><a href="haql-emission.html">haql-emission</a></li>
+          <li><a href="haql-rrc.html">haql-rrc</a></li>
+          <li><a href="haql-dataroom.html">haql-dataroom</a></li>
+          <li><a href="haql-revenue.html">haql-revenue</a></li>
+          <li><a href="haql-engine.html">haql-engine</a></li>
+          <li><a href="haql-copilot.html">haql-copilot</a></li>
+        </ul>
+      </div>
+      <div class="ftr__col">
+        <h2>Open source</h2>
+        <ul>
+          <li><a href="haql-units.html">haql-units (MIT)</a></li>
+          <li><a href="haql-coords.html">haql-coords (MIT)</a></li>
+          <li><a href="sample-audit.json" download>Sample audit JSON</a></li>
+          <li><a href="https://github.com/haql-lab" rel="noopener">GitHub organisation</a></li>
+        </ul>
+      </div>
+      <div class="ftr__col">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="index.html#how">How it works</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="index.html#faq">Trust &amp; FAQ</a></li>
+          <li><a href="downloads.html">Downloads</a></li>
+          <li><a href="credits.html">Image credits</a></li>
+          <li><a href="mailto:kunleaz100@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftr__bottom">
+      <p>© <span id="yr">2026</span> Haql Labs · Built and maintained by an independent reservoir and production software engineer.</p>
+      <p>No cookies, no trackers, no analytics, no backend.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
