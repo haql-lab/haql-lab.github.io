@@ -304,7 +304,7 @@ geology.py ──► run_uncertainty.py ──► run_spe1.py (one process per r
             <tr><td><code>deckparse.py</code></td><td>SPE1-style deck tokenizer and parser</td></tr>
             <tr><td><code>fieldgrid.py</code></td><td>Cartesian grid, depths, volumes, transmissibilities, per-face multipliers; SPE1 and standard SPE9 static-grid assembly</td></tr>
             <tr><td><code>deckparse.py</code></td><td>Deck records, recursive <code>INCLUDE</code>, <code>COPY</code>/<code>MULTIPLY</code> array operations</td></tr>
-            <tr><td><code>deckprops.py</code></td><td>Deck <code>PVTO</code>/<code>PVDG</code>/<code>PVTW</code>/<code>SWOF</code>/<code>SGOF</code>/<code>DENSITY</code> tables for <code>PVT</code></td></tr>
+            <tr><td><code>deckprops.py</code></td><td>Deck <code>PVTO</code>/<code>PVDG</code>/<code>PVTW</code>/<code>SWOF</code>/<code>SGOF</code>/<code>DENSITY</code> tables for <code>PVT</code>; optional endpoint rescaling (<code>SWL/SWCR/SWU</code>, <code>SGL/SGCR/SGU</code>, <code>KRW/KRG/KRO</code>)</td></tr>
             <tr><td><code>blackoil_vs.py</code></td><td>Three-phase black oil with variable switching; analytic Jacobian plus retained FD oracles</td></tr>
             <tr><td><code>validate_jacobian_vs.py</code></td><td>Four-branch central-FD check of the three-phase analytic Jacobian</td></tr>
             <tr><td><code>run_spe1.py</code></td><td>Case driver, initial state, schedule, material balance, provenance</td></tr>

@@ -54,6 +54,7 @@
     <aside class="doc-side" aria-label="Deck support contents">
       <span class="doc-side__label">On this page</span>
       <a href="#changed">What changed</a>
+      <a href="#endpoint-scaling">Endpoint scaling</a>
       <a href="#why">From grid to model</a>
       <a href="#use">How to use it</a>
       <a href="#driver">What the driver does</a>
@@ -67,7 +68,7 @@
     </aside>
 
     <article class="doc-main">
-      <p class="doc-meta">Features: <code>engine/deckprops.py</code>, <code>engine/deckparse.py</code>, <code>engine/fieldgrid.py</code>, <code>engine/schedule.py</code>, <code>engine/deckmodel.py</code>, <code>engine/run_deck.py</code> · Status: model and synthetic driver shipped; full SPE9 validation open · Evidence: 15 deck/model tests, synthetic run, SPE9 model-build check</p>
+      <p class="doc-meta">Features: <code>engine/deckprops.py</code>, <code>engine/deckparse.py</code>, <code>engine/fieldgrid.py</code>, <code>engine/schedule.py</code>, <code>engine/deckmodel.py</code>, <code>engine/run_deck.py</code> · Status: model, synthetic driver and endpoint rescaling shipped; full SPE9 validation open · Evidence: 15 deck/model tests + 11 endpoint-scaling tests, synthetic run, SPE9 model-build check</p>
 
       <section id="changed">
         <h2>What changed</h2>
@@ -88,6 +89,32 @@
         <div class="doc-callout">
           <p><strong>Deck reading is broader, but still bounded.</strong> <code>deckparse.py</code> resolves recursive <code>INCLUDE</code> files relative to the including deck, detects include cycles, expands <code>N*value</code> and <code>N*</code>, and applies <code>COPY</code>/<code>MULTIPLY</code> array operations, including optional six-index I/J/K regions.</p>
         </div>
+      </section>
+
+      <section id="endpoint-scaling">
+        <h2>Endpoint rescaling</h2>
+        <p>A relative-permeability table is only as useful as its endpoints. <code>SWL</code>, <code>SWCR</code>, <code>SWU</code>, <code>SGL</code>, <code>SGCR</code>, <code>SGU</code>, <code>KRW</code>, <code>KRG</code> and <code>KRO</code> now rescale the <code>SWOF</code>/<code>SGOF</code> curves before the solver sees them. This is the lever a reservoir engineer reaches for first when matching water cut or gas breakthrough.</p>
+        <table class="doc-table">
+          <thead><tr><th>Keyword</th><th>What it moves</th></tr></thead>
+          <tbody>
+            <tr><td><code>SWL</code>, <code>SWU</code></td><td>Connate and maximum water saturation</td></tr>
+            <tr><td><code>SWCR</code></td><td>Water saturation where <code>krw</code> first becomes non-zero</td></tr>
+            <tr><td><code>SGL</code>, <code>SGU</code></td><td>Connate and maximum gas saturation</td></tr>
+            <tr><td><code>SGCR</code></td><td>Gas saturation where <code>krg</code> first becomes non-zero</td></tr>
+            <tr><td><code>KRW</code>, <code>KRG</code></td><td>Maximum water and gas relative permeability</td></tr>
+            <tr><td><code>KRO</code></td><td>Oil relative permeability at connate water</td></tr>
+          </tbody>
+        </table>
+        <p>The transform is piecewise affine: the zero segment and the mobile segment are mapped separately, so the original curve shape and the critical-saturation break survive. If a keyword is omitted, its value comes from the table. A deck with no endpoint keyword produces exactly the same tables as before, so existing results do not move.</p>
+        <pre><code>PROPS
+SWL 0.12 /  SWCR 0.20 /  SWU 0.85 /
+KRW 0.90 /  KRO 0.85 /
+SGL 0.00 /  SGCR 0.05 /  SGU 0.70 /
+KRG 0.95 /</code></pre>
+        <div class="doc-callout">
+          <p><strong>Why it is safe to use in a run:</strong> the rescaled curves are ordinary piecewise-linear tables. The analytic Jacobian differentiates the same tables, so the Newton system stays consistent. Inverted or out-of-range endpoints, zero maxima, duplicate records and overlapping connate water/gas are rejected at build time.</p>
+        </div>
+        <p><strong>What it does not do:</strong> it is not a full hysteresis model, and it does not add a <code>STONE</code> three-phase oil model. Those remain open. Evidence: 11 endpoint tests, including a finite-difference check of the analytic derivatives and a short end-to-end deck run.</p>
       </section>
 
       <section id="why">
