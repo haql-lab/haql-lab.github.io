@@ -45,6 +45,8 @@
         <span class="doc-badge doc-badge--ok">model + driver shipped</span>
         <span class="doc-badge">deck PVT/relperm</span>
         <span class="doc-badge">schedule + multi-completion wells</span>
+        <span class="doc-badge">endpoint rescaling</span>
+        <span class="doc-badge">QC report</span>
         <span class="doc-badge">synthetic end-to-end</span>
       </div>
     </div>
@@ -58,6 +60,7 @@
       <a href="#why">From grid to model</a>
       <a href="#use">How to use it</a>
       <a href="#driver">What the driver does</a>
+      <a href="#qc-report">QC report</a>
       <a href="#grid">SPE9 model and status</a>
       <a href="#check">How to check it</a>
       <a href="#limits">Limits</a>
@@ -68,7 +71,7 @@
     </aside>
 
     <article class="doc-main">
-      <p class="doc-meta">Features: <code>engine/deckprops.py</code>, <code>engine/deckparse.py</code>, <code>engine/fieldgrid.py</code>, <code>engine/schedule.py</code>, <code>engine/deckmodel.py</code>, <code>engine/run_deck.py</code> · Status: model, synthetic driver and endpoint rescaling shipped; full SPE9 validation open · Evidence: 15 deck/model tests + 11 endpoint-scaling tests, synthetic run, SPE9 model-build check</p>
+      <p class="doc-meta">Features: <code>engine/deckprops.py</code>, <code>engine/deckparse.py</code>, <code>engine/fieldgrid.py</code>, <code>engine/schedule.py</code>, <code>engine/deckmodel.py</code>, <code>engine/run_deck.py</code>, <code>engine/qc.py</code> · Status: model, synthetic driver, endpoint rescaling and QC report shipped; full SPE9 validation open · Evidence: 15 deck/model tests + 11 endpoint-scaling tests + 12 QC tests, synthetic run, SPE9 model-build check</p>
 
       <section id="changed">
         <h2>What changed</h2>
@@ -160,6 +163,23 @@ python3 run_deck.py --deck benchmark/decks/spe9/SPE9.DATA --T 30</code></pre>
         <div class="doc-callout">
           <p><strong>Supported schedule subset:</strong> <code>WELSPECS</code>, <code>COMPDAT</code> (<code>OPEN</code> only), <code>WCONPROD</code> <code>ORAT</code>/<code>RATE</code>/<code>BHP</code>, <code>WCONINJE</code> <code>RATE</code>/<code>BHP</code>, wildcard names and <code>TSTEP</code>. Group controls, shut-in events and historical controls are rejected.</p>
         </div>
+      </section>
+
+      <section id="qc-report">
+        <h2>QC report</h2>
+        <p>A completed run can write a plain-text report that a reviewer can read without opening the JSON:</p>
+        <pre><code>python3 run_deck.py --deck case.DATA --T 30 --json case.json \
+    --report case.qc.txt --report-gate 1e-6</code></pre>
+        <p>The report has five parts: conservation (oil, water and gas drift against the gate), convergence (accepted, rejected and chopped steps; Newton min/median/max; largest saturation and pressure changes; the hardest steps), warnings, final state (pressure range, free-gas cells, rates and controller settings) and one verdict.</p>
+        <table class="doc-table">
+          <thead><tr><th>Verdict</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>PASS</code></td><td>Completed, all three phases inside the gate, no warnings.</td></tr>
+            <tr><td><code>PASS WITH WARNINGS</code></td><td>Completed and inside the gate, but the run recorded a retry, a step-limit warning or another diagnostic.</td></tr>
+            <tr><td><code>FAIL</code></td><td>Truncated or failed run, missing/non-finite ledger, or a phase outside the gate.</td></tr>
+          </tbody>
+        </table>
+        <p>The default gate is <code>1e-6</code>, the published SPE1 acceptance limit. A run driven at a looser practical tolerance should set a correspondingly looser <code>--report-gate</code>; the report prints the gate it used, so the claim is never ambiguous. The file is written atomically and contains no wall-clock timestamp, so identical runs produce identical reports.</p>
       </section>
 
       <section id="grid">
