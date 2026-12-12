@@ -136,7 +136,7 @@ python3 -m unittest discover -p 'test_*.py'</code></pre>
           <li><strong>A divergence is not automatically a defect.</strong> It is evidence that two implementations disagree; the first failing cell is where to investigate.</li>
           <li><strong>The ledger is not a reserves certification.</strong> It records a decision and its residual risk; it does not validate geology, upscaling or history match.</li>
           <li><strong>The ledger hash is tamper-evident, not a signature.</strong> Use a signing process when the record must be non-repudiable.</li>
-          <li><strong>Field maps are Cartesian and cell-centred.</strong> No corner-point/EGRID geometry, flux vectors or streamlines yet.</li>
+          <li><strong>The field-map exporter is Cartesian and cell-centred.</strong> The solver accepts corner-point/EGRID geometry, but this map exporter does not yet render it; there are no flux vectors or streamlines.</li>
           <li><strong>No client field audit is claimed.</strong> The public evidence is SPE1 and the public Norne case; the first client engagement is a pilot.</li>
         </ul>
       </section>

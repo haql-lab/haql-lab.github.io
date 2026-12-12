@@ -65,7 +65,7 @@
       <hr>
       <a href="/docs/index.html">All product guides</a>
       <a href="/docs/engine/index.html">← Public guide</a>
-      <a href="/docs/engine/technical-reference.html">Technical reference</a>
+      <a href="/docs/engine/technical-reference.html">Technical Description</a>
       <a href="/haql-engine.html">Product page</a>
     </aside>
 
@@ -176,7 +176,7 @@ python3 compare_spe1.py --run fixtures/spe1_full.json</code></pre>
           <li><strong>It is not a speed record.</strong> The engine remains single-threaded Python and is slower than OPM Flow. The claim is the measured 49.0 s at the 1e-6 gate on this host, not a general throughput promise.</li>
           <li><strong>It is not a global convergence proof.</strong> Four test branches and the full SPE1 conservation run are strong evidence, not a guarantee for every possible state or deck.</li>
           <li><strong>Corners remain corners.</strong> At an exact table knot or upstream flip the derivative is one-sided. A run can still need an extra Newton iteration there.</li>
-          <li><strong>The scope is still narrow.</strong> Native runs are SPE1-only. Deck PVT/relperm tables and the standard Cartesian SPE9 static grid now load, but there is no native SPE9 schedule/time-stepping, no corner-point/EGRID, no full SCHEDULE parser and no history matching.</li>
+          <li><strong>The scope is still narrow.</strong> Native runs cover SPE1, the SPE9 deck and a corner-point/EGRID static-grid path, but the SPE9 dynamics fail the OPM comparison. There is no compositional or thermal model, no group or multi-segment wells, and no history matching.</li>
           <li><strong>One machine, one case.</strong> The timings are from the two-core reference host. Absolute times will differ elsewhere; the relative comparison and the conservation result are the reproducible parts.</li>
         </ul>
         <div class="doc-callout doc-callout--warn">
@@ -209,14 +209,14 @@ python3 compare_spe1.py --run fixtures/spe1_full.json</code></pre>
           </details>
           <details>
             <summary>Where is the engineering detail?</summary>
-            <p>The formulation and measurements are in <code>engine/README.md</code> and <code>engine/VALIDATION.md</code>. The public technical map is <a href="/docs/engine/technical-reference.html#jacobian">the technical reference</a>.</p>
+            <p>The formulation and measurements are in <code>engine/README.md</code> and <code>engine/VALIDATION.md</code>. The public technical map is <a href="/docs/engine/technical-reference.html#newton">the Technical Description</a>.</p>
           </details>
         </div>
       </section>
 
       <div class="doc-pager">
         <a href="/docs/engine/index.html">← Public guide</a>
-        <a href="/docs/engine/technical-reference.html">Technical reference →</a>
+        <a href="/docs/engine/technical-reference.html">Technical Description →</a>
       </div>
     </article>
   </div>

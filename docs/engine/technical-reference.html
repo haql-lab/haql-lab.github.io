@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Technical reference — haql-engine documentation</title>
-<meta name="description" content="Technical reference for haql-engine: equations, file structure, commands, geological uncertainty, ensemble execution, forecast aggregation, provenance and validation limits.">
+<title>Technical Description — haql-engine documentation</title>
+<meta name="description" content="Technical description of haql-engine 1.0.0: assumptions, conservation equations, PVT, relative permeability, grid discretization, well model, solution method, input scope, output, verification status and limitations.">
 <link rel="canonical" href="https://haql-lab.github.io/docs/engine/technical-reference.html">
 <meta name="theme-color" content="#0c100f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
@@ -30,7 +30,7 @@
       <a href="/docs/engine/index.html" aria-current="page">Docs</a>
       <a href="/index.html#pricing">Pricing</a>
       <a href="/downloads.html">Downloads</a>
-      <a class="nav__cta" href="mailto:kunleaz100@gmail.com?subject=Engine%20documentation%20question">Ask a question</a>
+      <a class="nav__cta" href="mailto:kunleaz100@gmail.com?subject=Engine%20Technical%20Description">Ask a question</a>
     </nav>
   </div>
 </header>
@@ -38,326 +38,387 @@
 <main id="main">
   <section class="doc-hero">
     <div class="wrap">
-      <p class="eyebrow">haql-engine · technical reference</p>
-      <h1>The technical reference for <em>engineers and reviewers.</em></h1>
-      <p class="lede">This page assumes familiarity with reservoir simulation and software. It covers the numerical method, file map, command-line options, uncertainty schema, forecast layer and validation evidence. New to the engine? Start with the <a href="/docs/engine/index.html">plain-language guide</a>.</p>
+      <p class="eyebrow">haql-engine · technical description</p>
+      <h1>Technical Description</h1>
+      <p class="lede">The implemented model: assumptions, equations, discretization, wells, solution method, input scope, output and verification status. Written for reservoir and simulation engineers who need to inspect what the code actually solves.</p>
+      <p class="doc-meta">Document TD-1.0 · Revision 2026-12-12 · Applies to haql-engine 1.0.0</p>
       <div class="doc-badges">
         <span class="doc-badge doc-badge--accent">three-phase black oil</span>
-        <span class="doc-badge">variable switching</span>
-        <span class="doc-badge">SPE1 evidence</span>
-        <span class="doc-badge doc-badge--ok">reproducible runs</span>
-        <span class="doc-badge">research-grade</span>
+        <span class="doc-badge">fully implicit</span>
+        <span class="doc-badge">FIELD units</span>
+        <span class="doc-badge">SPE9: not validated</span>
       </div>
     </div>
   </section>
 
   <div class="wrap doc-layout">
-    <aside class="doc-side" aria-label="Documentation contents">
+    <aside class="doc-side" aria-label="Technical description contents">
       <span class="doc-side__label">Contents</span>
-      <a href="#what" aria-current="page">What it is</a>
-      <a href="#quickstart">Quick start</a>
-      <a href="#architecture">Architecture</a>
-      <a href="#solve">How a run works</a>
-      <a href="#jacobian">Analytic Jacobian</a>
-      <a href="#uncertainty">Uncertainty workflow</a>
-      <a href="#faults">Fault barriers</a>
-      <a href="#forecast">Forecast layer</a>
-      <a href="#parallel">Parallel ensembles</a>
-      <a href="#evidence">Evidence</a>
-      <a href="#limits">Limits</a>
-      <a href="#files">File map</a>
-      <a href="#glossary">Glossary</a>
+      <a href="#intro" aria-current="page">1. Introduction</a>
+      <a href="#model">2. Model description</a>
+      <a href="#grid">3. Grid and discretization</a>
+      <a href="#wells">4. Wells and controls</a>
+      <a href="#solution">5. Solution method</a>
+      <a href="#input">6. Input scope</a>
+      <a href="#output">7. Output and checks</a>
+      <a href="#verification">8. Verification status</a>
+      <a href="#limits">9. Limitations</a>
+      <a href="#references">10. References</a>
+      <a href="#symbols">A. Symbols and units</a>
+      <a href="#files">B. Source map</a>
+      <a href="#glossary">C. Glossary</a>
       <hr>
-      <a href="/docs/index.html">All product guides</a>
-      <a href="/docs/engine/index.html">Public guide</a>
+      <a href="/docs/engine/reference-manual.html">Reference Manual</a>
+      <a href="/docs/engine/index.html">Plain-language guide</a>
       <a href="/haql-engine.html">Product page</a>
-      <a href="#feature-log">Feature log</a>
     </aside>
 
     <article class="doc-main">
       <div class="doc-callout">
-        <p><strong>Audience:</strong> engineers, reviewers and readers who want the equations and implementation detail. For a plain-language introduction, read the <a href="/docs/engine/index.html">public guide</a> first.</p>
+        <p><strong>Document set.</strong> This is the Technical Description. Input keywords, record formats and defaults are in the <a href="/docs/engine/reference-manual.html">Reference Manual</a>. The non-specialist introduction is the <a href="/docs/engine/index.html">plain-language guide</a>. The three documents serve different purposes and are not interchangeable.</p>
       </div>
 
-      <section id="what">
-        <h2>What this engine is</h2>
-        <p><code>haql-engine</code> is a from-scratch, correctness-first three-phase black-oil simulator written in Python and NumPy. It is built to make a reservoir result inspectable: every run writes a machine-readable record, a provenance manifest and a material-balance ledger.</p>
-        <div class="doc-grid">
-          <div class="doc-card">
-            <span class="doc-card__tag">The solver</span>
-            <h3>Physics you can check</h3>
-            <p>Oil, water, free gas and dissolved gas. Conservative TPFA fluxes, upstream mobility, Peaceman wells and Newton iteration with variable switching between <code>Sg</code> and <code>Rs</code>.</p>
-          </div>
-          <div class="doc-card">
-            <span class="doc-card__tag">The ensemble</span>
-            <h3>Uncertainty around the case</h3>
-            <p>Correlated permeability and porosity, facies, structural depth shifts and fault throws, contacts, scalar controls, and optional PVT/relperm multipliers.</p>
-          </div>
-          <div class="doc-card">
-            <span class="doc-card__tag">The evidence</span>
-            <h3>A result you can reproduce</h3>
-            <p>SPE1 comparison against OPM Flow, mass-balance gates, deterministic fixtures, run manifests, and a forecast layer that reports failed or incomplete runs instead of hiding them.</p>
-          </div>
-        </div>
-        <div class="doc-callout">
-          <p><strong>Read this first:</strong> the engine is a verification and teaching instrument, not a replacement for Eclipse, CMG or tNavigator. Native simulation currently supports SPE1-style Cartesian runs and a deliberately narrow well/schedule model. The deck reader can also load PVT/relperm tables and the standard Cartesian SPE9 static grid, but not yet the SPE9 wells or 900-day schedule.</p>
-        </div>
-      </section>
+      <section id="intro">
+        <h2>1. Introduction</h2>
 
-      <section id="quickstart">
-        <h2>Quick start</h2>
-        <p>Run the smallest useful checks first. These commands assume the engine directory is the current directory.</p>
-        <pre><code>cd engine
+        <h3 id="scope">1.1 Scope</h3>
+        <p><code>haql-engine</code> is an independent, from-scratch three-phase black-oil reservoir simulator written in Python and NumPy. It solves the conservation equations for oil, water and a gas component on a finite-volume grid using a fully implicit Newton method. The production path assembles an analytic Jacobian; dense and coloured finite-difference Jacobians remain in the source tree as independent test oracles.</p>
+        <p>This document describes the model that is implemented, not a model that is planned. Where a capability is absent or unvalidated, the text says so. The current release is a verification and teaching instrument. It is not a replacement for a commercial full-field simulator, and it does not carry a commercial support commitment.</p>
 
-# 1. Fast internal checks: Jacobian, conservation, determinism.
-python3 selftest.py
-python3 validate_jacobian_vs.py
+        <h3 id="documents">1.2 How this document relates to the others</h3>
+        <table class="doc-table">
+          <thead><tr><th>Document</th><th>Question it answers</th><th>Where it lives</th></tr></thead>
+          <tbody>
+            <tr><td>Technical Description</td><td>What equations are solved, with what assumptions and numerical method?</td><td>This page</td></tr>
+            <tr><td>Reference Manual</td><td>Which keywords are accepted, in what record format, with what defaults?</td><td><a href="/docs/engine/reference-manual.html">Reference Manual</a></td></tr>
+            <tr><td>Verification status</td><td>What has been tested against an independent reference, and what has not?</td><td><a href="#verification">Section 8</a></td></tr>
+            <tr><td>Plain-language guide</td><td>What does the tool do, in ordinary language?</td><td><a href="/docs/engine/index.html">Public guide</a></td></tr>
+          </tbody>
+        </table>
 
-# 2. One short SPE1 run.
-python3 run_spe1.py --T 30 --quiet --json /tmp/spe1_30.json
-
-# 3. A small ensemble. Use --workers only when you have CPU/RAM to spare.
-python3 run_uncertainty.py \
-  --input uncertainty_input.example.json \
-  --out /tmp/haql-ensemble \
-  --T 30 --workers 2
-
-# 4. Aggregate the ensemble into P10/P50/P90 and CSV exports.
-python3 run_forecast.py \
-  --input /tmp/haql-ensemble/forecast_input.json \
-  --json /tmp/haql-forecast.json \
-  --csv-dir /tmp/haql-forecast-csv</code></pre>
-        <p>If a command fails, read the last log under <code>/tmp/haql-ensemble/logs/</code>. A failed realization is recorded in <code>experiment.json</code>; it is not silently removed.</p>
-      </section>
-
-      <section id="architecture">
-        <h2>Architecture</h2>
-        <p>The code is deliberately split into a numerical core, a case driver and two surrounding layers: geological realizations and forecast aggregation.</p>
-        <pre><code>deckparse.py ──► fieldgrid.py ──► blackoil_vs.py ──► run_spe1.py
-     │                │                  │                 │
-     │                │                  │                 ├── provenance.py
-     │                │                  │                 └── JSON / material balance
-     │                │                  │
-     │                │                  └── PVT + relperm + wells + Newton
-     │                └── Cartesian grid, depth, transmissibility
-     └── SPE1 deck reader
-
-geology.py ──► run_uncertainty.py ──► run_spe1.py (one process per realization)
-                     │
-                     └── experiment.json + realization_summary.csv + forecast_input.json
-                                                   │
-                                                   ▼
-                                          forecast.py / run_forecast.py</code></pre>
-        <h3>Design rules</h3>
+        <h3 id="conventions">1.3 Conventions</h3>
         <ul>
-          <li><strong>No hidden state.</strong> Inputs, solver settings and source identity are hashed into a run manifest.</li>
-          <li><strong>No silent failures.</strong> A failed or incomplete realization remains in the experiment record.</li>
-          <li><strong>No fake precision.</strong> Every published number is tied to a fixture, a gate or a named limitation.</li>
-          <li><strong>No claim without a test.</strong> The regression suites are part of the product, not an afterthought.</li>
+          <li>All numerical input and output is in <strong>FIELD units</strong>: psi, ft, day, STB, Mscf, cp and md. <code>METRIC</code> and <code>LAB</code> are rejected, not converted.</li>
+          <li>Depth <code>z</code> is positive downward. Pressure is the oil-phase pressure <code>p</code> unless another phase is named.</li>
+          <li>Capillary pressures are <code>P<sub>cow</sub> = p<sub>o</sub> - p<sub>w</sub></code> and <code>P<sub>cog</sub> = p<sub>g</sub> - p<sub>o</sub></code>.</li>
+          <li>Well rates are production-positive. An injection target is stored as a negative rate.</li>
+          <li><strong>Supported</strong> means the parser accepts the feature and the regression suite exercises it. <strong>Validated</strong> means an independent reference comparison passes the project gate. A feature can be supported without being validated.</li>
         </ul>
       </section>
 
-      <section id="solve">
-        <h2>How a run works</h2>
+      <section id="model">
+        <h2>2. Model description</h2>
+
+        <h3 id="assumptions">2.1 Assumptions</h3>
+        <p>The implemented model is an isothermal, three-phase, three-component black-oil model with the following restrictions:</p>
+        <ul>
+          <li>Oil, water and gas phases are treated as immiscible at the pore scale. The gas component may dissolve in oil; vaporised oil in the gas phase is not represented.</li>
+          <li>Water is treated as a separate component. It does not dissolve in oil or gas.</li>
+          <li>One PVT region and one rock/relative-permeability region are supported. Multiple regions are rejected.</li>
+          <li>Rock porosity follows a linear compressibility model. There is no geomechanics, compaction table, hysteresis, or thermal expansion.</li>
+          <li>Flow is governed by Darcy's law on a finite-volume grid with two-point flux approximation (TPFA) and upstream phase mobility.</li>
+          <li>Wells are source/sink terms with a Peaceman well index and one shared bottom-hole pressure per well. Multi-segment wells, wellbore storage, skin and cross-flow between isolated completions are not modelled.</li>
+          <li>The discretised system conserves oil, water and the gas component to the configured tolerance; it does not guarantee that the geological model is correct.</li>
+        </ul>
+
+        <h3 id="conservation">2.2 Conservation equations</h3>
+        <p>For each active cell <code>i</code> and each component <code>c</code>, the fully implicit residual is</p>
+        <div class="doc-eq"><span class="doc-eq__no">(2.1)</span><code>R<sub>c,i</sub> = ΔM<sub>c,i</sub> / Δt + Σ<sub>j</sub> F<sub>c,ij</sub> + Q<sub>c,i</sub> = 0</code></div>
+        <p>where <code>ΔM<sub>c,i</sub> = M<sub>c,i</sub><sup>n+1</sup> - M<sub>c,i</sub><sup>n</sup></code>, <code>F<sub>c,ij</sub></code> is the net flux from cell <code>i</code> to its neighbour <code>j</code>, and <code>Q<sub>c,i</sub></code> is the well source or sink. The accumulation terms are</p>
+        <div class="doc-eq"><span class="doc-eq__no">(2.2)</span><code>M<sub>o</sub> = V φ S<sub>o</sub> / B<sub>o</sub>     M<sub>w</sub> = V φ S<sub>w</sub> / B<sub>w</sub>     M<sub>g</sub> = V φ (S<sub>g</sub> / B<sub>g</sub> + R<sub>s</sub> S<sub>o</sub> / B<sub>o</sub>)</code></div>
+        <p><code>V</code> is the bulk volume of the active cell, <code>φ = φ<sub>ref</sub>[1 + c<sub>r</sub>(p - p<sub>ref</sub>)]</code>, and <code>B<sub>o</sub></code>, <code>B<sub>w</sub></code>, <code>B<sub>g</sub></code> are the formation volume factors. The gas component is the sum of free gas and dissolved gas.</p>
+        <p>The phase fluxes use upstream mobility and exact phase-potential gravity:</p>
+        <div class="doc-eq"><span class="doc-eq__no">(2.3)</span><code>F<sub>o,ij</sub> = T<sub>ij</sub> λ<sub>o,u</sub> ΔΦ<sub>o,ij</sub>     F<sub>w,ij</sub> = T<sub>ij</sub> λ<sub>w,u</sub> ΔΦ<sub>w,ij</sub></code></div>
+        <div class="doc-eq"><span class="doc-eq__no">(2.4)</span><code>F<sub>g,ij</sub> = T<sub>ij</sub> [ λ<sub>g,u</sub> ΔΦ<sub>g,ij</sub> + R<sub>s,u</sub> λ<sub>o,u</sub> ΔΦ<sub>o,ij</sub> ]</code></div>
+        <p>The phase potentials are</p>
+        <div class="doc-eq"><span class="doc-eq__no">(2.5)</span><code>Φ<sub>o</sub> = p - γ<sub>o</sub> z     Φ<sub>w</sub> = p - P<sub>cow</sub> - γ<sub>w</sub> z     Φ<sub>g</sub> = p + P<sub>cog</sub> - γ<sub>g</sub> z</code></div>
+        <p>and the phase mobilities are</p>
+        <div class="doc-eq"><span class="doc-eq__no">(2.6)</span><code>λ<sub>o</sub> = k<sub>ro</sub> / (μ<sub>o</sub> B<sub>o</sub>)     λ<sub>w</sub> = k<sub>rw</sub> / (μ<sub>w</sub> B<sub>w</sub>)     λ<sub>g</sub> = k<sub>rg</sub> / (μ<sub>g</sub> B<sub>g</sub>)</code></div>
+        <p>The subscript <code>u</code> denotes the upstream cell for the phase potential that multiplies the mobility. For the gas-component flux, <code>R<sub>s,u</sub></code> is taken from the oil-upwind cell. The face transmissibility for a Cartesian grid is</p>
+        <div class="doc-eq"><span class="doc-eq__no">(2.7)</span><code>T<sub>ij</sub> = 0.001127 A<sub>ij</sub> / [ d<sub>i</sub> / (2 k<sub>i</sub>) + d<sub>j</sub> / (2 k<sub>j</sub>) ]</code></div>
+        <p>with <code>T</code> in rb/(cp·day·psi). Corner-point grids use the same TPFA form with geometric face overlap and explicit non-neighbour connections; see Section 3.</p>
+
+        <h3 id="pvt">2.3 PVT and rock properties</h3>
+        <p>Oil properties are read from <code>PVTO</code>. The saturated branch provides <code>R<sub>s</sub><sup>sat</sup>(p)</code>, <code>B<sub>o</sub><sup>sat</sup>(p)</code> and <code>μ<sub>o</sub><sup>sat</sup>(p)</code> by linear interpolation. For undersaturated oil, <code>B<sub>o</sub>(p,R<sub>s</sub>)</code> and <code>μ<sub>o</sub>(p,R<sub>s</sub>)</code> are bilinear in pressure and solution GOR between the tabulated <code>PVTO</code> rows. Gas properties <code>B<sub>g</sub>(p)</code> and <code>μ<sub>g</sub>(p)</code> come from <code>PVDG</code>. Water properties follow the linear <code>PVTW</code> model:</p>
+        <div class="doc-eq"><span class="doc-eq__no">(2.8)</span><code>B<sub>w</sub>(p) = B<sub>w</sub><sup>ref</sup> [1 + c<sub>w</sub>(p - p<sub>ref</sub>)]     μ<sub>w</sub>(p) = μ<sub>w</sub><sup>ref</sup></code></div>
+        <p>Phase pressure gradients are computed from the surface densities in <code>DENSITY</code>:</p>
+        <div class="doc-eq"><span class="doc-eq__no">(2.9)</span><code>γ<sub>o</sub> = [ρ<sub>o,sc</sub>(5.615) + 1000 R<sub>s</sub> ρ<sub>g,sc</sub>] / [144 B<sub>o</sub>(5.615)]
+γ<sub>g</sub> = 1000 ρ<sub>g,sc</sub> / [144 B<sub>g</sub>(5.615)]
+γ<sub>w</sub> = ρ<sub>w,sc</sub> / [144 B<sub>w</sub>]</code></div>
+        <p>with <code>γ</code> in psi/ft, surface densities in lb/ft³ and <code>R<sub>s</sub></code> in Mscf/STB. There is no vaporised-oil term and no compositional equation of state.</p>
+
+        <h3 id="relperm">2.4 Relative permeability and capillary pressure</h3>
+        <p>Water and gas relative permeabilities are piecewise-linear interpolations of <code>SWOF</code> and <code>SGOF</code>. The three-phase oil relative permeability uses the Baker correlation with <code>S<sub>o</sub> = 1 - S<sub>w</sub> - S<sub>g</sub></code> and <code>S<sub>wc</sub> = SWOF(1,1)</code>:</p>
+        <div class="doc-eq"><span class="doc-eq__no">(2.10)</span><code>k<sub>ro</sub> = [ S<sub>g</sub> k<sub>rog</sub>(S<sub>o</sub>) + (S<sub>w</sub> - S<sub>wc</sub>) k<sub>row</sub>(S<sub>o</sub>) ] / [ S<sub>g</sub> + S<sub>w</sub> - S<sub>wc</sub> ]</code></div>
+        <p>When the denominator is at or below <code>1e-5</code>, the implementation uses the continuous limit <code>0.5[k<sub>row</sub>(S<sub>o</sub>) + k<sub>rog</sub>(S<sub>o</sub>)]</code>. Capillary pressures <code>P<sub>cow</sub>(S<sub>w</sub>)</code> and <code>P<sub>cog</sub>(S<sub>g</sub>)</code> are read from the fourth column of <code>SWOF</code> and <code>SGOF</code>. The code uses one-sided subgradients at table knots and at upwind flips; the flux is continuous at a flip, so this is the standard Newton linearisation.</p>
+        <p>Optional endpoint keywords <code>SWL</code>, <code>SWCR</code>, <code>SWU</code>, <code>SGL</code>, <code>SGCR</code>, <code>SGU</code>, <code>KRW</code>, <code>KRG</code> and <code>KRO</code> rescale the tabulated curves before the solver sees them. There is no hysteresis and no three-phase capillary model beyond the two two-phase curves.</p>
+
+        <h3 id="initial">2.5 Initial conditions</h3>
+        <p>Initial pressure is hydrostatic from an <code>EQUIL</code> datum pressure and datum depth. The water-oil contact (OWC) and, where present, the gas-oil contact are used to select the pressure leg. A gas cap inside the grid is not supported. <code>RSVD</code> supplies the initial solution GOR as a function of depth.</p>
+        <p>When <code>SWOF</code> carries a nonzero <code>P<sub>cow</sub></code> column, the initial water saturation is the inverse of the capillary-equilibrium relation <code>P<sub>cow</sub>(S<sub>w</sub>) = p<sub>o</sub> - p<sub>w</sub></code>. Above the table's maximum capillary pressure the cell is at connate water; below the minimum it is at the table's maximum water saturation. That maximum is a relative-permeability endpoint, not a hard <code>S<sub>w</sub> = 1</code> bound: the water leg can retain residual oil. With no capillary column the contact is sharp and uses the same <code>SWOF</code> endpoint.</p>
+        <p>If <code>EQUIL</code> is absent, the builder does not silently fall back to a uniform pressure. A deck without a supported initial-state description is rejected.</p>
+
+        <h3 id="aquifers">2.6 Analytic aquifers</h3>
+        <p>One <code>AQUFETP</code> record per aquifer, connected through a single-cell <code>AQUANCON</code>, is supported. The tank capacity is <code>C = V<sub>0</sub> c<sub>t</sub></code> in STB/psi, and the tank pressure is <code>p<sub>a</sub> = p<sub>0</sub> - W<sub>e</sub>/C</code>. The semi-implicit influx is</p>
+        <div class="doc-eq"><span class="doc-eq__no">(2.11)</span><code>q = PI<sub>eff</sub> (p<sub>a</sub><sup>old</sup> - p<sub>conn</sub>)     PI<sub>eff</sub> = PI / (1 + PI Δt / C)</code></div>
+        <p>The source enters the water equation as <code>q B<sub>w</sub></code>. The tank is updated only after an accepted step, so a rejected step cannot change aquifer state. Carter-Tracy, constant-flux, constant-head, multi-cell and tabulated aquifers are not supported.</p>
+      </section>
+
+      <section id="grid">
+        <h2>3. Grid and discretization</h2>
+
+        <h3 id="grid-types">3.1 Grid types</h3>
+        <p>Two static-grid paths are implemented:</p>
+        <ul>
+          <li><strong>Cartesian.</strong> <code>DX</code>, <code>DY</code>, <code>DZ</code>, <code>TOPS</code> and <code>DIMENS</code>. Cell volumes are <code>DX·DY·DZ/5.615</code> rb. Layer depths are built from <code>TOPS</code> and the layer thicknesses.</li>
+          <li><strong>Corner-point.</strong> <code>COORD</code>, <code>ZCORN</code>, <code>ACTNUM</code>, <code>FAULTS</code> and <code>MULTFLT</code>, or a binary <code>EGRID</code> supplied with <code>--egrid</code>. The builder activates cells, constructs conforming faces and explicit non-neighbour connections, and maps global to active indices.</li>
+        </ul>
+        <p>There is no local grid refinement, no radial grid, no dual-porosity/dual-permeability model, and no automatic grid upscaling. A fault is represented by a transmissibility multiplier on the affected face; it is not a juxtaposition, shale-gouge or capillary-seal calculation.</p>
+
+        <h3 id="tpfa">3.2 Two-point flux approximation</h3>
+        <p>The flux across a face depends only on the two adjacent cell potentials. This is accurate for orthogonal, smoothly varying grids and is the same discretisation used by the Cartesian and corner-point paths. On a corner-point grid, face overlap and non-neighbour connections are computed geometrically before the TPFA transmissibility is formed.</p>
+        <p>Structured and unstructured faces can share a cell repeatedly. The residual scatter therefore uses <code>np.add.at</code> rather than advanced indexing, which would silently keep only the last contribution. This defect was found and fixed; it is covered by the regression suite.</p>
+
+        <h3 id="well-index">3.3 Well index</h3>
+        <p>Each completion gets a Peaceman well index in FIELD units:</p>
+        <div class="doc-eq"><span class="doc-eq__no">(3.1)</span><code>WI = 0.00708 √(k<sub>x</sub> k<sub>y</sub>) d<sub>z</sub> / ln(r<sub>e</sub>/r<sub>w</sub>)</code></div>
+        <div class="doc-eq"><span class="doc-eq__no">(3.2)</span><code>r<sub>e</sub> = 0.28 √( √(k<sub>y</sub>/k<sub>x</sub>) d<sub>x</sub><sup>2</sup> + √(k<sub>x</sub>/k<sub>y</sub>) d<sub>y</sub><sup>2</sup> ) / [ (k<sub>y</sub>/k<sub>x</sub>)<sup>1/4</sup> + (k<sub>x</sub>/k<sub>y</sub>)<sup>1/4</sup> ]</code></div>
+        <p>The well radius is half the <code>COMPDAT</code> diameter (default diameter 1.0 ft). All completions of a well share one bottom-hole pressure unknown or one prescribed BHP; each completion has its own index and its own depth offset.</p>
+      </section>
+
+      <section id="wells">
+        <h2>4. Wells and controls</h2>
+
+        <h3 id="well-model">4.1 Source terms</h3>
+        <p>For a completion in cell <code>i</code>, with well bottom-hole pressure <code>b</code> at the <code>WELSPECS</code> datum and wellbore gradient <code>γ<sub>wb</sub></code>, the phase source terms are</p>
+        <div class="doc-eq"><span class="doc-eq__no">(4.1)</span><code>q<sub>o</sub> = WI λ<sub>o</sub> [ p<sub>i</sub> - b - γ<sub>wb</sub>(z<sub>i</sub> - z<sub>ref</sub>) ]</code></div>
+        <div class="doc-eq"><span class="doc-eq__no">(4.2)</span><code>q<sub>w</sub> = WI λ<sub>w</sub> [ p<sub>i</sub> - P<sub>cow,i</sub> - b - γ<sub>wb</sub>(z<sub>i</sub> - z<sub>ref</sub>) ]</code></div>
+        <div class="doc-eq"><span class="doc-eq__no">(4.3)</span><code>q<sub>g</sub> = WI { λ<sub>g</sub> [ p<sub>i</sub> + P<sub>cog,i</sub> - b - γ<sub>wb</sub>(z<sub>i</sub> - z<sub>ref</sub>) ]
+           + R<sub>s</sub> λ<sub>o</sub> [ p<sub>i</sub> - b - γ<sub>wb</sub>(z<sub>i</sub> - z<sub>ref</sub>) ] }</code></div>
+        <p>The sign convention is production-positive. An injector has a negative target and contributes negative source terms for the injected phase. The wellbore gradient is computed from the phase density and the datum offset; it is constant during a Newton solve.</p>
+
+        <h3 id="controls">4.2 Control modes</h3>
+        <p>Two control modes are implemented:</p>
+        <ul>
+          <li><strong>Rate control.</strong> The well target is a surface phase rate. The well BHP is an extra unknown, and the rate constraint <code>Σ q<sub>p</sub> = q<sub>target</sub></code> replaces the corresponding well equation. <code>WCONPROD</code> supports <code>ORAT</code> and <code>BHP</code>; <code>WCONINJE</code> supports water or gas rate and <code>BHP</code>.</li>
+          <li><strong>BHP control.</strong> The bottom-hole pressure is prescribed. The well source terms use the fixed BHP and no extra unknown is created.</li>
+        </ul>
+        <p>Wildcard well names are matched with shell-style patterns. Schedule changes apply at the beginning of the next <code>TSTEP</code>; a control record after the last step is rejected. <code>DATES</code>, <code>WCONHIST</code>, <code>WELTARG</code>, <code>WELOPEN</code>, <code>WELSHUT</code>, group controls and multi-segment wells are not implemented.</p>
+
+        <h3 id="bhp-limits">4.3 BHP limits</h3>
+        <p>A producer may carry a minimum BHP and an injector a maximum BHP. The limit is enforced inside the accepted step, not only in post-processing:</p>
         <ol class="doc-steps">
-          <li><strong>Parse the deck.</strong> <code>deckparse.py</code> tokenises the SPE1-style input. The current driver is intentionally explicit about its supported subset.</li>
-          <li><strong>Build the grid.</strong> <code>fieldgrid.py</code> creates the Cartesian cells, layer depths, volumes, transmissibilities and well indices.</li>
-          <li><strong>Initialise the state.</strong> Pressure, solution GOR and saturations are set from the datum pressure, contacts and optional scalar overrides.</li>
-          <li><strong>Assemble the residual.</strong> <code>blackoil_vs.py</code> writes the mass-balance equations for oil, water and gas, including well source terms.</li>
-          <li><strong>Solve Newton.</strong> The analytic Jacobian is assembled and the sparse linear system is solved until the residual gate is met or the timestep is cut.</li>
-          <li><strong>Switch variables when needed.</strong> Each cell carries either free-gas saturation or dissolved gas, depending on its phase state.</li>
-          <li><strong>Record the result.</strong> The driver writes report-step records, material-balance drift, a terminal status and a provenance block.</li>
+          <li>Before the solve, a rate target that is already infeasible at the limiting BHP is detected and the well is switched to BHP control.</li>
+          <li>After a trial solve, a rate-controlled well whose trial BHP crosses the limit is switched to BHP control at the limit and the step is re-solved from the unchanged state.</li>
+          <li>The accepted record is audited again; a recorded BHP outside its limit is a defect, not a warning.</li>
         </ol>
-        <p>The full numerical detail is in <code>engine/README.md</code> and <code>engine/VALIDATION.md</code>; this page is the map, not a substitute for those documents.</p>
+        <p>The SPE9 history contains the bug this rule addresses: an earlier build recorded <code>PRODU9 = -913.65 psi</code> against a <code>1,000 psi</code> minimum. The post-fix 400-day run records no BHP outside its limit. That is a control-admissibility result, not an accuracy result.</p>
       </section>
 
-      <section id="jacobian">
-        <h2>Analytic Jacobian</h2>
-        <p>The variable-switching production path assembles its Newton Jacobian from differentiated residual terms instead of finite differences. It differentiates the same accumulation, TPFA face flux and well/control expressions that the residual uses:</p>
+      <section id="solution">
+        <h2>5. Solution method</h2>
+
+        <h3 id="unknowns">5.1 Unknowns and variable switching</h3>
+        <p>Each active cell carries three primary unknowns: oil-phase pressure <code>p</code>, water saturation <code>S<sub>w</sub></code>, and a third variable <code>v</code>. In a free-gas cell, <code>v = S<sub>g</sub></code>; in an undersaturated cell, <code>v = R<sub>s</sub></code>. The oil saturation follows from the saturation constraint, and the gas saturation is zero in the undersaturated mode:</p>
+        <div class="doc-eq"><span class="doc-eq__no">(5.1)</span><code>free:       v = S<sub>g</sub>,  R<sub>s</sub> = R<sub>s</sub><sup>sat</sup>(p),  S<sub>o</sub> = 1 - S<sub>w</sub> - S<sub>g</sub>
+dissolved:  v = R<sub>s</sub>,  S<sub>g</sub> = 0,                 S<sub>o</sub> = 1 - S<sub>w</sub></code></div>
+        <p>A rate-controlled well adds one BHP unknown. The full vector is therefore <code>3n + n<sub>rate</sub></code> unknowns. After each trial Newton step the cells are projected to the physical phase boundary and then switched:</p>
         <ul>
-          <li><strong>Accumulation:</strong> <code>phi(p)</code>, <code>Bo(p,Rs)</code>, <code>mu_o(p,Rs)</code>, <code>Bg(p)</code>, <code>Bw(p)</code>, saturated <code>Rs(p)</code>, and the <code>Sg</code>/<code>Rs</code> switch.</li>
-          <li><strong>Faces:</strong> oil, water and gas-component mobility, upstream selection, phase-potential gravity including density derivatives, and fault-face transmissibility multipliers.</li>
-          <li><strong>Wells:</strong> BHP sources, producing/injecting phase mobility, the rate-constraint row and the rate-well BHP unknown.</li>
+          <li>free to dissolved when <code>S<sub>g</sub> &lt; 0</code>;</li>
+          <li>dissolved to free when <code>R<sub>s</sub> &gt; R<sub>s</sub><sup>sat</sup>(p)</code>.</li>
         </ul>
-        <p>The matrix is sparse. At an exact PVT/relperm knot or an upwind flip, the derivative is one-sided: the code takes the subgradient selected by the same interpolation search and ignores the derivative of the discrete upwind selector. The flux is continuous at a flip, so this is the standard Newton linearisation.</p>
-        <table class="doc-table">
-          <thead><tr><th>Measurement</th><th>Result</th></tr></thead>
-          <tbody>
-            <tr><td>Analytic vs central FD, four branches</td><td>Mixed free/dissolved, rate control, depth + fault multipliers, frozen-Rs: max relative error <strong>3.9e-6</strong> (gate 1e-5)</td></tr>
-            <tr><td>Build time, 300 cells / 901 unknowns</td><td><strong>0.030 s</strong> analytic vs 0.155 s coloured FD; zero <code>residual()</code> calls for the analytic build</td></tr>
-            <tr><td>Full SPE1 run, 3,285 d</td><td><strong>49.0 s</strong>, 129 steps, 994 analytic builds; final Jacobian <strong>6,848 nnz</strong></td></tr>
-            <tr><td>Dense FD work avoided</td><td>1,789,480 residual evaluations over the same run</td></tr>
-            <tr><td>Final cumulative oil vs pre-analytic run</td><td>4.51285e7 vs 4.51292e7 STB (<strong>0.0015%</strong> difference)</td></tr>
-          </tbody>
-        </table>
-        <p>The dense and distance-2 coloured finite-difference builders remain in <code>blackoil_vs.py</code> as independent oracles. <code>validate_jacobian_vs.py</code> compares the analytic path against central FD; <code>selftest.py</code> pins the four-branch result.</p>
-        <p>Plain-language explanation: <a href="/docs/engine/analytic-jacobian.html">Analytic Jacobian</a>. Source detail: <code>engine/README.md</code> and <code>engine/VALIDATION.md</code>.</p>
-      </section>
+        <p>The projection happens before the mode change so that the residual is comparable across the hand-off. The line search requires a strict residual-norm decrease across the switch.</p>
 
-      <section id="uncertainty">
-        <h2>Uncertainty workflow</h2>
-        <p><code>geology.py</code> turns one base grid into reproducible realizations. A realization is data, not a hidden random seed: it is written to JSON and hashed before the solver sees it.</p>
-        <table class="doc-table">
-          <thead><tr><th>Layer</th><th>What varies</th><th>Where it is applied</th></tr></thead>
-          <tbody>
-            <tr><td>Petrophysics</td><td>Lognormal permeability, normal porosity, porosity–permeability correlation, vertical anisotropy</td><td><code>kx/ky/kz</code> and <code>poro</code> arrays</td></tr>
-            <tr><td>Facies</td><td>Truncated-Gaussian categories, requested proportions, per-facies permeability and porosity effects</td><td>After continuous multipliers, before clipping</td></tr>
-            <tr><td>Structure</td><td>Correlated vertical shift per x-y column; optional planar fault throws; optional fault-face transmissibility multiplier (<code>0</code> = sealed, <code>1</code> = open)</td><td>Cell-centre depth, hydrostatic initial pressure, and TPFA face transmissibility</td></tr>
-            <tr><td>Contacts</td><td>OWC depth, saturations above/below, optional transition width</td><td>Initial water saturation</td></tr>
-            <tr><td>Scalars</td><td>Initial pressure, well controls, fault-seal factor, PVT multipliers, relperm multipliers</td><td>Solver initial state, well/PVT setup, fault-face transmissibility</td></tr>
-          </tbody>
-        </table>
-        <p>The generated ensemble is driven by <code>run_uncertainty.py</code>. It writes one run per realization, records failures, and produces a <code>forecast_input.json</code> for the aggregation layer.</p>
-        <div class="doc-callout doc-callout--warn">
-          <p><strong>Contact warning:</strong> a completely water-filled cell gives the three-phase unknowns no oil left to solve. Keep a residual oil saturation below the contact (<code>sw_below</code> default is <code>0.8</code>), and treat a contact that crosses the producer as a case to inspect, not a routine default.</p>
-        </div>
-      </section>
+        <h3 id="newton">5.2 Newton iteration</h3>
+        <p>At iteration <code>k</code> the solver forms the residual <code>R(x<sup>k</sup>)</code> and the analytic Jacobian <code>J(x<sup>k</sup>)</code>, then solves</p>
+        <div class="doc-eq"><span class="doc-eq__no">(5.2)</span><code>J(x<sup>k</sup>) Δx<sup>k</sup> = -R(x<sup>k</sup>)</code></div>
+        <div class="doc-eq"><span class="doc-eq__no">(5.3)</span><code>x<sup>k+1</sup> = x<sup>k</sup> + α Δx<sup>k</sup></code></div>
+        <p>The step is scaled by the same residual scaling used for convergence. Saturation and pressure updates are chopped if they exceed the configured limits. The line search tries up to 12 halvings and accepts only a step whose scaled residual norm decreases. Convergence is declared when</p>
+        <div class="doc-eq"><span class="doc-eq__no">(5.4)</span><code>max<sub>i</sub> |R<sub>i</sub>| / s<sub>i</sub> ≤ tol</code></div>
+        <p>with default <code>tol = 1e-6</code> and <code>maxit = 30</code>. A practical floor <code>1e-4</code> is accepted after four iterations to avoid chasing numerical noise; the mass-balance ledger, not the residual alone, is the final conservation check. A non-finite residual or Jacobian raises a solver error and is retried at a smaller timestep.</p>
 
-      <section id="faults">
-        <h2>Fault barriers</h2>
-        <p>Each fault in <code>structure.faults</code> may carry a <code>transmissibility_multiplier</code> in <code>[0, 1]</code>. The default is <code>1.0</code>, which preserves the pre-barrier behaviour. Aliases are <code>transmissibility</code>, <code>transmissibility_factor</code> and <code>barrier_multiplier</code>; specifying more than one alias is rejected.</p>
-        <pre><code>"structure": {
-  "enabled": true,
-  "sigma_ft": 0.0,
-  "faults": [
-    {"axis": "x", "position_ft": 3000.0, "throw_ft": 12.0,
-     "side": "positive", "transmissibility_multiplier": 0.0}
-  ]
-}
+        <h3 id="linear">5.3 Linear solve</h3>
+        <p>The Jacobian is sparse. For systems with at most 2,000 unknowns the solver uses a direct SuperLU factorisation. Larger systems try a ladder of incomplete-LU preconditioners with BiCGSTAB and GMRES, accepting an iterative solution only when the relative linear residual is at most <code>1e-6</code>; otherwise the solver falls back to SuperLU. A singular factorisation or a non-finite update is reported explicitly, never accepted as a converged step.</p>
 
-"scalars": {
-  "fault_transmissibility_multiplier": {
-    "distribution": "uniform", "min": 0.0, "max": 1.0
-  }
-}</code></pre>
-        <p>A fault normal to x or y acts on the cross-fault faces between the last cell centre below <code>position_ft</code> and the first cell centre at or above it. This is the same boundary the structural throw uses. <code>side</code> selects the displaced block, not the barrier face. Multiple faults on one face multiply. The effective factor is the per-fault baseline times the sampled global scalar. Set <code>structure.enabled</code> to true; a disabled structure emits no fault barrier.</p>
-        <p>The realization summary records <code>summary.fault_barrier</code>. The applied grid exposes <code>grid.face_multiplier</code> with one value per <code>grid.faces</code> entry, and a run artifact records <code>fault_summary</code>. The run configuration also stores the fault block and scalar override for provenance.</p>
-        <div class="doc-callout">
-          <p><strong>Scope:</strong> this is a user-supplied TPFA face multiplier, not juxtaposition or a shale-gouge/capillary seal calculation. Faults are vertical planes on a regular x/y grid; well completions and cell permeability are unchanged. A zero multiplier removes the connection, so isolated-compartment cases should be reviewed for pressure and material-balance behaviour.</p>
-        </div>
-        <p>Full public explanation: <a href="/docs/engine/fault-barriers.html">Fault-flow barriers</a>. Source schema: <code>engine/GEOLOGICAL_UNCERTAINTY.md</code>.</p>
-      </section>
-
-      <section id="forecast">
-        <h2>Forecast layer</h2>
-        <p><code>forecast.py</code> is analysis-only. It reads completed runs, aligns them on a common time horizon, and reports per-case statistics. It never calls the solver and never mutates a run.</p>
+        <h3 id="timestep">5.4 Adaptive time stepping</h3>
+        <p>The deck driver uses a deterministic controller with no clock or random input:</p>
         <ul>
-          <li><strong>Quantile or exceedance</strong> P10/P50/P90 conventions, selectable in the input.</li>
-          <li><strong>Common-horizon interpolation</strong> with explicit no-extrapolation behavior.</li>
-          <li><strong>Mean, median, sample standard deviation, min and max</strong> for each metric.</li>
-          <li><strong>Failed-run reporting</strong> and parent experiment links, not silent exclusion.</li>
-          <li><strong>JSON and CSV outputs</strong> for downstream review.</li>
+          <li>the step starts at <code>dt<sub>max</sub></code>, which remains a ceiling;</li>
+          <li>after an accepted step with at most <code>newton_lo = 4</code> iterations, the step grows by <code>1.25</code>;</li>
+          <li>after an accepted step with at least <code>newton_hi = 9</code> iterations, the step is cut by <code>0.5</code>;</li>
+          <li>a step whose maximum saturation change exceeds <code>0.25</code>, or whose relative pressure change exceeds <code>0.3</code>, is rejected and retried smaller;</li>
+          <li>a solver failure is retried down to <code>dt<sub>min</sub></code>; after 12 failed attempts the run stops with <code>status = "solver_failed"</code> and a diagnostic.</li>
         </ul>
-        <p>If the ensemble is small, the quantiles are descriptive, not a certified reserve estimate. If the horizon differs between runs, the forecast truncates and says so.</p>
+        <p>Every accepted step records the requested and used step size, Newton count, attempts, rejections, maximum saturation change and maximum pressure change. Rejected attempts do not modify the accepted state or the aquifer state.</p>
+
+        <h3 id="failure">5.5 Failure handling</h3>
+        <p>A run can end as <code>ok</code>, <code>truncated</code>, <code>solver_failed</code> or <code>invalid_timestep</code>. A truncated run is not silently compared as if it reached the requested horizon. The JSON writer is atomic and rejects non-finite floats; a NaN rate such as GOR at zero oil rate is written as <code>null</code>, so the file remains valid JSON.</p>
       </section>
 
-      <section id="parallel">
-        <h2>Parallel ensembles <span class="doc-badge doc-badge--ok">new</span></h2>
-        <p><code>run_uncertainty.py --workers N</code> now runs independent realizations through separate subprocesses. The solver itself remains single-threaded; the parallelism is at the ensemble level.</p>
-        <pre><code>python3 run_uncertainty.py \
-  --input uncertainty_input.example.json \
-  --out /tmp/haql-ensemble \
-  --T 365 --workers 4
-
-# deterministic experiment order is always real-0000, real-0001, ...
-# failed runs are still written and linked, not removed.</code></pre>
-        <p>Read the dedicated page for determinism, resource guidance and failure behavior: <a href="/docs/engine/parallel-ensembles.html">Parallel ensemble execution →</a></p>
-      </section>
-
-      <section id="evidence">
-        <h2>Evidence, not adjectives</h2>
+      <section id="input">
+        <h2>6. Input scope</h2>
+        <p>The input is an Eclipse-style <code>FIELD</code>-unit deck. The parser resolves recursive <code>INCLUDE</code> files and applies <code>COPY</code> and <code>MULTIPLY</code> before the model is built. Every include is part of the input closure and is hashed into the run manifest.</p>
         <table class="doc-table">
-          <thead><tr><th>Claim</th><th>Evidence</th><th>Status</th></tr></thead>
+          <thead><tr><th>Section</th><th>Supported records</th><th>Status</th></tr></thead>
           <tbody>
-            <tr><td>SPE1 oil material balance</td><td>−4.59e-7 over 3,285 days; gate 1e-6</td><td>PASS</td></tr>
-            <tr><td>Cumulative oil vs OPM Flow</td><td>RMS 1.57%, max 3.13%</td><td>Published comparison, not the pre-registered 1 psi gate</td></tr>
-            <tr><td>Flowing BHP vs OPM Flow</td><td>RMS 3.63%, max 20.1%</td><td>Published comparison</td></tr>
-            <tr><td>3-phase analytic Jacobian vs central FD</td><td>Max relative error 3.9e-6 across four state branches</td><td>PASS</td></tr>
-            <tr><td>SPE1 runtime, analytic Jacobian</td><td>49.0 s / 129 steps / 994 builds; OPM Flow 14.8 s</td><td>~3.3× slower; measured, single host</td></tr>
-            <tr><td>Determinism</td><td>Fixture replay and provenance identity tests</td><td>PASS</td></tr>
-            <tr><td>Full-field simulation</td><td>No EGRID/corner-point reader</td><td>NOT SUPPORTED</td></tr>
+            <tr><td>RUNSPEC</td><td><code>FIELD</code>, <code>DIMENS</code>, <code>TITLE</code></td><td>FIELD only; METRIC and LAB rejected</td></tr>
+            <tr><td>GRID</td><td><code>DX</code>, <code>DY</code>, <code>DZ</code>, <code>TOPS</code>, <code>COORD</code>, <code>ZCORN</code>, <code>ACTNUM</code>, <code>FAULTS</code>, <code>MULTFLT</code>, <code>INCLUDE</code>, <code>COPY</code>, <code>MULTIPLY</code></td><td>Cartesian and corner-point; EGRID via <code>--egrid</code></td></tr>
+            <tr><td>PROPS</td><td><code>PVTO</code>, <code>PVDG</code>, <code>PVTW</code>, <code>DENSITY</code>, <code>ROCK</code>, <code>SWOF</code>, <code>SGOF</code>, <code>SWL</code>, <code>SWCR</code>, <code>SWU</code>, <code>SGL</code>, <code>SGCR</code>, <code>SGU</code>, <code>KRW</code>, <code>KRG</code>, <code>KRO</code></td><td>One PVT/relperm/rock region</td></tr>
+            <tr><td>SOLUTION</td><td><code>EQUIL</code>, <code>RSVD</code>, <code>AQUFETP</code>, <code>AQUANCON</code></td><td>Hydrostatic equilibrium; one-cell Fetkovich aquifer</td></tr>
+            <tr><td>SCHEDULE</td><td><code>WELSPECS</code>, <code>COMPDAT</code>, <code>WCONPROD</code>, <code>WCONINJE</code>, <code>TSTEP</code></td><td>Rate/BHP control, multi-completion wells, BHP limits</td></tr>
           </tbody>
         </table>
-        <p>Full detail: <a href="/haql-engine.html#evidence">the public evidence page</a> and <code>engine/VALIDATION.md</code>.</p>
+        <p>Not supported: <code>METRIC</code>, <code>LAB</code>, <code>DATES</code>, <code>WCONHIST</code>, <code>WELTARG</code>, <code>WELOPEN</code>, <code>WELSHUT</code>, group controls, <code>MULTNUM</code>, <code>DRSDT</code> (except the historical DRSDT=0 path in the SPE1 driver), <code>STONE</code>/<code>STONE1</code>/<code>STONE2</code>, multiple PVT or relperm regions, Carter-Tracy and other aquifer types, local grid refinement, dual porosity, multi-segment wells, compositional and thermal options, and geomechanics. Unsupported keywords raise an explicit model error; they are not ignored.</p>
+        <p>The parser treats the deck as untrusted input: it limits file size, include count and depth, <code>N*value</code> expansion, token count and grid size.</p>
+      </section>
+
+      <section id="output">
+        <h2>7. Output and conservation checks</h2>
+        <p>A deck run writes a JSON summary, an optional plain-text QC report and optional field snapshots. The JSON contains the report-step records, accepted-step history, controller statistics, well state, aquifer state, warnings, terminal status and a provenance block. It does not write a binary restart file or an EGRID.</p>
+        <p>For each component the driver computes the signed relative material-balance drift</p>
+        <div class="doc-eq"><span class="doc-eq__no">(7.1)</span><code>ε<sub>c</sub> = [ (IP<sub>c</sub>(t) - IP<sub>c</sub>(0)) + produced<sub>c</sub> - injected<sub>c</sub> ] / max(|IP<sub>c</sub>(0)|, 1)</code></div>
+        <p>with the well terms using the same sign convention as the residual. The default gate is <code>1e-6</code> per component. The QC report combines the conservation gates, Newton and retry statistics, warnings and final state into one verdict: <code>PASS</code>, <code>PASS WITH WARNINGS</code> or <code>FAIL</code>. A failed or truncated run remains in the record; it is not removed from the ensemble.</p>
+        <p>Every run also receives a sealed provenance manifest with a unique <code>run_id</code>, a content-addressed <code>config_id</code>, input and output hashes, solver settings, environment and terminal status. The manifest can be verified without re-running the solver.</p>
+      </section>
+
+      <section id="verification">
+        <h2>8. Verification status</h2>
+        <p><strong>Verification</strong> asks whether the code solves the stated equations correctly. <strong>Validation</strong> asks whether those equations represent the intended physical case. The two are reported separately here.</p>
+
+        <h3 id="tests">8.1 Regression suite</h3>
+        <p>The engine test suite currently contains <strong>169 tests</strong> and passes on the development host. It covers the analytic Jacobian against central finite differences, conservation, variable switching, timestep control, deck parsing, PVT/relperm tables, endpoint scaling, corner-point assembly, provenance and forecasting. A passing suite is evidence of internal consistency, not of physical accuracy.</p>
+
+        <h3 id="spe1">8.2 SPE1 comparison</h3>
+        <p>SPE1 is a public three-phase black-oil case. The engine's oil material balance over 3,285 days is <code>-4.59e-7</code> against a <code>1e-6</code> gate. The comparison with OPM Flow is published but does not meet the project's pre-registered pressure/saturation gate:</p>
+        <table class="doc-table">
+          <thead><tr><th>Quantity</th><th>Result</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Oil material balance, 3,285 d</td><td>-4.59e-7</td><td>PASS at 1e-6</td></tr>
+            <tr><td>Cumulative oil vs OPM</td><td>RMS 1.57%, max 3.13%</td><td>Published comparison; fails 1 psi-class gate</td></tr>
+            <tr><td>Flowing BHP vs OPM</td><td>RMS 3.63%, max 20.1%</td><td>Published comparison; not validation</td></tr>
+            <tr><td>Analytic Jacobian vs central FD</td><td>Max relative error 3.9e-6 (gate 1e-5)</td><td>PASS</td></tr>
+          </tbody>
+        </table>
+
+        <h3 id="spe9">8.3 SPE9 status</h3>
+        <p>SPE9 is implemented: the 9,000-cell grid, the 26-well schedule and the deck PVT/relperm tables build and run. It is <strong>not validated</strong>. The current post-fix 400-day run conserves mass and respects the BHP limits, but it fails the OPM comparison:</p>
+        <table class="doc-table">
+          <thead><tr><th>Quantity at 400 d</th><th>Engine</th><th>OPM reference</th><th>Relative</th></tr></thead>
+          <tbody>
+            <tr><td>Initial OIP</td><td>214.284e6 STB</td><td>214.515e6 STB (derived)</td><td><strong>-0.108%</strong></td></tr>
+            <tr><td>FOPT</td><td>11.135770e6 STB</td><td>11.642636e6 STB</td><td><strong>-4.354%</strong></td></tr>
+            <tr><td>FWPT</td><td>16,414.4 STB</td><td>20,170.1 STB</td><td><strong>-18.620%</strong></td></tr>
+            <tr><td>FWIT</td><td>160,997.5 STB</td><td>206,713.9 STB</td><td><strong>-22.116%</strong></td></tr>
+            <tr><td>Cell-1 pressure, max</td><td>—</td><td>—</td><td><strong>0.710%</strong> (RMSE 10.60 psi)</td></tr>
+            <tr><td>Worst producer BHP</td><td>—</td><td>—</td><td><strong>43.5%</strong> (PRODU19)</td></tr>
+            <tr><td>Net producer water rate at 360 d</td><td>-46.77 STB/d</td><td>+2.30 STB/d</td><td><strong>sign disagreement</strong></td></tr>
+          </tbody>
+        </table>
+        <p>The exact post-fix 400-day replay is still pending. A single execution record is not repeatability evidence, and the previous pre-fix replay does not transfer to the current code. The run is a failure record, not a validation claim. The exact 370-day field comparison has not been completed.</p>
+
+        <h3 id="determinism">8.4 Determinism and provenance</h3>
+        <p>The committed fixtures are replayed in the regression suite, and the provenance tests verify the manifest seal and content identity. This establishes internal reproducibility for the tested fixtures. It does not establish bit-identical results across different hardware, BLAS/LAPACK builds or SciPy versions, and the documentation does not claim that it does.</p>
+
+        <h3 id="full-field">8.5 Full-field status</h3>
+        <p>The binary EGRID/corner-point reader and the corner-point TPFA builder are implemented and tested on the SPE9 static grid. There is no validated full-field dynamic run. A static reader is not a full-field simulator, and a completed run is not a validated forecast.</p>
       </section>
 
       <section id="limits">
-        <h2>Limits you must state before showing it</h2>
+        <h2>9. Limitations</h2>
         <ul>
-          <li><strong>Not a full-field simulator.</strong> Native runs are SPE1-only. The standard Cartesian SPE9 static grid and deck PVT/relperm tables load, but the SPE9 schedule/time-stepping are not implemented; there is no corner-point/EGRID support and no real field grids.</li>
-          <li><strong>Not a fault-seal calculator.</strong> Fault-face transmissibility is a user-supplied multiplier. There is no juxtaposition, shale-gouge, capillary-entry-pressure or geomechanical seal model, and faults are vertical planes on a regular x/y grid.</li>
-          <li><strong>Not a speed product.</strong> The analytic Jacobian cut the full SPE1 run to 49.0 s, about 3.3× slower than OPM Flow on the same host at the 1e-6 gate. It remains single-threaded Python; the value is inspection and cross-checking, not throughput.</li>
-          <li><strong>Not history-matched.</strong> The uncertainty ensemble is not conditioned to observed production.</li>
-          <li><strong>Not a reserves certification.</strong> P10/P50/P90 are descriptive outputs of the supplied model and distributions.</li>
-          <li><strong>Not a commercial support product.</strong> There is no SLA, no enterprise security certification and no client field audit yet.</li>
+          <li><strong>No compositional or thermal modelling.</strong> There is no equation of state, no vaporised oil, no thermal energy equation, and no chemical reactions.</li>
+          <li><strong>One PVT/relperm/rock region.</strong> Multiple regions and region-dependent tables are rejected.</li>
+          <li><strong>No full-field validation.</strong> SPE9 runs but fails the comparison. No client field has been validated. The initial OIP is already 0.108% low before flow.</li>
+          <li><strong>No history matching.</strong> The uncertainty ensemble is not conditioned to observed production. P10/P50/P90 outputs are descriptive statistics of the supplied model and distributions, not reserves.</li>
+          <li><strong>Faults are transmissibility multipliers.</strong> There is no juxtaposition, shale-gouge, capillary-entry-pressure or geomechanical seal model.</li>
+          <li><strong>Wells are simple.</strong> No multi-segment wells, no wellbore storage, no skin, no group controls, no <code>DATES</code> handling.</li>
+          <li><strong>The solver is single-threaded.</strong> Parallelism is at the ensemble level, one process per realization.</li>
+          <li><strong>No commercial support commitment.</strong> There is no SLA, no enterprise security certification, and no client field audit.</li>
         </ul>
         <div class="doc-callout doc-callout--warn">
-          <p><strong>Do not tell a lecturer or engineer this replaces Eclipse.</strong> Tell them it is a reproducible black-oil engine with explicit validation and limitations. That is a claim the evidence supports.</p>
+          <p><strong>Do not cite the engine as a validated replacement for Eclipse, CMG or tNavigator.</strong> The defensible claim is narrower: a reproducible black-oil engine with explicit equations, tests and published failure records.</p>
         </div>
       </section>
 
+      <section id="references">
+        <h2>10. References</h2>
+        <ol>
+          <li>Schlumberger. <em>ECLIPSE Technical Description</em>, version 2014.1. The document-set structure used here follows the separation between a Technical Description and a keyword Reference Manual.</li>
+          <li>Odeh, A.S. 1981. Comparison of Solutions to a Three-Dimensional Black-Oil Reservoir Simulation Problem. <em>Journal of Petroleum Technology</em> 33(1): 13–25. SPE-9723-PA. (SPE1.)</li>
+          <li>Killough, J.E. 1995. Ninth SPE Comparative Solution Project: A Reexamination of Black-Oil Simulation. SPE 29110. (SPE9.)</li>
+          <li>Peaceman, D.W. 1978. Interpretation of Well-Block Pressures in Numerical Reservoir Simulation. <em>Society of Petroleum Engineers Journal</em> 18(3): 183–194.</li>
+          <li>Baker, L.E. 1988. Three-Phase Relative Permeability Correlations. SPE/DOE 17369, SPE/DOE Enhanced Oil Recovery Symposium, Tulsa, Oklahoma.</li>
+          <li>Open Porous Media Initiative. <em>OPM Flow Reference Manual</em> and benchmark decks. Used as the independent reference for the published SPE1 and SPE9 comparisons.</li>
+        </ol>
+      </section>
+
+      <section id="symbols">
+        <h2>Appendix A. Symbols and units</h2>
+        <table class="doc-table doc-symbols">
+          <thead><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr></thead>
+          <tbody>
+            <tr><td><code>p</code></td><td>Oil-phase pressure</td><td>psi</td></tr>
+            <tr><td><code>S<sub>o</sub>, S<sub>w</sub>, S<sub>g</sub></code></td><td>Phase saturations</td><td>fraction</td></tr>
+            <tr><td><code>R<sub>s</sub></code></td><td>Solution gas-oil ratio</td><td>Mscf/STB</td></tr>
+            <tr><td><code>B<sub>o</sub>, B<sub>w</sub>, B<sub>g</sub></code></td><td>Formation volume factors</td><td>rb/STB, rb/STB, rb/Mscf</td></tr>
+            <tr><td><code>μ<sub>o</sub>, μ<sub>w</sub>, μ<sub>g</sub></code></td><td>Phase viscosities</td><td>cp</td></tr>
+            <tr><td><code>k<sub>ro</sub>, k<sub>rw</sub>, k<sub>rg</sub></code></td><td>Relative permeabilities</td><td>dimensionless</td></tr>
+            <tr><td><code>P<sub>cow</sub>, P<sub>cog</sub></code></td><td>Capillary pressures</td><td>psi</td></tr>
+            <tr><td><code>φ</code></td><td>Porosity</td><td>fraction</td></tr>
+            <tr><td><code>V</code></td><td>Bulk cell volume</td><td>rb</td></tr>
+            <tr><td><code>T</code></td><td>Face transmissibility</td><td>rb/(cp·day·psi)</td></tr>
+            <tr><td><code>λ<sub>p</sub></code></td><td>Phase mobility</td><td>cp<sup>-1</sup></td></tr>
+            <tr><td><code>WI</code></td><td>Peaceman well index</td><td>rb/(cp·day·psi)</td></tr>
+            <tr><td><code>γ<sub>p</sub></code></td><td>Phase pressure gradient</td><td>psi/ft</td></tr>
+            <tr><td><code>Δt</code></td><td>Timestep</td><td>day</td></tr>
+          </tbody>
+        </table>
+      </section>
+
       <section id="files">
-        <h2>File map</h2>
+        <h2>Appendix B. Source map</h2>
         <table class="doc-table">
           <thead><tr><th>File</th><th>Responsibility</th></tr></thead>
           <tbody>
-            <tr><td><code>deckparse.py</code></td><td>SPE1-style deck tokenizer and parser</td></tr>
-            <tr><td><code>fieldgrid.py</code></td><td>Cartesian grid, depths, volumes, transmissibilities, per-face multipliers; SPE1 and standard SPE9 static-grid assembly</td></tr>
-            <tr><td><code>deckparse.py</code></td><td>Deck records, recursive <code>INCLUDE</code>, <code>COPY</code>/<code>MULTIPLY</code> array operations</td></tr>
-            <tr><td><code>deckprops.py</code></td><td>Deck <code>PVTO</code>/<code>PVDG</code>/<code>PVTW</code>/<code>SWOF</code>/<code>SGOF</code>/<code>DENSITY</code> tables for <code>PVT</code>; optional endpoint rescaling (<code>SWL/SWCR/SWU</code>, <code>SGL/SGCR/SGU</code>, <code>KRW/KRG/KRO</code>)</td></tr>
-            <tr><td><code>blackoil_vs.py</code></td><td>Three-phase black oil with variable switching; analytic Jacobian plus retained FD oracles</td></tr>
-            <tr><td><code>validate_jacobian_vs.py</code></td><td>Four-branch central-FD check of the three-phase analytic Jacobian</td></tr>
-            <tr><td><code>run_spe1.py</code></td><td>Case driver, initial state, schedule, material balance, provenance</td></tr>
-            <tr><td><code>run_deck.py</code></td><td>Generic deck driver, adaptive stepping, atomic JSON and QC report output</td></tr>
-            <tr><td><code>qc.py</code></td><td>Deterministic plain-text QC report, material-balance gate and verdict</td></tr>
-            <tr><td><code>geology.py</code></td><td>Facies, petrophysics, structure, fault-face barriers, contacts, scalars</td></tr>
-            <tr><td><code>run_uncertainty.py</code></td><td>Ensemble generation, execution and experiment record</td></tr>
-            <tr><td><code>forecast.py</code></td><td>Common-horizon aggregation and statistics</td></tr>
-            <tr><td><code>run_forecast.py</code></td><td>Forecast CLI and JSON/CSV export</td></tr>
+            <tr><td><code>deckparse.py</code></td><td>Deck tokenizer, recursive <code>INCLUDE</code>, <code>COPY</code>/<code>MULTIPLY</code>, input bounds</td></tr>
+            <tr><td><code>deckmodel.py</code></td><td>Model builder, keyword validation, initial state, BHP-limit enforcement</td></tr>
+            <tr><td><code>deckprops.py</code></td><td><code>PVTO</code>/<code>PVDG</code>/<code>PVTW</code>/<code>SWOF</code>/<code>SGOF</code>/<code>DENSITY</code>/<code>ROCK</code> tables and endpoint scaling</td></tr>
+            <tr><td><code>fieldgrid.py</code></td><td>Cartesian grid, depths, volumes, transmissibilities, per-face multipliers, Peaceman index</td></tr>
+            <tr><td><code>egrid.py</code>, <code>cpg.py</code>, <code>cpg_fast.py</code>, <code>gridcert.py</code></td><td>Binary EGRID reader, corner-point geometry, active cells, NNCs, grid certificates</td></tr>
+            <tr><td><code>blackoil_vs.py</code></td><td>Residual, variable switching, analytic Jacobian, Newton, wells, phase rates, material balance</td></tr>
+            <tr><td><code>timestep.py</code></td><td>Deterministic adaptive timestep policy</td></tr>
+            <tr><td><code>run_deck.py</code></td><td>Generic deck driver, schedule loop, BHP switching, JSON and field output</td></tr>
+            <tr><td><code>qc.py</code></td><td>Deterministic QC report and verdict</td></tr>
+            <tr><td><code>aquifer.py</code></td><td>Fetkovich analytic aquifer</td></tr>
+            <tr><td><code>geology.py</code>, <code>run_uncertainty.py</code></td><td>Geological realizations and ensemble execution</td></tr>
+            <tr><td><code>forecast.py</code>, <code>run_forecast.py</code></td><td>Common-horizon aggregation and forecast export</td></tr>
             <tr><td><code>provenance.py</code></td><td>Run manifests, sealing and verification</td></tr>
-            <tr><td><code>test_geology.py</code></td><td>Geology and ensemble regression suite</td></tr>
-            <tr><td><code>test_forecast.py</code></td><td>Forecast regression suite</td></tr>
-            <tr><td><code>test_provenance.py</code></td><td>Provenance and manifest regression suite</td></tr>
+            <tr><td><code>verify/</code></td><td>Separate audit utility for delivered Eclipse/OPM runs; not part of the engine solver</td></tr>
           </tbody>
         </table>
       </section>
 
       <section id="glossary">
-        <h2>Glossary</h2>
+        <h2>Appendix C. Glossary</h2>
         <table class="doc-table">
-          <thead><tr><th>Term</th><th>Meaning here</th></tr></thead>
+          <thead><tr><th>Term</th><th>Meaning in this document</th></tr></thead>
           <tbody>
-            <tr><td>TPFA</td><td>Two-point flux approximation: the face flux uses the two adjacent cell potentials.</td></tr>
+            <tr><td>TPFA</td><td>Two-point flux approximation: a face flux uses only the two adjacent cell potentials.</td></tr>
             <tr><td>Variable switching</td><td>The third unknown per cell is either free-gas saturation or dissolved gas, depending on the phase state.</td></tr>
-            <tr><td>Realization</td><td>One reproducible geological/scalar sample, written as JSON before it is run.</td></tr>
-            <tr><td>Common horizon</td><td>The last time shared by every eligible run; longer runs are truncated for a fair comparison.</td></tr>
-            <tr><td>Provenance manifest</td><td>Content-addressed record of inputs, settings, outputs and environment for one run.</td></tr>
-            <tr><td>Mass-balance gate</td><td>The relative material-balance drift that must be below a configured threshold for a run to pass.</td></tr>
-            <tr><td>Jacobian</td><td>The matrix of derivatives of the residual equations with respect to the unknowns, used to compute a Newton step.</td></tr>
-            <tr><td>Analytic Jacobian</td><td>A Jacobian assembled from differentiated formulas rather than finite-difference perturbations.</td></tr>
-            <tr><td>One-sided derivative</td><td>The slope from one side of a table knot or flow-direction flip, where no unique two-sided derivative exists.</td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section id="feature-log">
-        <h2>Feature log</h2>
-        <p>Each shipped feature gets a page here so the documentation and the code move together.</p>
-        <table class="doc-table">
-          <thead><tr><th>Feature</th><th>Documentation</th><th>Status</th></tr></thead>
-          <tbody>
-            <tr><td>Analytic three-phase Jacobian</td><td><a href="/docs/engine/analytic-jacobian.html">Analytic Jacobian</a></td><td><span class="doc-badge doc-badge--ok">new</span></td></tr>
-            <tr><td>Geological uncertainty</td><td><a href="/docs/engine/index.html#uncertainty">Uncertainty workflow</a></td><td>shipped</td></tr>
-            <tr><td>Fault-face flow barriers</td><td><a href="/docs/engine/fault-barriers.html">Fault barriers</a></td><td>shipped</td></tr>
-            <tr><td>Forecast aggregation</td><td><a href="/docs/engine/index.html#forecast">Forecast layer</a></td><td>shipped</td></tr>
-            <tr><td>Parallel ensemble execution</td><td><a href="/docs/engine/parallel-ensembles.html">Parallel ensembles</a></td><td>shipped</td></tr>
+            <tr><td>Analytic Jacobian</td><td>A Jacobian assembled from differentiated residual formulas rather than finite-difference perturbations.</td></tr>
+            <tr><td>Upstream mobility</td><td>The phase mobility on a face is taken from the cell from which the phase potential drives flow.</td></tr>
+            <tr><td>Material balance</td><td>The identity that initial in-place volume plus injected volume equals final in-place volume plus produced volume, within a tolerance.</td></tr>
+            <tr><td>Verification</td><td>Evidence that the code solves the stated equations correctly.</td></tr>
+            <tr><td>Validation</td><td>Evidence that the stated equations represent the intended physical case.</td></tr>
+            <tr><td>Provenance manifest</td><td>A sealed, content-addressed record of inputs, settings, outputs and environment for one run.</td></tr>
+            <tr><td>Corner-point grid</td><td>A grid whose cell geometry is defined by pillars and corner depths (<code>COORD</code>/<code>ZCORN</code>), allowing dip and faults.</td></tr>
           </tbody>
         </table>
       </section>
 
       <div class="doc-pager">
-        <a href="/docs/engine/index.html">← Public guide</a>
-        <a href="/haql-engine.html">haql-engine product page →</a>
+        <a href="/docs/engine/index.html">← Plain-language guide</a>
+        <a href="/docs/engine/reference-manual.html">Reference Manual →</a>
       </div>
     </article>
   </div>
@@ -366,7 +427,7 @@ geology.py ──► run_uncertainty.py ──► run_spe1.py (one process per r
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr__bottom">
-      <p>© <span id="yr">2026</span> Haql Labs · Documentation is part of the engine, not an afterthought.</p>
+      <p>© <span id="yr">2026</span> Haql Labs · Technical Description TD-1.0</p>
       <p><a href="/index.html">Home</a> · <a href="/haql-engine.html">haql-engine</a> · <a href="mailto:kunleaz100@gmail.com">Contact</a></p>
     </div>
   </div>

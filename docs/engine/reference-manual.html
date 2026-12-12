@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference Manual — haql-engine documentation</title>
+<meta name="description" content="Keyword reference for haql-engine 1.0.0: supported FIELD-unit deck records, data, defaults, restrictions and examples.">
+<link rel="canonical" href="https://haql-lab.github.io/docs/engine/reference-manual.html">
+<meta name="theme-color" content="#0c100f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/docs.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="brand" href="/index.html" aria-label="Haql Labs — home">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" focusable="false"><rect width="32" height="32" rx="7" fill="#0B1B33"/><path fill="#F6F4EE" d="M6.5 8.6 L10.5 7.75 L10.5 24.25 L6.5 23.4 Z"/><path fill="#F6F4EE" d="M21.5 7.75 L25.5 8.6 L25.5 23.4 L21.5 24.25 Z"/><path d="M3.6 18.75 C 9.9 18.75, 11.4 15.6, 16 15.6 C 20.6 15.6, 22.1 12.9, 28.4 12.9" fill="none" stroke="#4F9BFF" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+      <span class="brand__word">haql<span class="brand__lab">Labs</span></span>
+    </a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/haql-engine.html">haql-engine</a>
+      <a href="/docs/engine/index.html" aria-current="page">Docs</a>
+      <a href="/index.html#pricing">Pricing</a>
+      <a href="/downloads.html">Downloads</a>
+      <a class="nav__cta" href="mailto:kunleaz100@gmail.com?subject=Engine%20Reference%20Manual">Ask a question</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="doc-hero">
+    <div class="wrap">
+      <p class="eyebrow">haql-engine · reference manual</p>
+      <h1>Reference Manual</h1>
+      <p class="lede">The supported deck subset: keyword records, data conventions, defaults, restrictions and examples. This manual describes input syntax. The equations and numerical method are in the <a href="/docs/engine/technical-reference.html">Technical Description</a>.</p>
+      <p class="doc-meta">Document RM-1.0 · Revision 2026-12-12 · Applies to haql-engine 1.0.0</p>
+      <div class="doc-badges">
+        <span class="doc-badge doc-badge--accent">FIELD units only</span>
+        <span class="doc-badge">one PVT region</span>
+        <span class="doc-badge">Cartesian + corner-point</span>
+        <span class="doc-badge">explicit rejection</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap doc-layout">
+    <aside class="doc-side" aria-label="Reference manual contents">
+      <span class="doc-side__label">Contents</span>
+      <a href="#about" aria-current="page">1. About this manual</a>
+      <a href="#records">2. Record conventions</a>
+      <a href="#runspec">3. RUNSPEC</a>
+      <a href="#grid">4. GRID</a>
+      <a href="#props">5. PROPS</a>
+      <a href="#solution">6. SOLUTION</a>
+      <a href="#schedule">7. SCHEDULE</a>
+      <a href="#unsupported">8. Unsupported input</a>
+      <a href="#examples">9. Examples</a>
+      <a href="#limits">10. Input limits</a>
+      <hr>
+      <a href="/docs/engine/technical-reference.html">Technical Description</a>
+      <a href="/docs/engine/index.html">Plain-language guide</a>
+      <a href="/haql-engine.html">Product page</a>
+    </aside>
+
+    <article class="doc-main">
+      <div class="doc-callout">
+        <p><strong>Scope.</strong> This manual covers the deck records accepted by the generic <code>run_deck.py</code> driver. Historical fixtures such as <code>run_spe1.py</code> have their own fixed model and command-line options; they are not a general deck interface.</p>
+      </div>
+
+      <section id="about">
+        <h2>1. About this manual</h2>
+        <p>The input is an Eclipse-style data deck. The parser is intentionally strict: a record that the solver cannot honour raises a model or schedule error instead of being ignored. That behaviour is part of the safety model, because a silently ignored keyword can produce a plausible but wrong run.</p>
+        <p>The supported subset is a single <code>FIELD</code>-unit case with one PVT/relperm/rock region, Cartesian or corner-point geometry, hydrostatic equilibrium, simple wells and a <code>TSTEP</code> schedule. It is not a complete Eclipse input implementation.</p>
+        <p>Each entry below states the record data, defaults and restrictions. Record items are numbered from 1. A defaulted item is written with the Eclipse <code>n*</code> convention, for example <code>1*</code> for one defaulted item.</p>
+      </section>
+
+      <section id="records">
+        <h2>2. Record conventions</h2>
+        <table class="doc-table">
+          <thead><tr><th>Convention</th><th>Meaning in this manual</th></tr></thead>
+          <tbody>
+            <tr><td><code>1*</code></td><td>One defaulted item. A bare <code>*</code> is also accepted by the parser where a default exists.</td></tr>
+            <tr><td><code>N*value</code></td><td><code>N</code> repetitions of <code>value</code>; expanded before the model is built.</td></tr>
+            <tr><td><code>/</code></td><td>End of record.</td></tr>
+            <tr><td><code>--</code></td><td>Comment to end of line.</td></tr>
+            <tr><td>Quoted name</td><td>Well and fault names are case-insensitive and stored upper-case.</td></tr>
+          </tbody>
+        </table>
+        <p>All values are in FIELD units. The parser does not convert metric or lab input; a deck that declares <code>METRIC</code> or <code>LAB</code> is rejected.</p>
+      </section>
+
+      <section id="runspec">
+        <h2>3. RUNSPEC</h2>
+
+        <h3 id="field">FIELD</h3>
+        <p><strong>Purpose:</strong> declares the unit system.</p>
+        <p><strong>Data:</strong> none.</p>
+        <p><strong>Default:</strong> none; the keyword is required.</p>
+        <p><strong>Restrictions:</strong> <code>METRIC</code> and <code>LAB</code> are rejected. There is no unit conversion.</p>
+        <pre><code>FIELD</code></pre>
+
+        <h3 id="dimens">DIMENS</h3>
+        <p><strong>Purpose:</strong> declares the grid dimensions.</p>
+        <p><strong>Data:</strong> three positive integers: <code>NX NY NZ</code>.</p>
+        <p><strong>Default:</strong> none; required.</p>
+        <p><strong>Restrictions:</strong> the product must not exceed the configured cell limit. The parser bounds <code>DIMENS</code> before allocating arrays.</p>
+        <pre><code>DIMENS 24 25 15 /</code></pre>
+
+        <h3 id="title">TITLE</h3>
+        <p><strong>Purpose:</strong> free-text case title.</p>
+        <p><strong>Data:</strong> one or more text items.</p>
+        <p><strong>Default:</strong> none.</p>
+        <p><strong>Restrictions:</strong> stored in the parsed deck but not used by the solver.</p>
+      </section>
+
+      <section id="grid">
+        <h2>4. GRID</h2>
+
+        <h3 id="cartesian">DX, DY, DZ, TOPS</h3>
+        <p><strong>Purpose:</strong> define the Cartesian cell geometry.</p>
+        <p><strong>Data:</strong></p>
+        <ul>
+          <li><code>DX</code>, <code>DY</code>, <code>DZ</code>: one value per cell, or one value applied to every cell.</li>
+          <li><code>TOPS</code>: one value per areal column (<code>NX·NY</code> values), giving the top depth of layer 1.</li>
+        </ul>
+        <p><strong>Default:</strong> none; a Cartesian grid requires all four records.</p>
+        <p><strong>Restrictions:</strong> depths are positive downward in ft. Layer thicknesses are taken from <code>DZ</code>; there is no variable layer dip beyond the <code>TOPS</code> surface.</p>
+        <pre><code>DX 4*100 /
+DY 4*100 /
+DZ 4*20 /
+TOPS 4*1000 /</code></pre>
+
+        <h3 id="corner">COORD, ZCORN, ACTNUM</h3>
+        <p><strong>Purpose:</strong> define corner-point pillar geometry and active cells, or read the same data from a binary EGRID.</p>
+        <p><strong>Data:</strong></p>
+        <ul>
+          <li><code>COORD</code>: six coordinates per areal pillar, in the Eclipse pillar order.</li>
+          <li><code>ZCORN</code>: eight corner depths per cell in the Eclipse corner order.</li>
+          <li><code>ACTNUM</code>: one integer per cell; <code>0</code> is inactive, <code>1</code> is active.</li>
+        </ul>
+        <p><strong>Default:</strong> <code>ACTNUM</code> defaults to all active when absent. <code>COORD</code> and <code>ZCORN</code> must both be present, or an EGRID must be supplied with <code>--egrid</code>.</p>
+        <p><strong>Restrictions:</strong> the binary EGRID path reads geometry, active flags, properties and NNCs. Local grid refinement is not supported. Inactive completions are rejected rather than silently dropped.</p>
+
+        <h3 id="faults">FAULTS, MULTFLT</h3>
+        <p><strong>Purpose:</strong> name a planar fault region and apply a transmissibility multiplier to the affected faces.</p>
+        <p><strong>Data:</strong> <code>FAULTS</code> record: <code>NAME I1 I2 J1 J2 K1 K2 FACE</code>. <code>MULTFLT</code> record: <code>NAME MULTIPLIER</code>.</p>
+        <p><strong>Default:</strong> fault multiplier <code>1.0</code>; a fault without <code>MULTFLT</code> is open.</p>
+        <p><strong>Restrictions:</strong> <code>FACE</code> is <code>X</code>, <code>Y</code> or <code>Z</code>. An X face requires <code>I1 = I2</code>, a Y face requires <code>J1 = J2</code>, and a Z face requires <code>K1 = K2</code>. The multiplier must be finite and non-negative. This is a user-supplied flow barrier, not a juxtaposition or shale-gouge calculation.</p>
+        <pre><code>FAULTS
+'FAULT1' 12 12 1 25 1 15 X /
+/
+MULTFLT
+'FAULT1' 0.0 /
+/</code></pre>
+
+        <h3 id="include">INCLUDE, COPY, MULTIPLY</h3>
+        <p><strong>Purpose:</strong> assemble the deck from include files and apply array operations.</p>
+        <p><strong>Data:</strong> <code>INCLUDE</code> takes a path; <code>COPY</code> copies one array to another; <code>MULTIPLY</code> multiplies an array, optionally over an index region.</p>
+        <p><strong>Default:</strong> none.</p>
+        <p><strong>Restrictions:</strong> includes are recursive and are part of the hashed input closure. The parser bounds include count, bytes, nesting depth and total expanded values. <code>--include-root</code> confines every resolved include to a directory.</p>
+      </section>
+
+      <section id="props">
+        <h2>5. PROPS</h2>
+
+        <h3 id="pvto">PVTO</h3>
+        <p><strong>Purpose:</strong> oil formation volume factor and viscosity as functions of pressure and solution GOR.</p>
+        <p><strong>Data:</strong> records of <code>Rs  Pb  Bo  μo</code>, where the first item is the row GOR and the remaining items are saturated-oil triples. Additional triples on the same record describe undersaturated states above <code>Pb</code>.</p>
+        <p><strong>Default:</strong> none; <code>PVTO</code> is required for an oil case.</p>
+        <p><strong>Restrictions:</strong> pressure must increase within a record, values must be positive, and the table must define a monotonic saturated branch. One PVT region only. <code>Rs</code> is in Mscf/STB.</p>
+        <pre><code>PVTO
+0.1 500 1.1 1.0 /
+1.0 2000 1.2 0.8 /
+/</code></pre>
+
+        <h3 id="pvdg">PVDG</h3>
+        <p><strong>Purpose:</strong> dry-gas formation volume factor and viscosity.</p>
+        <p><strong>Data:</strong> records of <code>p  Bg  μg</code>.</p>
+        <p><strong>Default:</strong> none when free gas is present.</p>
+        <p><strong>Restrictions:</strong> pressure must increase, values must be positive. One region only.</p>
+        <pre><code>PVDG
+500 0.01 0.02 /
+2000 0.003 0.03 /
+/</code></pre>
+
+        <h3 id="pvtw">PVTW</h3>
+        <p><strong>Purpose:</strong> water formation volume factor and viscosity.</p>
+        <p><strong>Data:</strong> <code>P_ref  B_w  c_w  μ_w</code> followed by optional items that are read but not used by the current model.</p>
+        <p><strong>Default:</strong> none; required for a water phase.</p>
+        <p><strong>Restrictions:</strong> <code>B_w</code> and <code>μ_w</code> must be positive; water viscosity is constant. One region only.</p>
+        <pre><code>PVTW 1000 1.0 3e-6 0.5 /</code></pre>
+
+        <h3 id="density">DENSITY</h3>
+        <p><strong>Purpose:</strong> surface densities used for phase pressure gradients.</p>
+        <p><strong>Data:</strong> <code>ρ_o  ρ_w  ρ_g</code> in lb/ft³.</p>
+        <p><strong>Default:</strong> none; required.</p>
+        <p><strong>Restrictions:</strong> values must be positive. These are surface densities, not in-situ densities.</p>
+        <pre><code>DENSITY 50 62 0.07 /</code></pre>
+
+        <h3 id="rock">ROCK</h3>
+        <p><strong>Purpose:</strong> linear rock compressibility.</p>
+        <p><strong>Data:</strong> <code>P_ref  c_r</code>.</p>
+        <p><strong>Default:</strong> no compressibility when absent, which makes porosity constant.</p>
+        <p><strong>Restrictions:</strong> one region only. The model is <code>φ(p) = φ_ref[1 + c_r(p - P_ref)]</code>; there is no compaction table or hysteresis.</p>
+        <pre><code>ROCK 1000 3e-6 /</code></pre>
+
+        <h3 id="swof">SWOF</h3>
+        <p><strong>Purpose:</strong> water-oil relative permeability and water-oil capillary pressure.</p>
+        <p><strong>Data:</strong> records of <code>S_w  k_rw  k_row  P_cow</code>.</p>
+        <p><strong>Default:</strong> none; required for a water-oil system.</p>
+        <p><strong>Restrictions:</strong> <code>S_w</code> must increase, saturations and relative permeabilities must lie in their physical ranges, and the table must define a usable endpoint. The last <code>S_w</code> is a relative-permeability endpoint, not a hard <code>S_w = 1</code> bound. One region only.</p>
+        <pre><code>SWOF
+0.2 0 1 0
+0.5 0.2 0.4 1.0
+1.0 1 0 0 /
+/</code></pre>
+
+        <h3 id="sgof">SGOF</h3>
+        <p><strong>Purpose:</strong> gas-oil relative permeability and gas-oil capillary pressure.</p>
+        <p><strong>Data:</strong> records of <code>S_g  k_rg  k_rog  P_cog</code>.</p>
+        <p><strong>Default:</strong> none when free gas is present.</p>
+        <p><strong>Restrictions:</strong> <code>S_g</code> must increase, values must be in their physical ranges, and the table must define a usable endpoint. One region only.</p>
+        <pre><code>SGOF
+0 0 1 0
+0.8 1 0 0 /
+/</code></pre>
+
+        <h3 id="endpoints">SWL, SWCR, SWU, SGL, SGCR, SGU, KRW, KRG, KRO</h3>
+        <p><strong>Purpose:</strong> rescale the <code>SWOF</code>/<code>SGOF</code> curves onto requested endpoints.</p>
+        <p><strong>Data:</strong> one scalar per keyword. <code>SWL</code>, <code>SWCR</code> and <code>SWU</code> set the water endpoints; <code>SGL</code>, <code>SGCR</code> and <code>SGU</code> set the gas endpoints; <code>KRW</code>, <code>KRG</code> and <code>KRO</code> set the maximum relative permeabilities.</p>
+        <p><strong>Default:</strong> the tabulated endpoints.</p>
+        <p><strong>Restrictions:</strong> inverted or out-of-range endpoints and zero maxima are rejected. A deck with no endpoint keyword is bit-identical to the unscaled table path.</p>
+
+        <h3 id="regions">Regions</h3>
+        <p>Only one PVT region, one rock region and one relative-permeability region are supported. <code>PVTO</code>/<code>PVDG</code>/<code>PVTW</code> with multiple records that imply region switching, and region-indexed arrays such as <code>PVTNUM</code>, <code>ROCKNUM</code> or <code>SATNUM</code>, are not part of the supported subset.</p>
+      </section>
+
+      <section id="solution">
+        <h2>6. SOLUTION</h2>
+
+        <h3 id="equil">EQUIL</h3>
+        <p><strong>Purpose:</strong> define the hydrostatic initial pressure and fluid contacts.</p>
+        <p><strong>Data:</strong> nine items: <code>DATUM_DEPTH  DATUM_P  OWC  P_COW@OWC  GOC  P_COG@GOC  ...</code>. The first six items are used; the remaining items are read for format compatibility.</p>
+        <p><strong>Default:</strong> none; <code>EQUIL</code> is required unless another supported initial-state path is supplied.</p>
+        <p><strong>Restrictions:</strong> non-zero capillary pressure in <code>EQUIL</code> is rejected; capillary transition comes from the <code>SWOF</code> <code>P_cow</code> column instead. A gas cap inside the grid is rejected. <code>RSVD</code> is required with <code>EQUIL</code>.</p>
+        <pre><code>EQUIL 1000 1500 1100 0 900 0 1 0 0 /</code></pre>
+
+        <h3 id="rsvd">RSVD</h3>
+        <p><strong>Purpose:</strong> initial solution GOR as a function of depth.</p>
+        <p><strong>Data:</strong> depth/GOR pairs. Depths must increase; the GOR must be non-negative and within the <code>PVTO</code> range at the datum.</p>
+        <p><strong>Default:</strong> none; required with <code>EQUIL</code>.</p>
+        <pre><code>RSVD
+900 1.0
+1100 1.0 /</code></pre>
+
+        <h3 id="aquifer">AQUFETP, AQUANCON</h3>
+        <p><strong>Purpose:</strong> add a Fetkovich analytic water aquifer connected to one reservoir cell.</p>
+        <p><strong>Data:</strong></p>
+        <ul>
+          <li><code>AQUFETP</code>: aquifer ID, datum depth, initial pressure, initial water volume (STB), total compressibility, productivity index, PVT table number.</li>
+          <li><code>AQUANCON</code>: aquifer ID, <code>I1 I2 J1 J2 K1 K2</code>, face, influx multiplier, connection multiplier.</li>
+        </ul>
+        <p><strong>Default:</strong> a defaulted <code>AQUFETP</code> pressure is equilibrated to the connected cell; multipliers default to <code>1.0</code>.</p>
+        <p><strong>Restrictions:</strong> one single-cell connection per aquifer, PVT table 1 only. Carter-Tracy (<code>AQUCT</code>), constant-flux (<code>AQUFLUX</code>), constant-head and multi-cell connections are rejected.</p>
+      </section>
+
+      <section id="schedule">
+        <h2>7. SCHEDULE</h2>
+
+        <h3 id="welspecs">WELSPECS</h3>
+        <p><strong>Purpose:</strong> define a well, its surface location and its reference depth.</p>
+        <p><strong>Data:</strong> <code>NAME  GROUP  I  J  REF_DEPTH  PHASE</code>. The group item is read but groups are not modelled.</p>
+        <p><strong>Default:</strong> phase defaults to <code>OIL</code>; a missing reference depth disables the wellbore datum offset.</p>
+        <p><strong>Restrictions:</strong> the well must have at least one open <code>COMPDAT</code> completion. Supported phases are <code>OIL</code>, <code>WATER</code> and <code>GAS</code>.</p>
+        <pre><code>WELSPECS
+'PROD' 'G' 1 1 1000 'OIL' 60 /
+/</code></pre>
+
+        <h3 id="compdat">COMPDAT</h3>
+        <p><strong>Purpose:</strong> define open well completions and the wellbore diameter.</p>
+        <p><strong>Data:</strong> <code>NAME  I  J  K1  K2  STATUS  ...  DIAMETER</code>. The diameter is item 9.</p>
+        <p><strong>Default:</strong> status <code>OPEN</code>; diameter <code>1.0 ft</code>.</p>
+        <p><strong>Restrictions:</strong> only <code>OPEN</code> is accepted; a completion in an inactive cell is rejected. A completion contributes its own Peaceman index and depth offset.</p>
+        <pre><code>COMPDAT
+'PROD' 1 1 1 1 'OPEN' 1* 1* 1 /
+/</code></pre>
+
+        <h3 id="wconprod">WCONPROD</h3>
+        <p><strong>Purpose:</strong> set a producer control and its limit.</p>
+        <p><strong>Data:</strong> <code>NAME  STATUS  CONTROL  OIL_RATE  ...  BHP</code>. The oil-rate target is item 4 and the BHP item is item 9.</p>
+        <p><strong>Default:</strong> control <code>ORAT</code>; status <code>OPEN</code>.</p>
+        <p><strong>Restrictions:</strong> only <code>OPEN</code>, <code>ORAT</code>, <code>RATE</code> and <code>BHP</code> are accepted. Water-rate, gas-rate and liquid-rate targets are not modelled. The BHP item becomes the producer's minimum BHP limit.</p>
+        <pre><code>WCONPROD
+'PROD' 'OPEN' 'ORAT' 1000 4* 1000 /
+/</code></pre>
+
+        <h3 id="wconinje">WCONINJE</h3>
+        <p><strong>Purpose:</strong> set an injector control and its limit.</p>
+        <p><strong>Data:</strong> <code>NAME  TYPE  STATUS  CONTROL  RATE  ...  BHP</code>. The rate target is item 5 and the BHP item is item 7.</p>
+        <p><strong>Default:</strong> control <code>RATE</code>; status <code>OPEN</code>.</p>
+        <p><strong>Restrictions:</strong> only <code>OPEN</code>, <code>RATE</code>, <code>ORAT</code> and <code>BHP</code> are accepted. The injected phase comes from <code>WELSPECS</code> (<code>WATER</code> or <code>GAS</code>). The BHP item becomes the injector's maximum BHP limit.</p>
+        <pre><code>WCONINJE
+'INJ' 'WATER' 'OPEN' 'RATE' 2000 1* 5000 /
+/</code></pre>
+
+        <h3 id="tstep">TSTEP</h3>
+        <p><strong>Purpose:</strong> advance the schedule by one or more report steps.</p>
+        <p><strong>Data:</strong> one or more positive step lengths in days; <code>N*value</code> expansion is supported.</p>
+        <p><strong>Default:</strong> none; a deck with no <code>TSTEP</code> is rejected.</p>
+        <p><strong>Restrictions:</strong> <code>DATES</code> is not implemented. Control records apply at the next <code>TSTEP</code>; a control record after the last step is rejected.</p>
+        <pre><code>TSTEP
+30*10 /</code></pre>
+      </section>
+
+      <section id="unsupported">
+        <h2>8. Unsupported input</h2>
+        <p>The following are rejected rather than ignored. The list is not exhaustive; any keyword outside the validated subset should be assumed unsupported until the source says otherwise.</p>
+        <table class="doc-table">
+          <thead><tr><th>Category</th><th>Not supported</th></tr></thead>
+          <tbody>
+            <tr><td>Units</td><td><code>METRIC</code>, <code>LAB</code></td></tr>
+            <tr><td>Grid</td><td><code>MULTNUM</code>, local grid refinement, radial grids, dual-porosity/dual-permeability, automatic upscaling</td></tr>
+            <tr><td>Properties</td><td><code>DRSDT</code> (except the fixed SPE1 path), <code>STONE</code>, <code>STONE1</code>, <code>STONE2</code>, multiple PVT/relperm/rock regions</td></tr>
+            <tr><td>Aquifers</td><td><code>AQUCT</code>, <code>AQUFET</code>, <code>AQUFLUX</code>, <code>AQUCHGAS</code>, <code>AQUCHWAT</code>, <code>AQUCON</code>, <code>AQUANCONL</code>, multi-cell connections</td></tr>
+            <tr><td>Schedule</td><td><code>DATES</code>, <code>WCONHIST</code>, <code>WELTARG</code>, <code>WELOPEN</code>, <code>WELSHUT</code>, group controls, <code>GCONPROD</code>, <code>GCONINJE</code>, <code>GRUPTREE</code>, <code>GRUPNET</code>, multi-segment wells</td></tr>
+            <tr><td>Physics</td><td>Compositional EOS, thermal, chemical reactions, geomechanics, hysteresis, vaporised oil</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="examples">
+        <h2>9. Examples</h2>
+        <p>The repository contains a small end-to-end Cartesian deck at <code>fixtures/mini_blackoil.DATA</code>. It is the recommended first case because every input record is visible in one file:</p>
+        <pre><code>cd engine
+python3 run_deck.py --deck fixtures/mini_blackoil.DATA \
+  --T 3 --dtmax 1 --json /tmp/mini.json \
+  --report /tmp/mini.qc.txt</code></pre>
+        <p>A corner-point case adds the static geometry or an EGRID:</p>
+        <pre><code>python3 run_deck.py --deck case.DATA \
+  --egrid case.EGRID --grid-cache /tmp/haql-grid-cache \
+  --T 30 --json /tmp/case.json</code></pre>
+        <p>Read the JSON <code>status</code> and <code>qc</code> block first, then the <code>history</code> and <code>warnings</code>. A completed run is not a validated run; the comparison status is in the <a href="/docs/engine/technical-reference.html#verification">Technical Description</a>.</p>
+      </section>
+
+      <section id="limits">
+        <h2>10. Input limits</h2>
+        <p>The parser treats every deck as untrusted input. Current limits include a maximum file size of 64 MiB, at most 128 MiB and 256 files across the include tree, at most 50 include levels, at most 10⁶ repetitions in one <code>N*value</code> expression, at most 2 × 10⁷ expanded values, at most 5 × 10⁶ tokens, and at most 10⁷ grid cells. These bounds are implementation limits, not recommendations for model size.</p>
+        <p>For a large case, the practical limit is memory and runtime, not the parser bound. The solver is single-threaded; use <code>run_uncertainty.py --workers</code> for independent realizations.</p>
+      </section>
+
+      <div class="doc-pager">
+        <a href="/docs/engine/technical-reference.html">← Technical Description</a>
+        <a href="/docs/engine/index.html">Plain-language guide →</a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__bottom">
+      <p>© <span id="yr">2026</span> Haql Labs · Reference Manual RM-1.0</p>
+      <p><a href="/index.html">Home</a> · <a href="/haql-engine.html">haql-engine</a> · <a href="mailto:kunleaz100@gmail.com">Contact</a></p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

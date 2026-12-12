@@ -70,7 +70,8 @@
       <a href="#faq">Questions</a>
       <hr>
       <a href="/docs/index.html">All product guides</a>
-      <a href="/docs/engine/technical-reference.html">Technical reference</a>
+      <a href="/docs/engine/technical-reference.html">Technical Description</a>
+      <a href="/docs/engine/reference-manual.html">Reference Manual</a>
       <a href="/haql-engine.html">Product page</a>
       <a href="#feature-log">Feature log</a>
     </aside>
@@ -93,7 +94,7 @@
           <div class="doc-audience__item">
             <span>Engineer or reviewer</span>
             <h3>Inspect the detail</h3>
-            <p>The <a href="/docs/engine/technical-reference.html">technical reference</a> covers the numerical method, file structure, commands and test evidence.</p>
+            <p>The <a href="/docs/engine/technical-reference.html">Technical Description</a> covers the equations, numerical method and verification status; the <a href="/docs/engine/reference-manual.html">Reference Manual</a> covers the supported deck keywords.</p>
           </div>
           <div class="doc-audience__item">
             <span>Decision-maker</span>
@@ -137,7 +138,7 @@
           </div>
         </div>
         <div class="doc-callout doc-callout--warn">
-          <p><strong>Current scope:</strong> the engine is built around SPE1-style benchmark cases and small rectangular grids. SPE1 is a standard public test case used to compare reservoir simulators. This is a verification and teaching instrument, not a replacement for Eclipse, CMG or tNavigator on a full field.</p>
+          <p><strong>Current scope:</strong> the engine is built around SPE1 and the 9,000-cell SPE9 benchmark, with a binary EGRID/corner-point static-grid reader. SPE1 is a standard public test case used to compare reservoir simulators. SPE9 now runs end to end, but it does not pass the OPM comparison and is not validated. This is a verification and teaching instrument, not a replacement for Eclipse, CMG or tNavigator on a full field.</p>
         </div>
       </section>
 
@@ -166,7 +167,7 @@
             <p>Inputs, settings, output and a digital fingerprint are written into a run record.</p>
           </div>
         </div>
-        <p>For the numerically curious: the engine divides the field into a grid, tracks oil, water and gas cell by cell, and solves the changing pressure and flow through time. The <a href="/docs/engine/technical-reference.html#solve">technical reference</a> explains the numerical method in detail.</p>
+        <p>For the numerically curious: the engine divides the field into a grid, tracks oil, water and gas cell by cell, and solves the changing pressure and flow through time. The <a href="/docs/engine/technical-reference.html#solution">Technical Description</a> explains the numerical method in detail.</p>
         <p>The production path now calculates the solver's derivatives analytically rather than measuring them by repeated perturbation. That is a solver change, not a new reservoir model: the same equations, wells, fault barriers and conservation gate still apply. <a href="/docs/engine/analytic-jacobian.html">See how the analytic Jacobian works →</a></p>
       </section>
 
@@ -232,15 +233,15 @@
             <p>A published comparison against OPM Flow, an open-source reference simulator. The 1.57% is a root-mean-square difference; pressure differences are larger and are reported openly.</p>
           </div>
           <div class="doc-stat">
-            <strong>83</strong>
+            <strong>169</strong>
             <span>automated checks passing</span>
-            <p>Solver, geology, forecast and receipt checks. A passing test is evidence, not a guarantee.</p>
+            <p>Solver, geology, forecast, receipt and BHP-control checks. A passing test is evidence, not a guarantee.</p>
           </div>
         </div>
         <p>Every run produces a <strong>digital receipt</strong> (a provenance record) containing the model input, solver settings, output and file fingerprints. Change one byte and the identity changes. That makes silent edits and accidental substitutions visible.</p>
-        <p><a href="/haql-engine.html#evidence">Read the public evidence summary →</a> · <a href="/docs/engine/technical-reference.html#evidence">See the technical evidence table →</a></p>
+        <p><a href="/haql-engine.html#evidence">Read the public evidence summary →</a> · <a href="/docs/engine/technical-reference.html#verification">See the technical verification table →</a></p>
         <div class="doc-callout doc-callout--warn">
-          <p><strong>What this does not prove:</strong> that the engine is accurate for every field. It has been checked on a narrow set of benchmarks, not history-matched to a producing asset. Those are different claims.</p>
+          <p><strong>What this does not prove:</strong> that the engine is accurate for every field. It has been checked on a narrow set of benchmarks, not history-matched to a producing asset. Those are different claims. The SPE9 400-day run is a published failure: it completes and conserves mass, but misses the OPM comparison on oil, water and pressure.</p>
         </div>
       </section>
 
@@ -250,7 +251,7 @@
         <table class="doc-table">
           <thead><tr><th>Current scope</th><th>Not yet supported</th></tr></thead>
           <tbody>
-            <tr><td>Cartesian grids; SPE1 runs; SPE9 static grid and deck-property loading</td><td>Native SPE9 schedule/time-stepping, corner-point/EGRID decks and real full-field grids</td></tr>
+            <tr><td>Cartesian and hexahedral grids; SPE1 runs; the 9,000-cell SPE9 model and schedule; EGRID static-grid reader</td><td>Validated SPE9 dynamics, arbitrary full-field corner-point models, local refinement and radial grids</td></tr>
             <tr><td>A limited well and schedule model</td><td>Full commercial schedules, multi-segment wells and complex controls</td></tr>
             <tr><td>Local scenario parallelism on one machine</td><td>Cluster scheduling, MPI, GPU and distributed runs</td></tr>
             <tr><td>Reproducible benchmark and uncertainty studies</td><td>History matching, production assimilation and reserves certification</td></tr>
@@ -305,7 +306,7 @@
           </details>
           <details>
             <summary>Can I use my own field deck?</summary>
-            <p>Not for a native simulation yet. The reader now handles the SPE1 deck and the standard Cartesian SPE9 static grid and fluid tables, including <code>INCLUDE</code> and <code>COPY</code>/<code>MULTIPLY</code>. Native SPE9 wells and the 900-day schedule are still pending, and full corner-point decks remain outside the present scope.</p>
+            <p>Not for an arbitrary field yet. The reader handles the SPE1 deck, the standard SPE9 model and a binary EGRID static grid, and the generic driver walks the SPE9 26-well schedule. SPE9 does not pass the comparison gate, and arbitrary full-field corner-point workflows remain outside the present scope.</p>
           </details>
           <details>
             <summary>How do I get a case reviewed or run?</summary>
@@ -321,7 +322,7 @@
           <thead><tr><th>Feature</th><th>What it means for you</th><th>Guide</th></tr></thead>
           <tbody>
             <tr><td>Analytic three-phase Jacobian</td><td>Solve each timestep from calculated slopes instead of repeated perturbation. The full SPE1 run fell from 504–618 s to 49.0 s at the same conservation gate.</td><td><a href="/docs/engine/analytic-jacobian.html">Analytic Jacobian</a></td></tr>
-            <tr><td>Deck-driven PVT/relperm and SPE9 static grid</td><td>Load a deck's own fluid and rock tables, resolve includes and <code>COPY</code>/<code>MULTIPLY</code>, and assemble the 9,000-cell Cartesian SPE9 grid — without pretending the SPE9 schedule is supported yet.</td><td><a href="/docs/engine/deck-properties.html">Deck PVT and SPE9 grid</a></td></tr>
+            <tr><td>Deck-driven PVT/relperm and SPE9 model</td><td>Load a deck's own fluid and rock tables, resolve includes and <code>COPY</code>/<code>MULTIPLY</code>, assemble the 9,000-cell SPE9 model, and walk its 26-well, 90-step schedule. The schedule runs; the physics is not yet validated against OPM.</td><td><a href="/docs/engine/deck-properties.html">Deck PVT and SPE9 grid</a></td></tr>
             <tr><td>Endpoint rescaling for relative permeability</td><td>Move connate, critical and maximum saturations and the <code>kr</code> endpoints without redrawing the table. The curve shape is preserved, decks without the keywords stay bit-identical, and the analytic derivative stays consistent.</td><td><a href="/docs/engine/deck-properties.html#endpoint-scaling">Endpoint scaling</a></td></tr>
             <tr><td>Deterministic QC report</td><td>Write a plain-text run report with per-phase conservation against a gate, solver statistics, warnings and one <code>PASS</code> / <code>PASS WITH WARNINGS</code> / <code>FAIL</code> verdict. No timestamp, atomic file write, and the JSON summary carries the same verdict.</td><td><a href="/docs/engine/deck-properties.html#qc-report">QC report</a></td></tr>
             <tr><td>Geological uncertainty</td><td>Run a range of plausible fields instead of one guess.</td><td><a href="#uncertainty">Uncertainty</a></td></tr>
@@ -335,7 +336,7 @@
 
       <div class="doc-pager">
         <a href="/haql-engine.html">← haql-engine product page</a>
-        <a href="/docs/engine/technical-reference.html">Technical reference →</a>
+        <a href="/docs/engine/technical-reference.html">Technical Description →</a>
       </div>
     </article>
   </div>

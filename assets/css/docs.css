@@ -294,6 +294,42 @@
   margin-bottom: 1.2rem;
 }
 
+/* ---------- formal technical description ---------- */
+.doc-eq {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 1rem 0 1.2rem;
+  padding: 0.8rem 1rem;
+  border-left: 2px solid var(--accent);
+  background: var(--bg-2);
+  overflow-x: auto;
+}
+.doc-eq code {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  white-space: pre;
+  color: var(--ink);
+}
+.doc-eq__no {
+  flex: 0 0 auto;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.doc-note {
+  font-size: 0.82rem;
+  color: var(--ink-3);
+  margin-top: -0.4rem;
+}
+.doc-symbols {
+  font-size: 0.86rem;
+}
+.doc-symbols code {
+  font-size: 0.9em;
+}
+
 @media (max-width: 860px) {
   .doc-layout {
     grid-template-columns: 1fr;

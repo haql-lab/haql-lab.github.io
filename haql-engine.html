@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://haql-lab.github.io/haql-engine.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="haql-engine — independent reservoir simulation audit">
-<meta property="og:description" content="A three-phase black-oil engine and an independent audit for Eclipse and OPM runs. SPE1 and Norne evidence, with the failures published — and a verdict that reproduces byte-identically on your machine.">
+<meta property="og:description" content="A three-phase black-oil engine and an independent audit for Eclipse and OPM runs. SPE1 and Norne evidence, a published SPE9 failure, and a verdict that reproduces byte-identically on your machine.">
 <meta property="og:url" content="https://haql-lab.github.io/haql-engine.html">
 <meta name="theme-color" content="#0c100f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Haql Labs — deterministic, offline software for oil and gas data">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="haql-engine — independent reservoir simulation audit">
-<meta name="twitter:description" content="A three-phase black-oil engine and an independent audit for Eclipse and OPM runs. SPE1 and Norne evidence, with the failures published — and a verdict that reproduces byte-identically on your machine.">
+<meta name="twitter:description" content="A three-phase black-oil engine and an independent audit for Eclipse and OPM runs. SPE1 and Norne evidence, a published SPE9 failure, and a verdict that reproduces byte-identically on your machine.">
 <meta name="twitter:image" content="https://haql-lab.github.io/assets/img/og-cover.png">
 <script type="application/ld+json">
 {
@@ -130,7 +130,7 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
     <div class="io">
       <div class="io__b">
         <h4>The engine</h4>
-        <p>Three-phase black oil — oil, water, free gas and dissolved gas — with implicit finite volumes, TPFA fluxes, upstream mobility, Peaceman wells, variable switching between <code>Sg</code> and <code>Rs</code>, and an analytic three-phase Jacobian. Python/NumPy, one CPU thread, Cartesian grids. Deck PVT/relperm tables and the standard 9,000-cell SPE9 static grid now load through the same reader; native time-stepping is still SPE1-only. It is a verification instrument, not a production simulator. <a href="docs/engine/deck-properties.html">See the deck and SPE9 grid support →</a> · <a href="docs/engine/analytic-jacobian.html">How the Jacobian works →</a></p>
+        <p>Three-phase black oil — oil, water, free gas and dissolved gas — with implicit finite volumes, TPFA fluxes, upstream mobility, Peaceman wells, variable switching between <code>Sg</code> and <code>Rs</code>, and an analytic three-phase Jacobian. Python/NumPy, one CPU thread, Cartesian and corner-point hexahedral grids. Deck PVT/relperm tables, the 9,000-cell SPE9 model and its 26-well, 90-step schedule now load through the same driver. Native time-stepping runs SPE9, but <strong>SPE9 is not validated</strong>: the current 400-day run conserves mass and respects its BHP limits, then fails the OPM comparison on oil, water and pressure. SPE1 remains a published comparison, not a pass of the strict gate. It is a verification instrument, not a production simulator. <a href="docs/engine/deck-properties.html">See the deck and SPE9 status →</a> · <a href="docs/engine/analytic-jacobian.html">How the Jacobian works →</a></p>
       </div>
       <div class="io__b">
         <h4>The audit</h4>
@@ -219,8 +219,11 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
       <div class="stat"><b>3.13%</b><span>SPE1 cumulative oil vs OPM Flow — RMS 1.6%</span></div>
       <div class="stat"><b>3.6%</b><span>SPE1 flowing BHP RMS vs OPM Flow</span></div>
       <div class="stat"><b>113,344</b><span>Norne cells audited — 44,927 active</span></div>
+      <div class="stat"><b>169</b><span>automated checks passing, including BHP-limit enforcement</span></div>
+      <div class="stat"><b>4.35%</b><span>SPE9 cumulative-oil miss at 400 d — a failed comparison, not validation</span></div>
     </div>
     <p class="fine">SPE1 is a comparison, not a pass of the pre-registered 1 psi / 1e-3 saturation gate: the 3.13% cumulative-oil gap is real and largest late in the run. The analytic Jacobian cut the full 3,285-day run to 49.0 s (129 steps) at the same 1e-6 conservation gate; OPM Flow takes 14.8 s on this host, so the engine is about 3.3× slower. It is an independent, conservative check, not a speed record.</p>
+    <p class="fine"><strong>SPE9 status:</strong> the 400-day run is a single execution record, not yet replay-verified. It is published as a failure, not as validation: FOPT −4.354%, FWPT −18.620%, FWIT −22.116%, worst producer BHP 43.5%, and initial OIP 0.108% low before flow. A post-fix 900-day run and an exact 370-day field comparison are still open.</p>
 
     <div class="pains">
       <article class="pain">
@@ -239,6 +242,10 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
         <h3>Norne full reference log — convergence</h3>
         <p>20 solver failures (15 phase-specific) and 20 timestep cuts over 1,625 Newton iterations. The audit flags solver-log health High. The public log has no summary, so material balance is UNKNOWN, not passed.</p>
       </article>
+      <article class="pain">
+        <h3>SPE9 400-day — implemented, not validated</h3>
+        <p>The full 26-well schedule now runs: 48 accepted steps, 0 rejections, 2,144.6 s, material balance inside 1.4e-8, and no recorded BHP outside its control limit. It still fails the OPM comparison — FOPT <b>−4.354%</b>, FWPT <b>−18.620%</b>, FWIT <b>−22.116%</b>, worst producer BHP <b>43.5%</b> (PRODU19) — and initial OIP is <b>0.108%</b> low before flow. This is a single execution record; the exact replay is pending. Do not cite it as validation.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -249,7 +256,7 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
     <p class="eyebrow">Honest limits</p>
     <h2>What this is not.</h2>
     <ul class="plain">
-      <li><b>Not a replacement simulator.</b> Native time-stepping is SPE1-only. The standard Cartesian SPE9 static grid and deck PVT/relperm tables now load, but the SPE9 wells, schedule and 900-day run are not implemented, and there is no corner-point/EGRID support. Cartesian grids, single-threaded Python. The engine is a cross-check, not a development-planning tool.</li>
+      <li><b>Not a replacement simulator.</b> Native time-stepping now runs SPE1 and the SPE9 benchmark. SPE9 is implemented but not validated: the 400-day run completes and conserves mass, then misses FOPT by 4.354%, FWPT by 18.620%, FWIT by 22.116% and the worst producer BHP by 43.5%; the exact replay is still pending and no post-fix 900-day run exists. A binary EGRID/corner-point static reader is present, but arbitrary full-field workflows, fault-generated NNCs and pinch-outs are not validated. Cartesian and hexahedral grids, single-threaded Python. The engine is a cross-check, not a development-planning tool.</li>
       <li><b>Not faster.</b> About 3.3× slower than OPM Flow on SPE1 at the 1e-6 mass-balance gate (49.0 s vs 14.8 s). The analytic Jacobian removed the finite-difference tax, but this is not a throughput claim.</li>
       <li><b>Not a geology or reserves audit.</b> The audit checks numerical and input integrity. It does not judge upscaling, SCAL, hysteresis, history match, or whether the field will produce what the model says.</li>
       <li><b>No client field audit yet.</b> The Norne case is public; it is not a client engagement. The first client audit is priced and scoped as a pilot, with success criteria signed before work starts.</li>
@@ -262,8 +269,8 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
 <section class="sec sec--alt" id="pilot">
   <div class="wrap">
     <p class="eyebrow">The engagement</p>
-    <h2>$50k per audit. A verdict you can sign, not a completion message.</h2>
-    <p class="lede lede--c">One run, one report, one readout. The first engagement is a pilot, scoped to what the samples demonstrate; the standard audit is the full scope below.</p>
+    <h2>Pilot first. A verdict you can sign, not a completion message.</h2>
+    <p class="lede lede--c">One run, one report, one readout. The first engagement is a paid pilot, scoped to what the samples demonstrate. Further audits are quoted from the actual deck, run size, reference and decision at stake.</p>
     <ol class="flow">
       <li><b>Send</b><span>The deck with all INCLUDE files, the run directory (SMSPEC/UNSMRY, UNRST for cell comparisons), and a reference run if reproduction is in scope.</span></li>
       <li><b>Audit</b><span>Mass balance, convergence and log health, cell-by-cell reproduction, and input integrity. Same-day for SPE1-class; 2–3 days for a 10⁴–10⁵-cell sector; 1–2 weeks for a 10⁶-cell full field.</span></li>
@@ -278,16 +285,16 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
       </div>
       <div class="tier tier--mid tier--no-badge">
         <h3>Standard audit</h3>
-        <p class="tier__p"><b>$50k</b>/engagement</p>
-        <p>One run, one report, one readout. PDF + JSON + provenance manifest + the exact reproduction command. The decision at stake is usually larger: a 1% error on a $100M development is $1M.</p>
+        <p class="tier__p"><b>Quoted</b>/engagement</p>
+        <p>One run, one report, one readout. PDF + JSON + provenance manifest + the exact reproduction command. Priced after the pilot from the actual scope; not a public rate card.</p>
       </div>
       <div class="tier">
-        <h3>Retainer</h3>
-        <p class="tier__p"><b>$50k</b>/month</p>
-        <p>One audit per month, priority scheduling, named reviewer — and the calendar layer: quarterly deck-diff audits of every forecast revision, pinned reference runs for your evidence history, and ensemble audits of history-match sweeps. Offered after a completed pilot — not before.</p>
+        <h3>Recurring work</h3>
+        <p class="tier__p"><b>Not offered yet</b></p>
+        <p>Quarterly deck-diff audits, pinned reference runs and ensemble audits are a possible later service. There is no monthly subscription until a paid pilot and repeat demand exist.</p>
       </div>
     </div>
-    <p class="fine">The $50k figure is the offer, not a claim of market demand. The public Norne case is not a client engagement. The first client audit is a pilot; the retainer is offered only after a completed pilot and a named reviewer.</p>
+    <p class="fine">No client engagement has been completed. The $5–10k pilot is the only public price; the standard audit is quoted from the actual deck, run size, reference and decision at stake. No monthly subscription is offered. The public Norne case is not a client engagement.</p>
     <div class="cta">
       <a class="btn btn--p btn--lg" href="mailto:kunleaz100@gmail.com?subject=Simulation%20audit%20enquiry">Send a deck and run</a>
     </div>
@@ -299,7 +306,7 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
   <div class="wrap wrap--narrow">
     <p class="eyebrow">FAQ</p>
     <h2>Straight answers.</h2>
-    <details><summary>Does haql-engine replace Eclipse or CMG?</summary><p>No. It audits their output and cross-checks the physics. The engine is an independent implementation for verification, not a production simulator; it supports SPE1-class Cartesian decks today, not full-field corner-point models.</p></details>
+    <details><summary>Does haql-engine replace Eclipse or CMG?</summary><p>No. It audits their output and cross-checks the physics. The engine is an independent implementation for verification, not a production simulator. It supports SPE1 and the SPE9 benchmark schedule, but SPE9 does not pass the comparison gate and arbitrary full-field corner-point workflows are not validated.</p></details>
     <details><summary>Is it faster?</summary><p>Relative to its own previous version, yes: the analytic Jacobian cut the full SPE1 run from 504–618 s to 49.0 s at the 1e-6 gate. Relative to OPM Flow, no — OPM Flow takes 14.8 s on the same host, so the engine is about 3.3× slower. The value is independent verification, not speed.</p></details>
     <details><summary>What exactly does the audit check?</summary><p>Field material balance from the run's own in-place and cumulative vectors; Newton convergence and solver-log health; cell-by-cell pressure, saturation, BHP, oil rate and water cut against a reference; and input integrity — PVT, relperm, grid, units and schedule. It does not judge geology, upscaling, SCAL or history match.</p></details>
     <details><summary>What if my run has no balance vectors?</summary><p>The audit can instrument the deck with output-only FOIP/FWIP/FGIP vectors and re-run it in OPM Flow, then audit the re-run. The report records both runs and says the re-run is an independent reproduction, not your original run. Without that, the gate is UNKNOWN, not passed.</p></details>
