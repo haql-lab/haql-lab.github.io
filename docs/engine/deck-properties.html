@@ -124,7 +124,7 @@ KRG 0.95 /</code></pre>
         <h2>From static grid to a deck model</h2>
         <p>The standard SPE9 deck is Cartesian: <strong>24 × 25 × 15 = 9,000 cells</strong>. Its published grid uses <code>DX</code>, <code>DY</code>, <code>DZ</code>, <code>TOPS</code> and <code>PERMX</code>, not corner-point <code>COORD</code>/<code>ZCORN</code>. Starting with corner-point geometry would add geometric risk before the property and schedule layers are deck-driven.</p>
         <p>The model builder now closes the static and schedule part: <code>EQUIL</code>/<code>RSVD</code> initial state, 25 producers with three completions each, one water injector with five completions, wildcard <code>WCONPROD</code> records, and 90 <code>TSTEP</code> entries. <code>run_deck.py</code> is a generic driver over that model, not an SPE9-only wrapper.</p>
-        <p>Unsupported features still fail at the boundary. The builder raises <code>ModelError</code> for non-FIELD units, corner-point geometry, <code>ACTNUM</code>, faults, multiple regions, <code>DRSDT</code>, <code>DATES</code>, <code>WCONHIST</code>, <code>WELTARG</code>, <code>WELOPEN</code>, <code>WELSHUT</code> and group controls. Missing tables never fall back to SPE1 properties.</p>
+        <p>Unsupported features still fail at the boundary. The builder raises <code>ModelError</code> for non-FIELD units, corner-point geometry, <code>ACTNUM</code>, faults, multiple regions, <code>DRSDT</code>, <code>WELOPEN</code>, <code>WELSHUT</code> and group controls. <code>START</code>/<code>DATES</code>, <code>WCONHIST</code> (ORAT/WRAT/GRAT) and <code>WELTARG</code> (rate/BHP) are accepted at their schedule position. Missing tables never fall back to SPE1 properties.</p>
       </section>
 
       <section id="use">
@@ -214,7 +214,7 @@ python3 selftest.py</code></pre>
           <li><strong>No DRSDT.</strong> <code>DRSDT</code> is rejected rather than ignored. The historical SPE1 replay keeps its separate frozen-Rs <code>DRSDT=0</code> path.</li>
           <li><strong>Corner-point support is static-first.</strong> <code>COORD</code>/<code>ZCORN</code>/<code>ACTNUM</code>, binary EGRID and <code>FAULTS</code>/<code>MULTFLT</code> are implemented for the static grid, but there is no validated full-field corner-point dynamic run, no local refinement and no fault juxtaposition model.</li>
           <li><strong>One table per keyword, one region.</strong> Multiple PVT/rock/saturation regions and <code>EQUALS</code> are not dispatched yet.</li>
-          <li><strong>No group or historical controls.</strong> Group controls, shut-ins, <code>DATES</code>, <code>WCONHIST</code>, <code>WELTARG</code>, <code>WELOPEN</code> and <code>WELSHUT</code> are rejected.</li>
+          <li><strong>Limited schedule controls.</strong> <code>START</code>/<code>DATES</code>, <code>WCONHIST</code> (ORAT/WRAT/GRAT) and <code>WELTARG</code> (rate/BHP) are supported. Group controls, <code>WELOPEN</code>/<code>WELSHUT</code> status changes and <code>LRAT</code>/<code>RESV</code> history modes are rejected.</li>
           <li><strong>Piecewise-linear interpolation.</strong> Derivatives are one-sided at exact table knots, the same convention as the SPE1 path.</li>
         </ul>
       </section>

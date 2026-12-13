@@ -203,7 +203,7 @@
           <li><strong>Rate control.</strong> The well target is a surface phase rate. The well BHP is an extra unknown, and the rate constraint <code>Σ q<sub>p</sub> = q<sub>target</sub></code> replaces the corresponding well equation. <code>WCONPROD</code> supports <code>ORAT</code> and <code>BHP</code>; <code>WCONINJE</code> supports water or gas rate and <code>BHP</code>.</li>
           <li><strong>BHP control.</strong> The bottom-hole pressure is prescribed. The well source terms use the fixed BHP and no extra unknown is created.</li>
         </ul>
-        <p>Wildcard well names are matched with shell-style patterns. Schedule changes apply at the beginning of the next <code>TSTEP</code>; a control record after the last step is rejected. <code>DATES</code>, <code>WCONHIST</code>, <code>WELTARG</code>, <code>WELOPEN</code>, <code>WELSHUT</code>, group controls and multi-segment wells are not implemented.</p>
+        <p>Wildcard well names are matched with shell-style patterns. Schedule changes apply at the beginning of the next time point; a control record after the final step is rejected. <code>START</code> and <code>DATES</code> are converted to elapsed days, and <code>WCONHIST</code> (ORAT/WRAT/GRAT) and <code>WELTARG</code> (rate/BHP) are applied at their schedule position. <code>WELOPEN</code>, <code>WELSHUT</code>, group controls and multi-segment wells are not implemented.</p>
 
         <h3 id="bhp-limits">4.3 BHP limits</h3>
         <p>A producer may carry a minimum BHP and an injector a maximum BHP. The limit is enforced inside the accepted step, not only in post-processing:</p>
@@ -265,10 +265,10 @@ dissolved:  v = R<sub>s</sub>,  S<sub>g</sub> = 0,                 S<sub>o</sub>
             <tr><td>GRID</td><td><code>DX</code>, <code>DY</code>, <code>DZ</code>, <code>TOPS</code>, <code>COORD</code>, <code>ZCORN</code>, <code>ACTNUM</code>, <code>FAULTS</code>, <code>MULTFLT</code>, <code>INCLUDE</code>, <code>COPY</code>, <code>MULTIPLY</code></td><td>Cartesian and corner-point; EGRID via <code>--egrid</code></td></tr>
             <tr><td>PROPS</td><td><code>PVTO</code>, <code>PVDG</code>, <code>PVTW</code>, <code>DENSITY</code>, <code>ROCK</code>, <code>SWOF</code>, <code>SGOF</code>, <code>SWL</code>, <code>SWCR</code>, <code>SWU</code>, <code>SGL</code>, <code>SGCR</code>, <code>SGU</code>, <code>KRW</code>, <code>KRG</code>, <code>KRO</code></td><td>One PVT/relperm/rock region</td></tr>
             <tr><td>SOLUTION</td><td><code>EQUIL</code>, <code>RSVD</code>, <code>AQUFETP</code>, <code>AQUANCON</code></td><td>Hydrostatic equilibrium; one-cell Fetkovich aquifer</td></tr>
-            <tr><td>SCHEDULE</td><td><code>WELSPECS</code>, <code>COMPDAT</code>, <code>WCONPROD</code>, <code>WCONINJE</code>, <code>TSTEP</code></td><td>Rate/BHP control, multi-completion wells, BHP limits</td></tr>
+            <tr><td>SCHEDULE</td><td><code>WELSPECS</code>, <code>COMPDAT</code>, <code>WCONPROD</code>, <code>WCONINJE</code>, <code>WCONHIST</code>, <code>WELTARG</code>, <code>TSTEP</code>, <code>START</code>, <code>DATES</code></td><td>Rate/BHP control, multi-completion wells, BHP limits, observed producer rates and calendar dates</td></tr>
           </tbody>
         </table>
-        <p>Not supported: <code>METRIC</code>, <code>LAB</code>, <code>DATES</code>, <code>WCONHIST</code>, <code>WELTARG</code>, <code>WELOPEN</code>, <code>WELSHUT</code>, group controls, <code>MULTNUM</code>, <code>DRSDT</code> (except the historical DRSDT=0 path in the SPE1 driver), <code>STONE</code>/<code>STONE1</code>/<code>STONE2</code>, multiple PVT or relperm regions, Carter-Tracy and other aquifer types, local grid refinement, dual porosity, multi-segment wells, compositional and thermal options, and geomechanics. Unsupported keywords raise an explicit model error; they are not ignored.</p>
+        <p>Not supported: <code>METRIC</code>, <code>LAB</code>, <code>WELOPEN</code>, <code>WELSHUT</code>, group controls, <code>MULTNUM</code>, <code>DRSDT</code> (except the historical DRSDT=0 path in the SPE1 driver), <code>STONE</code>/<code>STONE1</code>/<code>STONE2</code>, multiple PVT or relperm regions, Carter-Tracy and other aquifer types, local grid refinement, dual porosity, multi-segment wells, compositional and thermal options, and geomechanics. Unsupported keywords raise an explicit model error; they are not ignored.</p>
         <p>The parser treats the deck as untrusted input: it limits file size, include count and depth, <code>N*value</code> expansion, token count and grid size.</p>
       </section>
 
@@ -331,7 +331,7 @@ dissolved:  v = R<sub>s</sub>,  S<sub>g</sub> = 0,                 S<sub>o</sub>
           <li><strong>No full-field validation.</strong> SPE9 runs but fails the comparison. No client field has been validated. The initial OIP is already 0.108% low before flow.</li>
           <li><strong>No history matching.</strong> The uncertainty ensemble is not conditioned to observed production. P10/P50/P90 outputs are descriptive statistics of the supplied model and distributions, not reserves.</li>
           <li><strong>Faults are transmissibility multipliers.</strong> There is no juxtaposition, shale-gouge, capillary-entry-pressure or geomechanical seal model.</li>
-          <li><strong>Wells are simple.</strong> No multi-segment wells, no wellbore storage, no skin, no group controls, no <code>DATES</code> handling.</li>
+          <li><strong>Wells are simple.</strong> No multi-segment wells, no wellbore storage, no skin, no group controls, no <code>WELOPEN</code>/<code>WELSHUT</code> status changes.</li>
           <li><strong>The solver is single-threaded.</strong> Parallelism is at the ensemble level, one process per realization.</li>
           <li><strong>No commercial support commitment.</strong> There is no SLA, no enterprise security certification, and no client field audit.</li>
         </ul>

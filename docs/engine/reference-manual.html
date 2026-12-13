@@ -78,7 +78,7 @@
       <section id="about">
         <h2>1. About this manual</h2>
         <p>The input is an Eclipse-style data deck. The parser is intentionally strict: a record that the solver cannot honour raises a model or schedule error instead of being ignored. That behaviour is part of the safety model, because a silently ignored keyword can produce a plausible but wrong run.</p>
-        <p>The supported subset is a single <code>FIELD</code>-unit case with one PVT/relperm/rock region, Cartesian or corner-point geometry, hydrostatic equilibrium, simple wells and a <code>TSTEP</code> schedule. It is not a complete Eclipse input implementation.</p>
+        <p>The supported subset is a single <code>FIELD</code>-unit case with one PVT/relperm/rock region, Cartesian or corner-point geometry, hydrostatic equilibrium, simple wells and a <code>TSTEP</code> or <code>START</code>/<code>DATES</code> schedule. It is not a complete Eclipse input implementation.</p>
         <p>Each entry below states the record data, defaults and restrictions. Record items are numbered from 1. A defaulted item is written with the Eclipse <code>n*</code> convention, for example <code>1*</code> for one defaulted item.</p>
       </section>
 
@@ -314,10 +314,44 @@ MULTFLT
         <h3 id="tstep">TSTEP</h3>
         <p><strong>Purpose:</strong> advance the schedule by one or more report steps.</p>
         <p><strong>Data:</strong> one or more positive step lengths in days; <code>N*value</code> expansion is supported.</p>
-        <p><strong>Default:</strong> none; a deck with no <code>TSTEP</code> is rejected.</p>
-        <p><strong>Restrictions:</strong> <code>DATES</code> is not implemented. Control records apply at the next <code>TSTEP</code>; a control record after the last step is rejected.</p>
+        <p><strong>Default:</strong> none; a deck with neither <code>TSTEP</code> nor <code>DATES</code> is rejected.</p>
+        <p><strong>Restrictions:</strong> control records apply at the next time point; a control record after the final step is rejected. A <code>TSTEP</code> may follow a <code>DATES</code> record.</p>
         <pre><code>TSTEP
 30*10 /</code></pre>
+
+        <h3 id="start">START</h3>
+        <p><strong>Purpose:</strong> set the calendar date used by <code>DATES</code>.</p>
+        <p><strong>Data:</strong> <code>DAY 'MON' YEAR</code>; the month may be quoted or a number, and a two-digit year is read as 20xx.</p>
+        <p><strong>Default:</strong> none; <code>DATES</code> before <code>START</code> is rejected.</p>
+        <p><strong>Restrictions:</strong> one <code>START</code> record. The date is converted to elapsed days; it is not written to a restart file.</p>
+        <pre><code>START
+1 'JAN' 2020 /</code></pre>
+
+        <h3 id="dates">DATES</h3>
+        <p><strong>Purpose:</strong> advance the schedule to a calendar date.</p>
+        <p><strong>Data:</strong> one slash-terminated <code>DAY 'MON' YEAR</code> record per date.</p>
+        <p><strong>Default:</strong> none.</p>
+        <p><strong>Restrictions:</strong> each date must move forward from the previous date or <code>TSTEP</code>; a zero or backward step is rejected. The resulting step length is in days and can be fractional if a preceding <code>TSTEP</code> was fractional.</p>
+        <pre><code>DATES
+1 'FEB' 2020 /
+1 'MAR' 2020 /
+/</code></pre>
+
+        <h3 id="wconhist">WCONHIST</h3>
+        <p><strong>Purpose:</strong> apply an observed producer rate for a history period.</p>
+        <p><strong>Data:</strong> <code>NAME STATUS CONTROL ORAT WRAT GRAT ... BHP</code>.</p>
+        <p><strong>Default:</strong> status <code>OPEN</code>; control <code>ORAT</code>.</p>
+        <p><strong>Restrictions:</strong> only <code>ORAT</code>, <code>WRAT</code> and <code>GRAT</code> are accepted; <code>LRAT</code>, <code>RESV</code> and <code>SHUT</code>/<code>STOP</code> are rejected. The observed rate is held until the recorded BHP limit is reached, then the existing limit switch moves the well to BHP control.</p>
+        <pre><code>WCONHIST
+'PROD' 'OPEN' 'ORAT' 1200 4* 1000 /</code></pre>
+
+        <h3 id="weltarg">WELTARG</h3>
+        <p><strong>Purpose:</strong> change an existing well target at a schedule time point.</p>
+        <p><strong>Data:</strong> <code>NAME CONTROL VALUE</code>.</p>
+        <p><strong>Default:</strong> none.</p>
+        <p><strong>Restrictions:</strong> control may be <code>ORAT</code>, <code>WRAT</code>, <code>GRAT</code>, <code>RATE</code> or <code>BHP</code>. A phase target that conflicts with an injector's <code>WELSPECS</code> phase is rejected. Wildcards follow the same matching rule as <code>WCONPROD</code>.</p>
+        <pre><code>WELTARG
+'PROD' 'ORAT' 900 /</code></pre>
       </section>
 
       <section id="unsupported">
@@ -330,7 +364,7 @@ MULTFLT
             <tr><td>Grid</td><td><code>MULTNUM</code>, local grid refinement, radial grids, dual-porosity/dual-permeability, automatic upscaling</td></tr>
             <tr><td>Properties</td><td><code>DRSDT</code> (except the fixed SPE1 path), <code>STONE</code>, <code>STONE1</code>, <code>STONE2</code>, multiple PVT/relperm/rock regions</td></tr>
             <tr><td>Aquifers</td><td><code>AQUCT</code>, <code>AQUFET</code>, <code>AQUFLUX</code>, <code>AQUCHGAS</code>, <code>AQUCHWAT</code>, <code>AQUCON</code>, <code>AQUANCONL</code>, multi-cell connections</td></tr>
-            <tr><td>Schedule</td><td><code>DATES</code>, <code>WCONHIST</code>, <code>WELTARG</code>, <code>WELOPEN</code>, <code>WELSHUT</code>, group controls, <code>GCONPROD</code>, <code>GCONINJE</code>, <code>GRUPTREE</code>, <code>GRUPNET</code>, multi-segment wells</td></tr>
+            <tr><td>Schedule</td><td><code>WELOPEN</code>, <code>WELSHUT</code>, group controls, <code>GCONPROD</code>, <code>GCONINJE</code>, <code>GRUPTREE</code>, <code>GRUPNET</code>, multi-segment wells, <code>LRAT</code>/<code>RESV</code> history modes</td></tr>
             <tr><td>Physics</td><td>Compositional EOS, thermal, chemical reactions, geomechanics, hysteresis, vaporised oil</td></tr>
           </tbody>
         </table>
