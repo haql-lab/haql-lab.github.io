@@ -67,7 +67,7 @@
           <a class="menu__item" href="haql-engine.html"><b>haql-engine</b><span>Simulation audit</span></a>
           <a class="menu__item" href="haql-units.html"><b>haql-units</b><span>Unit conversions · MIT</span></a>
           <a class="menu__item" href="haql-coords.html"><b>haql-coords</b><span>Wellbore math · MIT</span></a>
-          <a class="menu__all" href="index.html#tools">All ten tools →</a>
+          <a class="menu__all" href="index.html#tools">All ten data tools →</a>
         </div>
       </details>
       <a href="haql-copilot.html">Copilot</a>
@@ -130,7 +130,7 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
     <div class="io">
       <div class="io__b">
         <h4>The engine</h4>
-        <p>Three-phase black oil — oil, water, free gas and dissolved gas — with implicit finite volumes, TPFA fluxes, upstream mobility, Peaceman wells, variable switching between <code>Sg</code> and <code>Rs</code>, and an analytic three-phase Jacobian. Python/NumPy, one CPU thread, Cartesian and corner-point hexahedral grids. Deck PVT/relperm tables, the 9,000-cell SPE9 model and its 26-well, 90-step schedule now load through the same driver. Native time-stepping runs SPE9, but <strong>SPE9 is not validated</strong>: the current 400-day run conserves mass and respects its BHP limits, then fails the OPM comparison on oil, water and pressure. SPE1 remains a published comparison, not a pass of the strict gate. It is a verification instrument, not a production simulator. <a href="docs/engine/deck-properties.html">See the deck and SPE9 status →</a> · <a href="docs/engine/analytic-jacobian.html">How the Jacobian works →</a></p>
+        <p>Three-phase black oil — oil, water, free gas and dissolved gas — with implicit finite volumes, TPFA fluxes, upstream mobility, Peaceman wells with per-connection skin and well-level <code>WELOPEN</code>/<code>WELSHUT</code>/<code>WPIMULT</code>, variable switching between <code>Sg</code> and <code>Rs</code>, and an analytic three-phase Jacobian. Python/NumPy, one CPU thread, Cartesian and corner-point hexahedral grids. Deck PVT/relperm tables, the 9,000-cell SPE9 model and its 26-well, 90-step schedule now load through the same driver. Every accepted step can record per-connection rates, pressures and Peaceman indices with <code>--well-detail</code>. Native time-stepping runs SPE9, but <strong>SPE9 is not validated</strong>: the current 400-day run conserves mass and respects its BHP limits, then fails the OPM comparison on oil, water and pressure. SPE1 remains a published comparison, not a pass of the strict gate. It is a verification instrument, not a production simulator. <a href="docs/engine/deck-properties.html">See the deck and SPE9 status →</a> · <a href="docs/engine/analytic-jacobian.html">How the Jacobian works →</a></p>
       </div>
       <div class="io__b">
         <h4>The audit</h4>
@@ -159,6 +159,10 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
       <article class="pain">
         <h3>No hidden clock</h3>
         <p>By default no wall-clock timestamp enters the report — re-runs are byte-stable. If the client wants a date on the deliverable, it is passed explicitly (<code>--stamp</code>), never picked up from the environment.</p>
+      </article>
+      <article class="pain">
+        <h3>Accepted-step hash chain</h3>
+        <p>Each accepted engine step carries a SHA-256 link over its canonical record and a separate <code>state_sha256</code> over the raw pressure/saturation/mode/time vector. <code>run_deck.py --verify-chain</code> rejects an edited record; <code>--compare-chains</code> names the first step where two independent replays diverge.</p>
       </article>
       <article class="pain">
         <h3>Selfcheck and doctor</h3>
@@ -216,14 +220,14 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
     <h2>The scorecard, including the failures.</h2>
     <div class="stats">
       <div class="stat"><b>4.6e-7</b><span>SPE1 oil mass balance, 3,285 days — gate 1e-6</span></div>
-      <div class="stat"><b>3.13%</b><span>SPE1 cumulative oil vs OPM Flow — RMS 1.6%</span></div>
+      <div class="stat"><b>3.13%</b><span>final SPE1 cumulative-oil gap vs OPM Flow — 1.57% RMS</span></div>
       <div class="stat"><b>3.6%</b><span>SPE1 flowing BHP RMS vs OPM Flow</span></div>
       <div class="stat"><b>113,344</b><span>Norne cells audited — 44,927 active</span></div>
-      <div class="stat"><b>169</b><span>automated checks passing, including BHP-limit enforcement</span></div>
-      <div class="stat"><b>4.35%</b><span>SPE9 cumulative-oil miss at 400 d — a failed comparison, not validation</span></div>
+      <div class="stat"><b>194</b><span>engine checks passing, including well lifecycle and BHP-limit enforcement</span></div>
+      <div class="stat"><b>4.18%</b><span>SPE9 cumulative-oil miss at 400 d — a failed comparison, not validation</span></div>
     </div>
     <p class="fine">SPE1 is a comparison, not a pass of the pre-registered 1 psi / 1e-3 saturation gate: the 3.13% cumulative-oil gap is real and largest late in the run. The analytic Jacobian cut the full 3,285-day run to 49.0 s (129 steps) at the same 1e-6 conservation gate; OPM Flow takes 14.8 s on this host, so the engine is about 3.3× slower. It is an independent, conservative check, not a speed record.</p>
-    <p class="fine"><strong>SPE9 status:</strong> the 400-day run is a single execution record, not yet replay-verified. It is published as a failure, not as validation: FOPT −4.354%, FWPT −18.620%, FWIT −22.116%, worst producer BHP 43.5%, and initial OIP 0.108% low before flow. A post-fix 900-day run and an exact 370-day field comparison are still open.</p>
+    <p class="fine"><strong>SPE9 status:</strong> the 400-day reported history reproduced exactly across independent executions, and its first 45 accepted states are bit-identical to the 370-day run. It is published as a failure, not as validation: FOPT −4.182%, FWPT −17.780%, FWIT −22.063%, worst producer BHP 43.507%, and initial OIP 0.108% low before flow. The exact 370-day field comparison also fails: pressure RMSE 60.815 psi, max 417.021 psi at cell 1019; water-saturation max 0.130939 at cell 8748. A post-fix 900-day run is still open.</p>
 
     <div class="pains">
       <article class="pain">
@@ -244,7 +248,7 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
       </article>
       <article class="pain">
         <h3>SPE9 400-day — implemented, not validated</h3>
-        <p>The full 26-well schedule now runs: 48 accepted steps, 0 rejections, 2,144.6 s, material balance inside 1.4e-8, and no recorded BHP outside its control limit. It still fails the OPM comparison — FOPT <b>−4.354%</b>, FWPT <b>−18.620%</b>, FWIT <b>−22.116%</b>, worst producer BHP <b>43.5%</b> (PRODU19) — and initial OIP is <b>0.108%</b> low before flow. This is a single execution record; the exact replay is pending. Do not cite it as validation.</p>
+        <p>The full 26-well schedule now runs: 48 accepted steps, 0 rejections, 1,385.2 s, material balance inside 5.9e-9, and no recorded BHP outside its control limit. It still fails the OPM comparison — FOPT <b>−4.182%</b>, FWPT <b>−17.780%</b>, FWIT <b>−22.063%</b>, worst producer BHP <b>43.507%</b> (PRODU19) — and initial OIP is <b>0.108%</b> low before flow. The exact 370-day field comparison also fails: pressure RMSE <b>60.815 psi</b>, max <b>417.021 psi</b> at cell 1019; water-saturation max <b>0.130939</b> at cell 8748. The per-connection audit reconciles every well total exactly. The 400-day reported history reproduced exactly across independent executions, and the first 45 accepted states are bit-identical to the 370-day run. Do not cite it as validation.</p>
       </article>
     </div>
   </div>
@@ -256,7 +260,7 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
     <p class="eyebrow">Honest limits</p>
     <h2>What this is not.</h2>
     <ul class="plain">
-      <li><b>Not a replacement simulator.</b> Native time-stepping now runs SPE1 and the SPE9 benchmark. SPE9 is implemented but not validated: the 400-day run completes and conserves mass, then misses FOPT by 4.354%, FWPT by 18.620%, FWIT by 22.116% and the worst producer BHP by 43.5%; the exact replay is still pending and no post-fix 900-day run exists. A binary EGRID/corner-point static reader is present, but arbitrary full-field workflows, fault-generated NNCs and pinch-outs are not validated. Cartesian and hexahedral grids, single-threaded Python. The engine is a cross-check, not a development-planning tool.</li>
+      <li><b>Not a replacement simulator.</b> Native time-stepping now runs SPE1 and the SPE9 benchmark. SPE9 is implemented but not validated: the 400-day run completes and conserves mass, then misses FOPT by 4.182%, FWPT by 17.780%, FWIT by 22.063% and the worst producer BHP by 43.507%; the exact 370-day field comparison also fails (pressure RMSE 60.815 psi, max 417.021 psi; water-saturation max 0.130939). The 400-day reported history reproduced exactly across independent executions and the first 45 accepted states are bit-identical to the 370-day run, but no post-fix 900-day run exists. A binary EGRID/corner-point static reader is present, but arbitrary full-field workflows, fault-generated NNCs and pinch-outs are not validated. Cartesian and hexahedral grids, single-threaded Python. The engine is a cross-check, not a development-planning tool.</li>
       <li><b>Not faster.</b> About 3.3× slower than OPM Flow on SPE1 at the 1e-6 mass-balance gate (49.0 s vs 14.8 s). The analytic Jacobian removed the finite-difference tax, but this is not a throughput claim.</li>
       <li><b>Not a geology or reserves audit.</b> The audit checks numerical and input integrity. It does not judge upscaling, SCAL, hysteresis, history match, or whether the field will produce what the model says.</li>
       <li><b>No client field audit yet.</b> The Norne case is public; it is not a client engagement. The first client audit is priced and scoped as a pilot, with success criteria signed before work starts.</li>
@@ -294,7 +298,7 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
         <p>Quarterly deck-diff audits, pinned reference runs and ensemble audits are a possible later service. There is no monthly subscription until a paid pilot and repeat demand exist.</p>
       </div>
     </div>
-    <p class="fine">No client engagement has been completed. Pricing is provided in a written quote after technical scoping; it is not published on this page. No monthly subscription is offered. The public Norne case is not a client engagement.</p>
+    <p class="fine">No client engagement has been completed. Pricing is provided in a written quote after technical scoping; it is not published on this page. No monthly subscription is offered. The audit is a separate per-engagement service, not part of a separately licensed data tool. The public Norne case is not a client engagement.</p>
     <div class="cta">
       <a class="btn btn--p btn--lg" href="mailto:kunleaz100@gmail.com?subject=Simulation%20audit%20enquiry">Send a deck and run</a>
     </div>
@@ -364,7 +368,7 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
         <ul>
           <li><a href="haql-units.html">haql-units (MIT)</a></li>
           <li><a href="haql-coords.html">haql-coords (MIT)</a></li>
-          <li><a href="sample-audit.json" download>Sample audit JSON</a></li>
+          <li><a href="sample-audit.json" download>Sample report (fixture)</a></li>
           <li><a href="https://github.com/haql-lab" rel="noopener">GitHub organisation</a></li>
         </ul>
       </div>

@@ -285,19 +285,19 @@ MULTFLT
 /</code></pre>
 
         <h3 id="compdat">COMPDAT</h3>
-        <p><strong>Purpose:</strong> define open well completions and the wellbore diameter.</p>
-        <p><strong>Data:</strong> <code>NAME  I  J  K1  K2  STATUS  ...  DIAMETER</code>. The diameter is item 9.</p>
-        <p><strong>Default:</strong> status <code>OPEN</code>; diameter <code>1.0 ft</code>.</p>
-        <p><strong>Restrictions:</strong> only <code>OPEN</code> is accepted; a completion in an inactive cell is rejected. A completion contributes its own Peaceman index and depth offset.</p>
+        <p><strong>Purpose:</strong> define open well completions, the wellbore diameter and the connection skin.</p>
+        <p><strong>Data:</strong> <code>NAME  I  J  K1  K2  STATUS  ...  DIAMETER  SKIN</code>. Diameter is item 9 and skin item 10.</p>
+        <p><strong>Default:</strong> status <code>OPEN</code>; diameter <code>1.0 ft</code>; skin <code>0.0</code>.</p>
+        <p><strong>Restrictions:</strong> only <code>OPEN</code> is accepted; a completion in an inactive cell is rejected. A positive skin reduces the Peaceman index; a negative skin that makes the index denominator non-positive is rejected. A completion contributes its own Peaceman index and depth offset.</p>
         <pre><code>COMPDAT
-'PROD' 1 1 1 1 'OPEN' 1* 1* 1 /
+'PROD' 1 1 1 1 'OPEN' 1* 1* 1 5 /
 /</code></pre>
 
         <h3 id="wconprod">WCONPROD</h3>
         <p><strong>Purpose:</strong> set a producer control and its limit.</p>
         <p><strong>Data:</strong> <code>NAME  STATUS  CONTROL  OIL_RATE  ...  BHP</code>. The oil-rate target is item 4 and the BHP item is item 9.</p>
         <p><strong>Default:</strong> control <code>ORAT</code>; status <code>OPEN</code>.</p>
-        <p><strong>Restrictions:</strong> only <code>OPEN</code>, <code>ORAT</code>, <code>RATE</code> and <code>BHP</code> are accepted. Water-rate, gas-rate and liquid-rate targets are not modelled. The BHP item becomes the producer's minimum BHP limit.</p>
+        <p><strong>Restrictions:</strong> status may be <code>OPEN</code> or <code>SHUT</code>; <code>STOP</code> and <code>AUTO</code> are rejected. Control may be <code>ORAT</code>, <code>RATE</code> or <code>BHP</code>. Water-rate, gas-rate and liquid-rate targets are not modelled. The BHP item becomes the producer's minimum BHP limit. A <code>SHUT</code> record closes the matched producers; <code>WELOPEN</code> is required to reopen them.</p>
         <pre><code>WCONPROD
 'PROD' 'OPEN' 'ORAT' 1000 4* 1000 /
 /</code></pre>
@@ -306,7 +306,7 @@ MULTFLT
         <p><strong>Purpose:</strong> set an injector control and its limit.</p>
         <p><strong>Data:</strong> <code>NAME  TYPE  STATUS  CONTROL  RATE  ...  BHP</code>. The rate target is item 5 and the BHP item is item 7.</p>
         <p><strong>Default:</strong> control <code>RATE</code>; status <code>OPEN</code>.</p>
-        <p><strong>Restrictions:</strong> only <code>OPEN</code>, <code>RATE</code>, <code>ORAT</code> and <code>BHP</code> are accepted. The injected phase comes from <code>WELSPECS</code> (<code>WATER</code> or <code>GAS</code>). The BHP item becomes the injector's maximum BHP limit.</p>
+        <p><strong>Restrictions:</strong> status may be <code>OPEN</code> or <code>SHUT</code>; <code>STOP</code> and <code>AUTO</code> are rejected. Control may be <code>RATE</code>, <code>ORAT</code> or <code>BHP</code>. The injected phase comes from <code>WELSPECS</code> (<code>WATER</code> or <code>GAS</code>). The BHP item becomes the injector's maximum BHP limit. A <code>SHUT</code> record closes the matched injectors; <code>WELOPEN</code> is required to reopen them.</p>
         <pre><code>WCONINJE
 'INJ' 'WATER' 'OPEN' 'RATE' 2000 1* 5000 /
 /</code></pre>
@@ -341,7 +341,7 @@ MULTFLT
         <p><strong>Purpose:</strong> apply an observed producer rate for a history period.</p>
         <p><strong>Data:</strong> <code>NAME STATUS CONTROL ORAT WRAT GRAT ... BHP</code>.</p>
         <p><strong>Default:</strong> status <code>OPEN</code>; control <code>ORAT</code>.</p>
-        <p><strong>Restrictions:</strong> only <code>ORAT</code>, <code>WRAT</code> and <code>GRAT</code> are accepted; <code>LRAT</code>, <code>RESV</code> and <code>SHUT</code>/<code>STOP</code> are rejected. The observed rate is held until the recorded BHP limit is reached, then the existing limit switch moves the well to BHP control.</p>
+        <p><strong>Restrictions:</strong> only <code>ORAT</code>, <code>WRAT</code> and <code>GRAT</code> are accepted; <code>LRAT</code>, <code>RESV</code> and <code>STOP</code> are rejected. A <code>SHUT</code> status closes the matched producers. The observed rate is held until the recorded BHP limit is reached, then the existing limit switch moves the well to BHP control.</p>
         <pre><code>WCONHIST
 'PROD' 'OPEN' 'ORAT' 1200 4* 1000 /</code></pre>
 
@@ -352,6 +352,30 @@ MULTFLT
         <p><strong>Restrictions:</strong> control may be <code>ORAT</code>, <code>WRAT</code>, <code>GRAT</code>, <code>RATE</code> or <code>BHP</code>. A phase target that conflicts with an injector's <code>WELSPECS</code> phase is rejected. Wildcards follow the same matching rule as <code>WCONPROD</code>.</p>
         <pre><code>WELTARG
 'PROD' 'ORAT' 900 /</code></pre>
+
+        <h3 id="welopen">WELOPEN</h3>
+        <p><strong>Purpose:</strong> reopen or close a well at a schedule time point.</p>
+        <p><strong>Data:</strong> <code>NAME STATUS</code>; the status is <code>OPEN</code> or <code>SHUT</code>.</p>
+        <p><strong>Default:</strong> none.</p>
+        <p><strong>Restrictions:</strong> well-level only. Completion-specific I/J/K selection and the <code>STOP</code>/<code>AUTO</code> states are rejected rather than widened to the whole well. A shut well keeps its scheduled control and target, contributes no connection flow, and owns no BHP unknown; reopening restores the completion indices. Wildcards are accepted.</p>
+        <pre><code>WELOPEN
+'PROD' 'OPEN' /</code></pre>
+
+        <h3 id="welshut">WELSHUT</h3>
+        <p><strong>Purpose:</strong> close one or more wells at a schedule time point.</p>
+        <p><strong>Data:</strong> one or more well-name patterns.</p>
+        <p><strong>Default:</strong> none.</p>
+        <p><strong>Restrictions:</strong> well-level only; completion-specific selection is rejected. The operation is equivalent to <code>WELOPEN ... SHUT</code> and keeps the well's scheduled control and target for a later reopen.</p>
+        <pre><code>WELSHUT
+'PROD' /</code></pre>
+
+        <h3 id="wpimult">WPIMULT</h3>
+        <p><strong>Purpose:</strong> multiply the Peaceman index of every completion in a well.</p>
+        <p><strong>Data:</strong> <code>NAME MULTIPLIER</code>.</p>
+        <p><strong>Default:</strong> none.</p>
+        <p><strong>Restrictions:</strong> the multiplier must be positive. Well-level only; completion-specific I/J/K selection is rejected. The multiplier applies to the saved open-state indices of a shut well, so it survives a later <code>WELOPEN</code>. This is a schedule operation, not a history match of measured skin.</p>
+        <pre><code>WPIMULT
+'PROD' 0.5 /</code></pre>
       </section>
 
       <section id="unsupported">
@@ -364,7 +388,7 @@ MULTFLT
             <tr><td>Grid</td><td><code>MULTNUM</code>, local grid refinement, radial grids, dual-porosity/dual-permeability, automatic upscaling</td></tr>
             <tr><td>Properties</td><td><code>DRSDT</code> (except the fixed SPE1 path), <code>STONE</code>, <code>STONE1</code>, <code>STONE2</code>, multiple PVT/relperm/rock regions</td></tr>
             <tr><td>Aquifers</td><td><code>AQUCT</code>, <code>AQUFET</code>, <code>AQUFLUX</code>, <code>AQUCHGAS</code>, <code>AQUCHWAT</code>, <code>AQUCON</code>, <code>AQUANCONL</code>, multi-cell connections</td></tr>
-            <tr><td>Schedule</td><td><code>WELOPEN</code>, <code>WELSHUT</code>, group controls, <code>GCONPROD</code>, <code>GCONINJE</code>, <code>GRUPTREE</code>, <code>GRUPNET</code>, multi-segment wells, <code>LRAT</code>/<code>RESV</code> history modes</td></tr>
+            <tr><td>Schedule</td><td>Completion-specific <code>WELOPEN</code>/<code>WELSHUT</code>/<code>WPIMULT</code>, <code>STOP</code>/<code>AUTO</code> well states, group controls, <code>GCONPROD</code>, <code>GCONINJE</code>, <code>GRUPTREE</code>, <code>GRUPNET</code>, multi-segment wells, <code>LRAT</code>/<code>RESV</code> history modes</td></tr>
             <tr><td>Physics</td><td>Compositional EOS, thermal, chemical reactions, geomechanics, hysteresis, vaporised oil</td></tr>
           </tbody>
         </table>
@@ -381,7 +405,12 @@ python3 run_deck.py --deck fixtures/mini_blackoil.DATA \
         <pre><code>python3 run_deck.py --deck case.DATA \
   --egrid case.EGRID --grid-cache /tmp/haql-grid-cache \
   --T 30 --json /tmp/case.json</code></pre>
-        <p>Read the JSON <code>status</code> and <code>qc</code> block first, then the <code>history</code> and <code>warnings</code>. A completed run is not a validated run; the comparison status is in the <a href="/docs/engine/technical-reference.html#verification">Technical Description</a>.</p>
+        <p>Read the JSON <code>status</code> and <code>qc</code> block first, then the <code>history</code> and <code>warnings</code>. Every record carries per-well phase rates; add <code>--well-detail</code> to record each connection's cell, I/J/K, Peaceman index, cell pressure, flowing pressure, drawdown and signed phase rates. A completed run is not a validated run; the comparison status is in the <a href="/docs/engine/technical-reference.html#verification">Technical Description</a>.</p>
+        <p>Verify the per-step record hash chain before citing a JSON:</p>
+        <pre><code>python3 run_deck.py --verify-chain /tmp/mini.json</code></pre>
+        <p>This detects an edited record or a truncated chain. Each record also stores a <code>state_sha256</code> over the raw physical state; two independent runs can be compared on those hashes even when their printed rates agree:</p>
+        <pre><code>python3 run_deck.py --compare-chains /tmp/run_a.json /tmp/run_b.json</code></pre>
+        <p>The comparison names the first step whose time or state hash differs. It is a replay check, not a validation of the physics.</p>
       </section>
 
       <section id="limits">

@@ -124,7 +124,7 @@ KRG 0.95 /</code></pre>
         <h2>From static grid to a deck model</h2>
         <p>The standard SPE9 deck is Cartesian: <strong>24 × 25 × 15 = 9,000 cells</strong>. Its published grid uses <code>DX</code>, <code>DY</code>, <code>DZ</code>, <code>TOPS</code> and <code>PERMX</code>, not corner-point <code>COORD</code>/<code>ZCORN</code>. Starting with corner-point geometry would add geometric risk before the property and schedule layers are deck-driven.</p>
         <p>The model builder now closes the static and schedule part: <code>EQUIL</code>/<code>RSVD</code> initial state, 25 producers with three completions each, one water injector with five completions, wildcard <code>WCONPROD</code> records, and 90 <code>TSTEP</code> entries. <code>run_deck.py</code> is a generic driver over that model, not an SPE9-only wrapper.</p>
-        <p>Unsupported features still fail at the boundary. The builder raises <code>ModelError</code> for non-FIELD units, corner-point geometry, <code>ACTNUM</code>, faults, multiple regions, <code>DRSDT</code>, <code>WELOPEN</code>, <code>WELSHUT</code> and group controls. <code>START</code>/<code>DATES</code>, <code>WCONHIST</code> (ORAT/WRAT/GRAT) and <code>WELTARG</code> (rate/BHP) are accepted at their schedule position. Missing tables never fall back to SPE1 properties.</p>
+        <p>Unsupported features still fail at the boundary. The builder raises an explicit schedule or model error for non-FIELD units, multiple regions, <code>DRSDT</code>, completion-specific <code>WELOPEN</code>/<code>WELSHUT</code>/<code>WPIMULT</code>, <code>STOP</code>/<code>AUTO</code> well states and group controls. <code>START</code>/<code>DATES</code>, <code>WCONHIST</code> (ORAT/WRAT/GRAT), <code>WELTARG</code> (rate/BHP), well-level <code>WELOPEN</code>/<code>WELSHUT</code>, <code>WPIMULT</code> and <code>COMPDAT</code> skin are accepted at their schedule position. Missing tables never fall back to SPE1 properties.</p>
       </section>
 
       <section id="use">
@@ -194,7 +194,7 @@ python3 run_deck.py --deck benchmark/decks/spe9/SPE9.DATA --T 30</code></pre>
         </ul>
         <p>The SPE9 include file copies <code>PERMX</code> to <code>PERMY</code> and <code>PERMZ</code>, then multiplies <code>PERMZ</code> by <code>0.01</code>. The test suite asserts that result, not just that a parser returned a number.</p>
         <div class="doc-callout doc-callout--warn">
-          <p><strong>Implemented, not validated.</strong> The standard deck builds a 9,000-cell model with 25 producers, one injector, 90 steps and 900 days. The post-fix 400-day run completes in 48 accepted steps and passes its own <code>1e-6</code> material-balance gate, but it fails the OPM comparison: FOPT <code>-4.354%</code>, FWPT <code>-18.620%</code>, FWIT <code>-22.116%</code> and worst producer BHP <code>43.5%</code>. The exact post-fix replay is still pending. No SPE9 validation is claimed.</p>
+          <p><strong>Implemented, not validated.</strong> The standard deck builds a 9,000-cell model with 25 producers, one injector, 90 steps and 900 days. The current 400-day run completes in 48 accepted steps and passes its own <code>1e-6</code> material-balance gate, but it fails the OPM comparison: FOPT <code>-4.182%</code>, FWPT <code>-17.780%</code>, FWIT <code>-22.063%</code> and worst producer BHP <code>43.507%</code>. The exact 370-day field comparison is complete: pressure RMSE <code>60.815 psi</code>, max <code>417.021 psi</code> at cell 1019; water-saturation max <code>0.130939</code> at cell 8748. The 400-day reported history reproduced exactly across independent executions, and the first 45 accepted states match the 370-day run bit-for-bit. No SPE9 validation is claimed.</p>
         </div>
       </section>
 
@@ -204,17 +204,17 @@ python3 run_deck.py --deck benchmark/decks/spe9/SPE9.DATA --T 30</code></pre>
 python3 -m unittest -v test_deck_tables
 python3 -m unittest -v test_provenance test_forecast test_geology test_fields
 python3 selftest.py</code></pre>
-        <p><code>test_deck_tables.py</code> covers include expansion, missing/cyclic includes, <code>COPY</code>/<code>MULTIPLY</code>, the SPE9 grid, SPE9 PVT/relperm values, rejection of non-monotonic tables, the SPE1 default-equivalence check, the synthetic end-to-end driver, multi-completion wells, schedule controls, BHP-control parsing and rejection of unsupported <code>DRSDT</code>. The full engine suite currently passes <strong>169 tests</strong>; the selftest remains 11/11.</p>
+        <p><code>test_deck_tables.py</code> covers include expansion, missing/cyclic includes, <code>COPY</code>/<code>MULTIPLY</code>, the SPE9 grid, SPE9 PVT/relperm values, rejection of non-monotonic tables, the SPE1 default-equivalence check, the synthetic end-to-end driver, multi-completion wells, schedule controls, BHP-control parsing and rejection of unsupported <code>DRSDT</code>. The full engine suite currently passes <strong>194 tests</strong>; the selftest remains 11/11.</p>
       </section>
 
       <section id="limits">
         <h2>Limits you should state</h2>
         <ul>
-          <li><strong>SPE9 is implemented but not validated.</strong> The grid, tables, 26 wells and 900-day schedule build and run. The post-fix 400-day comparison fails on oil, water and near-OWC BHP, and the exact replay is pending. This page does not claim an SPE9 history match.</li>
+          <li><strong>SPE9 is implemented but not validated.</strong> The grid, tables, 26 wells and 900-day schedule build and run. The post-fix 400-day comparison fails on oil, water and near-OWC BHP; the exact 370-day field comparison also fails (417 psi worst-cell pressure, 0.131 worst-cell water saturation). The 400-day reported history reproduced exactly across independent executions, and the first 45 accepted states match the 370-day run bit-for-bit. This page does not claim an SPE9 history match.</li>
           <li><strong>No DRSDT.</strong> <code>DRSDT</code> is rejected rather than ignored. The historical SPE1 replay keeps its separate frozen-Rs <code>DRSDT=0</code> path.</li>
           <li><strong>Corner-point support is static-first.</strong> <code>COORD</code>/<code>ZCORN</code>/<code>ACTNUM</code>, binary EGRID and <code>FAULTS</code>/<code>MULTFLT</code> are implemented for the static grid, but there is no validated full-field corner-point dynamic run, no local refinement and no fault juxtaposition model.</li>
           <li><strong>One table per keyword, one region.</strong> Multiple PVT/rock/saturation regions and <code>EQUALS</code> are not dispatched yet.</li>
-          <li><strong>Limited schedule controls.</strong> <code>START</code>/<code>DATES</code>, <code>WCONHIST</code> (ORAT/WRAT/GRAT) and <code>WELTARG</code> (rate/BHP) are supported. Group controls, <code>WELOPEN</code>/<code>WELSHUT</code> status changes and <code>LRAT</code>/<code>RESV</code> history modes are rejected.</li>
+          <li><strong>Limited schedule controls.</strong> <code>START</code>/<code>DATES</code>, <code>WCONHIST</code> (ORAT/WRAT/GRAT), <code>WELTARG</code> (rate/BHP), well-level <code>WELOPEN</code>/<code>WELSHUT</code> and <code>WPIMULT</code> are supported. Group controls, completion-specific status changes and <code>LRAT</code>/<code>RESV</code> history modes are rejected.</li>
           <li><strong>Piecewise-linear interpolation.</strong> Derivatives are one-sided at exact table knots, the same convention as the SPE1 path.</li>
         </ul>
       </section>

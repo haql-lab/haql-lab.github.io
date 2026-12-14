@@ -117,7 +117,7 @@
           <li>One PVT region and one rock/relative-permeability region are supported. Multiple regions are rejected.</li>
           <li>Rock porosity follows a linear compressibility model. There is no geomechanics, compaction table, hysteresis, or thermal expansion.</li>
           <li>Flow is governed by Darcy's law on a finite-volume grid with two-point flux approximation (TPFA) and upstream phase mobility.</li>
-          <li>Wells are source/sink terms with a Peaceman well index and one shared bottom-hole pressure per well. Multi-segment wells, wellbore storage, skin and cross-flow between isolated completions are not modelled.</li>
+          <li>Wells are source/sink terms with a Peaceman well index and one shared bottom-hole pressure per well. The <code>COMPDAT</code> skin factor is applied to the connection index. Multi-segment wells, wellbore storage and cross-flow between isolated completions are not modelled.</li>
           <li>The discretised system conserves oil, water and the gas component to the configured tolerance; it does not guarantee that the geological model is correct.</li>
         </ul>
 
@@ -203,7 +203,7 @@
           <li><strong>Rate control.</strong> The well target is a surface phase rate. The well BHP is an extra unknown, and the rate constraint <code>Σ q<sub>p</sub> = q<sub>target</sub></code> replaces the corresponding well equation. <code>WCONPROD</code> supports <code>ORAT</code> and <code>BHP</code>; <code>WCONINJE</code> supports water or gas rate and <code>BHP</code>.</li>
           <li><strong>BHP control.</strong> The bottom-hole pressure is prescribed. The well source terms use the fixed BHP and no extra unknown is created.</li>
         </ul>
-        <p>Wildcard well names are matched with shell-style patterns. Schedule changes apply at the beginning of the next time point; a control record after the final step is rejected. <code>START</code> and <code>DATES</code> are converted to elapsed days, and <code>WCONHIST</code> (ORAT/WRAT/GRAT) and <code>WELTARG</code> (rate/BHP) are applied at their schedule position. <code>WELOPEN</code>, <code>WELSHUT</code>, group controls and multi-segment wells are not implemented.</p>
+        <p>Wildcard well names are matched with shell-style patterns. Schedule changes apply at the beginning of the next time point; a control record after the final step is rejected. <code>START</code> and <code>DATES</code> are converted to elapsed days, and <code>WCONHIST</code> (ORAT/WRAT/GRAT), <code>WELTARG</code> (rate/BHP), well-level <code>WELOPEN</code>/<code>WELSHUT</code> and <code>WPIMULT</code> are applied at their schedule position. Group controls, completion-specific status changes and multi-segment wells are not implemented.</p>
 
         <h3 id="bhp-limits">4.3 BHP limits</h3>
         <p>A producer may carry a minimum BHP and an injector a maximum BHP. The limit is enforced inside the accepted step, not only in post-processing:</p>
@@ -268,7 +268,7 @@ dissolved:  v = R<sub>s</sub>,  S<sub>g</sub> = 0,                 S<sub>o</sub>
             <tr><td>SCHEDULE</td><td><code>WELSPECS</code>, <code>COMPDAT</code>, <code>WCONPROD</code>, <code>WCONINJE</code>, <code>WCONHIST</code>, <code>WELTARG</code>, <code>TSTEP</code>, <code>START</code>, <code>DATES</code></td><td>Rate/BHP control, multi-completion wells, BHP limits, observed producer rates and calendar dates</td></tr>
           </tbody>
         </table>
-        <p>Not supported: <code>METRIC</code>, <code>LAB</code>, <code>WELOPEN</code>, <code>WELSHUT</code>, group controls, <code>MULTNUM</code>, <code>DRSDT</code> (except the historical DRSDT=0 path in the SPE1 driver), <code>STONE</code>/<code>STONE1</code>/<code>STONE2</code>, multiple PVT or relperm regions, Carter-Tracy and other aquifer types, local grid refinement, dual porosity, multi-segment wells, compositional and thermal options, and geomechanics. Unsupported keywords raise an explicit model error; they are not ignored.</p>
+        <p>Not supported: <code>METRIC</code>, <code>LAB</code>, completion-specific <code>WELOPEN</code>/<code>WELSHUT</code>/<code>WPIMULT</code>, <code>STOP</code>/<code>AUTO</code> well states, group controls, <code>MULTNUM</code>, <code>DRSDT</code> (except the historical DRSDT=0 path in the SPE1 driver), <code>STONE</code>/<code>STONE1</code>/<code>STONE2</code>, multiple PVT or relperm regions, Carter-Tracy and other aquifer types, local grid refinement, dual porosity, multi-segment wells, compositional and thermal options, and geomechanics. Unsupported keywords raise an explicit model error; they are not ignored.</p>
         <p>The parser treats the deck as untrusted input: it limits file size, include count and depth, <code>N*value</code> expansion, token count and grid size.</p>
       </section>
 
@@ -279,6 +279,11 @@ dissolved:  v = R<sub>s</sub>,  S<sub>g</sub> = 0,                 S<sub>o</sub>
         <div class="doc-eq"><span class="doc-eq__no">(7.1)</span><code>ε<sub>c</sub> = [ (IP<sub>c</sub>(t) - IP<sub>c</sub>(0)) + produced<sub>c</sub> - injected<sub>c</sub> ] / max(|IP<sub>c</sub>(0)|, 1)</code></div>
         <p>with the well terms using the same sign convention as the residual. The default gate is <code>1e-6</code> per component. The QC report combines the conservation gates, Newton and retry statistics, warnings and final state into one verdict: <code>PASS</code>, <code>PASS WITH WARNINGS</code> or <code>FAIL</code>. A failed or truncated run remains in the record; it is not removed from the ensemble.</p>
         <p>Every run also receives a sealed provenance manifest with a unique <code>run_id</code>, a content-addressed <code>config_id</code>, input and output hashes, solver settings, environment and terminal status. The manifest can be verified without re-running the solver.</p>
+        <p>Independently of the manifest, every accepted step carries two SHA-256 links: a <code>record_sha256</code> over the canonical record (so editing a reported rate, pressure or warning is detectable) and a <code>state_sha256</code> over the raw pressure/saturation/mode/time vector (so a replay that lands on a different physical state is visible even when the rounded report looks identical). The chain head is stored as <code>record_chain_sha256</code> and <code>state_chain_sha256</code>. Verify the reported records with:</p>
+        <pre><code>python3 run_deck.py --verify-chain runs/case.json</code></pre>
+        <p>The verifier checks every record link and the final chain head. It does not recompute the state hash without the solver state; replay comparison is the stronger check:</p>
+        <pre><code>python3 run_deck.py --compare-chains run_a.json run_b.json</code></pre>
+        <p>This reports the first accepted step whose time or state hash differs, or confirms that two independent executions recorded the same physical states.</p>
       </section>
 
       <section id="verification">
@@ -286,7 +291,7 @@ dissolved:  v = R<sub>s</sub>,  S<sub>g</sub> = 0,                 S<sub>o</sub>
         <p><strong>Verification</strong> asks whether the code solves the stated equations correctly. <strong>Validation</strong> asks whether those equations represent the intended physical case. The two are reported separately here.</p>
 
         <h3 id="tests">8.1 Regression suite</h3>
-        <p>The engine test suite currently contains <strong>169 tests</strong> and passes on the development host. It covers the analytic Jacobian against central finite differences, conservation, variable switching, timestep control, deck parsing, PVT/relperm tables, endpoint scaling, corner-point assembly, provenance and forecasting. A passing suite is evidence of internal consistency, not of physical accuracy.</p>
+        <p>The engine test suite currently contains <strong>194 tests</strong> and passes on the development host. It covers the analytic Jacobian against central finite differences, conservation, variable switching, timestep control, deck parsing, PVT/relperm tables, endpoint scaling, corner-point assembly, provenance and forecasting. A passing suite is evidence of internal consistency, not of physical accuracy.</p>
 
         <h3 id="spe1">8.2 SPE1 comparison</h3>
         <p>SPE1 is a public three-phase black-oil case. The engine's oil material balance over 3,285 days is <code>-4.59e-7</code> against a <code>1e-6</code> gate. The comparison with OPM Flow is published but does not meet the project's pre-registered pressure/saturation gate:</p>
@@ -306,15 +311,28 @@ dissolved:  v = R<sub>s</sub>,  S<sub>g</sub> = 0,                 S<sub>o</sub>
           <thead><tr><th>Quantity at 400 d</th><th>Engine</th><th>OPM reference</th><th>Relative</th></tr></thead>
           <tbody>
             <tr><td>Initial OIP</td><td>214.284e6 STB</td><td>214.515e6 STB (derived)</td><td><strong>-0.108%</strong></td></tr>
-            <tr><td>FOPT</td><td>11.135770e6 STB</td><td>11.642636e6 STB</td><td><strong>-4.354%</strong></td></tr>
-            <tr><td>FWPT</td><td>16,414.4 STB</td><td>20,170.1 STB</td><td><strong>-18.620%</strong></td></tr>
-            <tr><td>FWIT</td><td>160,997.5 STB</td><td>206,713.9 STB</td><td><strong>-22.116%</strong></td></tr>
+            <tr><td>FOPT</td><td>11.155787e6 STB</td><td>11.642636e6 STB</td><td><strong>-4.182%</strong></td></tr>
+            <tr><td>FWPT</td><td>16,583.9 STB</td><td>20,170.1 STB</td><td><strong>-17.780%</strong></td></tr>
+            <tr><td>FWIT</td><td>161,107.0 STB</td><td>206,713.9 STB</td><td><strong>-22.063%</strong></td></tr>
             <tr><td>Cell-1 pressure, max</td><td>—</td><td>—</td><td><strong>0.710%</strong> (RMSE 10.60 psi)</td></tr>
-            <tr><td>Worst producer BHP</td><td>—</td><td>—</td><td><strong>43.5%</strong> (PRODU19)</td></tr>
-            <tr><td>Net producer water rate at 360 d</td><td>-46.77 STB/d</td><td>+2.30 STB/d</td><td><strong>sign disagreement</strong></td></tr>
+            <tr><td>Worst producer BHP</td><td>—</td><td>—</td><td><strong>43.507%</strong> (PRODU19)</td></tr>
+            <tr><td>Net producer water rate at 360 d</td><td>-49.14 STB/d</td><td>+2.30 STB/d</td><td><strong>sign disagreement</strong></td></tr>
           </tbody>
         </table>
-        <p>The exact post-fix 400-day replay is still pending. A single execution record is not repeatability evidence, and the previous pre-fix replay does not transfer to the current code. The run is a failure record, not a validation claim. The exact 370-day field comparison has not been completed.</p>
+        <p>The 400-day reported history reproduced exactly across independent executions, and the first 45 accepted states are bit-identical to the independent 370-day run (common state-chain head <code>40c37f1b...</code>). That is recorded-state replay evidence, not cross-platform bit identity. The run is a failure record, not a validation claim.</p>
+
+        <h4 id="spe9-field">Exact 370-day field comparison</h4>
+        <p>The OPM restart has a report step at exactly 370 days, so the engine was run to 370 days with field snapshots at every accepted step and compared cell-by-cell. The run completed 45 accepted steps in 995.0 s with material balance oil <code>-5.842e-9</code>, water <code>+2.758e-11</code>, gas <code>+7.295e-10</code>; the manifest and 45-record hash chain verify. This is a same-time comparison, not a validation pass:</p>
+        <table class="doc-table">
+          <thead><tr><th>Field at 370 d</th><th>RMSE</th><th>Max abs</th><th>Worst cell</th></tr></thead>
+          <tbody>
+            <tr><td>Pressure</td><td>60.815 psi</td><td><strong>417.021 psi</strong></td><td>1019</td></tr>
+            <tr><td>Water saturation</td><td>0.003831</td><td><strong>0.130939</strong></td><td>8748</td></tr>
+            <tr><td>Gas saturation</td><td>0.006920</td><td><strong>0.051125</strong></td><td>419</td></tr>
+            <tr><td>Solution GOR</td><td>0.020686 Mscf/STB</td><td><strong>0.166272 Mscf/STB</strong></td><td>1019</td></tr>
+          </tbody>
+        </table>
+        <p>Aggregate misses at 370 d are FOPT <strong>-3.906%</strong>, FWPT <strong>-20.692%</strong>, FWIT <strong>-21.665%</strong>, and worst producer BHP <strong>42.330%</strong> (PRODU19). The pressure field is generally close, but cell 1019 is 417 psi low, cell 8748 is 0.131 low in water saturation (the water front is displaced), and cell 419 is 0.051 high in gas saturation. Those are physical-shape differences. The complete record is in <code>runs/spe9_370_final_audit.md</code>.</p>
 
         <h3 id="determinism">8.4 Determinism and provenance</h3>
         <p>The committed fixtures are replayed in the regression suite, and the provenance tests verify the manifest seal and content identity. This establishes internal reproducibility for the tested fixtures. It does not establish bit-identical results across different hardware, BLAS/LAPACK builds or SciPy versions, and the documentation does not claim that it does.</p>
@@ -331,7 +349,7 @@ dissolved:  v = R<sub>s</sub>,  S<sub>g</sub> = 0,                 S<sub>o</sub>
           <li><strong>No full-field validation.</strong> SPE9 runs but fails the comparison. No client field has been validated. The initial OIP is already 0.108% low before flow.</li>
           <li><strong>No history matching.</strong> The uncertainty ensemble is not conditioned to observed production. P10/P50/P90 outputs are descriptive statistics of the supplied model and distributions, not reserves.</li>
           <li><strong>Faults are transmissibility multipliers.</strong> There is no juxtaposition, shale-gouge, capillary-entry-pressure or geomechanical seal model.</li>
-          <li><strong>Wells are simple.</strong> No multi-segment wells, no wellbore storage, no skin, no group controls, no <code>WELOPEN</code>/<code>WELSHUT</code> status changes.</li>
+          <li><strong>Wells are simple.</strong> No multi-segment wells, no wellbore storage, no group controls. The <code>COMPDAT</code> skin factor and well-level <code>WELOPEN</code>/<code>WELSHUT</code>/<code>WPIMULT</code> are supported; completion-specific status changes are not.</li>
           <li><strong>The solver is single-threaded.</strong> Parallelism is at the ensemble level, one process per realization.</li>
           <li><strong>No commercial support commitment.</strong> There is no SLA, no enterprise security certification, and no client field audit.</li>
         </ul>
