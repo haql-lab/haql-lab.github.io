@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Haql Labs — Deterministic software for oil &amp; gas data</title>
-<meta name="description" content="Deterministic, offline software for oil and gas data: production QC, month-end closeout, 45Q carbon credit MRV, emissions/GHG inventory MRV, Texas RRC filing QC, A&amp;D dataroom QC, simulation audit, units and coordinates. No AI, no cloud uploads.">
+<meta name="description" content="Deterministic, offline software for oil and gas data: production QC, month-end closeout, 45Q carbon credit MRV, emissions/GHG inventory MRV, Texas RRC filing QC, A&amp;D dataroom QC, simulation audit, units and coordinates. The data tools use no AI and no cloud uploads.">
 <link rel="canonical" href="https://haql-lab.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Haql Labs">
@@ -68,7 +68,7 @@
           <a class="menu__item" href="haql-engine.html"><b>haql-engine</b><span>Simulation audit</span></a>
           <a class="menu__item" href="haql-units.html"><b>haql-units</b><span>Unit conversions (MIT)</span></a>
           <a class="menu__item" href="haql-coords.html"><b>haql-coords</b><span>Wellbore math (MIT)</span></a>
-          <a class="menu__all" href="index.html#tools">All ten tools</a>
+          <a class="menu__all" href="index.html#tools">All ten data tools</a>
         </div>
       </details>
       <a href="haql-copilot.html">Copilot</a>
@@ -89,7 +89,7 @@
     <div class="docmeta">
       <span><b>Haql Labs</b> — product catalogue</span>
       <span>Rev 04 · November 2026</span>
-      <span>Offline · deterministic · read-only</span>
+      <span>Data tools: offline · deterministic · read-only</span>
     </div>
   </div>
   <div class="wrap hero__in">
@@ -99,7 +99,7 @@
       <p class="lede">A monthly total still adds up when four wells carry negative volumes. Haql tools read the export you already have and point at the exact row where the numbers contradict each other.</p>
       <div class="cta">
         <a class="btn btn--p" href="mailto:kunleaz100@gmail.com?subject=Free%20sample%20check%20request">Request a free sample check</a>
-        <a class="btn btn--s" href="#tools">See the ten tools</a>
+        <a class="btn btn--s" href="#tools">See the ten data tools</a>
       </div>
       <ul class="proof">
         <li>Runs offline</li>
@@ -156,7 +156,7 @@
         <span class="log__sev">high</span>
         <p>1 finding in 15,634 rows. The monthly total still footed.</p>
       </div>
-      <p class="panel__cap">From the published validation run on Equinor's Volve field: every finding carries a stable rule ID and a 1-indexed source row, and the report records the SHA-256 of the exact input audited.</p>
+      <p class="panel__cap">One of 80 findings from the published validation run on Equinor's Volve field: every finding carries a stable rule ID and a 1-indexed source row, and the report records the SHA-256 of the exact input audited.</p>
     </div>
   </div>
 </section>
@@ -167,9 +167,9 @@
     <div class="sec__head">
       <div>
         <p class="kicker"><b>01</b> Catalogue</p>
-        <h2>Ten tools. Each answers one question you already ask.</h2>
+        <h2>Ten data tools. Each answers one question you already ask.</h2>
       </div>
-      <p class="lede">Eight commercial products — six self-contained binaries, one independent simulation audit and one purchaser-statement audit — plus two MIT libraries. All share one stance: read-only, offline, deterministic, traced to a row in your own file.</p>
+      <p class="lede">Eight commercial data products — six self-contained binaries, one independent simulation audit and one purchaser-statement audit — plus two MIT libraries. The file tools never modify their input; the audit writes new reports and can instrument a copy of a deck, never the source. All run offline and are deterministic; every finding or gate traces back to the input you supplied. The separate <a href="haql-copilot.html">haql-copilot</a> studio is not part of the ten data tools.</p>
     </div>
 
     <div class="registry">
@@ -341,7 +341,7 @@
       <li><b>Fix</b><span>You correct your source of truth. The tool never writes to your file.</span></li>
     </ol>
 
-    <p class="fine mt-5">Read-only in both directions. No network call, no telemetry, no upload, no model.</p>
+    <p class="fine mt-5">For the data tools: read-only in both directions. No network call, no telemetry, no upload, no model.</p>
   </div>
 </section>
 
@@ -371,7 +371,7 @@
         <p class="kicker"><b>04</b> Pricing</p>
         <h2>Priced against the hours you already spend.</h2>
       </div>
-      <p class="lede">Licenses are annual and verified offline. Evaluation runs for 30 days with no license key, and the two MIT libraries are free forever.</p>
+      <p class="lede">Licenses are annual, per product, and verified offline. Every commercial data-tool build runs for 30 days with no license key; the simulation audit is scoped per engagement and haql-copilot is quoted on request. The two MIT libraries are free forever.</p>
     </div>
 
     <div class="tiers">
@@ -379,47 +379,71 @@
         <p class="tier__lead">Start here</p>
         <h3>Sample check</h3>
         <p class="tier__p"><b>Free</b></p>
-        <p>One month of data, on the house. No key, no seat limit, no card. The point is to hit one finding you did not know about.</p>
+        <p>One reporting period, on the house. No key, no card. You get a written findings report, not a software license.</p>
         <ul class="tier__list">
-          <li>One month of data</li>
+          <li>One month of production data, one year of MRV records, or one dataroom package</li>
           <li>No key, no card</li>
           <li>Same ruleset as the licensed build</li>
           <li>Every finding cited to a source row</li>
         </ul>
-        <a class="btn btn--p btn--sm" href="mailto:kunleaz100@gmail.com?subject=Free%20sample%20check%20request">Send me your CSV</a>
+        <a class="btn btn--p btn--sm" href="mailto:kunleaz100@gmail.com?subject=Free%20sample%20check%20request">Send a sample</a>
       </div>
 
       <div class="tier tier--ink">
         <p class="tier__flag">Most teams</p>
-        <p class="tier__lead">Annual · up to 10 users</p>
+        <p class="tier__lead">Annual · per product · up to 10 users</p>
         <h3>Team</h3>
-        <p class="tier__p"><b>$349</b><span>/month</span></p>
-        <p>Roughly one engineer-day of loaded cost.</p>
+        <p class="tier__p"><b>$349</b><span>/month · per product</span></p>
+        <p>One commercial product for up to 10 users. Roughly one engineer-day of loaded cost per month.</p>
         <ul class="tier__list">
-          <li>Up to 10 users</li>
-          <li>Unlimited fields</li>
-          <li>Offline Ed25519 licence</li>
-          <li>No activation server</li>
+          <li>One commercial product</li>
+          <li>10 seats</li>
+          <li>Unlimited fields for that product</li>
+          <li>Current build and ruleset, offline Ed25519 license</li>
         </ul>
-        <a class="btn btn--p btn--sm" href="mailto:kunleaz100@gmail.com?subject=Team%20licence">Request a licence</a>
+        <a class="btn btn--p btn--sm" href="mailto:kunleaz100@gmail.com?subject=Team%20license">Request a license</a>
       </div>
 
       <div class="tier">
-        <p class="tier__lead">Annual · per site</p>
+        <p class="tier__lead">Annual · per product, per site</p>
         <h3>On-premise</h3>
-        <p class="tier__p"><b>$1,750</b><span>/month</span></p>
-        <p>Unlimited users on that site. On-premise is not a feature — under most data-residency policies it is the premise.</p>
+        <p class="tier__p"><b>$1,750</b><span>/month · per product</span></p>
+        <p>The same product, installed on your infrastructure, unlimited users at one site. On-premise is not a feature — under most data-residency policies it is the premise.</p>
         <ul class="tier__list">
-          <li>Unlimited users per site</li>
+          <li>One commercial product per site</li>
+          <li>Unlimited users at that site</li>
           <li>Runs on your own infrastructure</li>
-          <li>Offline licence, no activation server</li>
-          <li>Annual commitment</li>
+          <li>Offline license, no activation server</li>
         </ul>
-        <a class="btn btn--s btn--sm" href="mailto:kunleaz100@gmail.com?subject=On-premise%20licence">Talk to us</a>
+        <a class="btn btn--s btn--sm" href="mailto:kunleaz100@gmail.com?subject=On-premise%20license">Talk to us</a>
       </div>
     </div>
 
-    <p class="fine">Field-specific work is available separately at $175/hour — the per-basin knowledge of how your operator's export actually behaves. <span class="mono">haql-units</span> and <span class="mono">haql-coords</span> are MIT and free forever.</p>
+    <p class="fine">Each commercial product is licensed separately; a multi-product quote combines them at the same tier. The simulation audit is quoted per engagement, and haql-copilot is quoted on request. Field-specific work is available separately at $175/hour — the per-basin knowledge of how your operator's export actually behaves. <span class="mono">haql-units</span> and <span class="mono">haql-coords</span> are MIT and free forever.</p>
+
+    <div class="value">
+      <h3>What one avoided event pays for.</h3>
+      <p class="fine">Each product page carries its own anchor. These are the events the tools are built to catch before they reach a filing, a statement or a bid — not promised savings.</p>
+      <p class="fine tablehint">On a phone, scroll the table sideways for the full row.</p>
+      <div class="tablewrap">
+      <table class="dtable">
+        <thead>
+          <tr><th>Product</th><th>What you receive</th><th>What it is priced against</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>haql-qc</td><td>Binary + JSON/JSONL audit report</td><td>A rejected filing or a partner dispute over a volume</td></tr>
+          <tr><td>haql-closeout</td><td>Binary + closeout report and clean/blocked verdict</td><td>A month re-keyed after the fact</td></tr>
+          <tr><td>haql-rrc</td><td>Binary + filing audit and deadline clock</td><td>An amended PR filing and its late clock</td></tr>
+          <tr><td>haql-45q</td><td>Binary + certification pack and <span class="mono">credits.csv</span></td><td>A restated credit schedule</td></tr>
+          <tr><td>haql-emission</td><td>Binary + emissions pack and allowance position</td><td>An amended inventory or an allowance deficit</td></tr>
+          <tr><td>haql-dataroom</td><td>Binary + red-flag sheet (JSON/HTML)</td><td>One bad acquisition line</td></tr>
+          <tr><td>haql-revenue</td><td>Python package, review UI and evidence packet</td><td>One missed statement or a stale price deck</td></tr>
+          <tr><td>haql-engine</td><td>Per-engagement audit report, JSON record and provenance manifest</td><td>A capital decision made on an unverified forecast</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="fine">haql-copilot is quoted on request; it is priced against the engineer-days spent rebuilding a forecast for each what-if question. haql-units and haql-coords are MIT and carry no commercial license.</p>
+    </div>
   </div>
 </section>
 
@@ -428,9 +452,9 @@
   <div class="wrap faq2">
     <div class="faq2__head">
       <p class="kicker"><b>05</b> Trust</p>
-      <h2>Why hand a month of data to a stranger.</h2>
-      <p class="lede">The six commercial data tools are single self-contained binaries that run entirely on your machine, offline, with no installer and no Python. haql-revenue is a licensed Python 3.8+ package, standard library only, with a local review UI — still no network call. The simulation audit is a service: send a deck and run, and we return a signed report. The MIT libraries install from PyPI. None of these tools opens a network connection. The rules are numbered permanently — adding a rule never renumbers an existing one.</p>
-      <p class="fine">haql-qc is validated against one public field — Equinor's Volve dataset, 15,634 daily and 526 monthly rows, producing 80 findings. One field is a starting point, not a general guarantee, and we will not claim otherwise. <a href="sample-audit.json" download>Download the sample audit report</a>.</p>
+      <h2>Why hand us a sample.</h2>
+      <p class="lede">Six of the data tools are single self-contained binaries that run entirely on your machine, offline, with no installer and no Python. haql-revenue is a licensed Python 3.8+ package, standard library only, with a local review UI — still no network call. The simulation audit is a service: send a deck and run, and we return a signed report. The MIT libraries install from PyPI. haql-copilot is a separate local-first studio, not one of the ten data tools. None of these data tools opens a network connection. The rules are numbered permanently — adding a rule never renumbers an existing one.</p>
+      <p class="fine">haql-qc is validated against one public field — Equinor's Volve dataset, 15,634 daily and 526 monthly rows, producing 80 findings. One field is a starting point, not a general guarantee, and we will not claim otherwise. <a href="sample-audit.json" download>Download the sample report (a 4-row fixture, not the Volve run)</a>.</p>
     </div>
 
     <div class="faq2__body">
@@ -440,10 +464,10 @@
         <li><b>Never be untraceable.</b> Every finding ties to a stable rule ID, a row you can open, and a hash of the input.</li>
       </ul>
 
-      <details><summary>Does it use AI?</summary><p>No. Every rule is deterministic arithmetic on your data — comparisons, monotonicity checks, medians. No model, no network call. Running the same file twice gives the same answer.</p></details>
-      <details><summary>Does my data leave my computer?</summary><p>Run locally, nothing leaves your machine — the code makes no outbound calls. If you use the free sample check, you choose to email us the file, and you can ask for it back anonymised or deleted.</p></details>
-      <details><summary>What do I need to install?</summary><p>Nothing, if you use the free sample check. To run the tools yourself, request a private build link from the <a href="downloads.html">downloads page</a> — no Python, nothing else to configure. <span class="mono">haql-revenue</span> is the exception: it runs from Python 3.8+ with no third-party packages. Linux x86_64 is available now; Windows and macOS builds are made on request.</p></details>
-      <details><summary>How is it licensed?</summary><p>The commercial tools are proprietary: running them requires a signed Ed25519 token carrying company, tier, seats and expiry, verified entirely offline. No activation server. <span class="mono">haql-units</span> and <span class="mono">haql-coords</span> are MIT and need no license.</p></details>
+      <details><summary>Does it use AI?</summary><p>The data tools do not. Every rule is deterministic arithmetic on your data — comparisons, monotonicity checks, medians. No model, no network call. Running the same file twice gives the same answer. <span class="mono">haql-copilot</span> is the separate studio where an assistant routes a question and the solver supplies the numbers.</p></details>
+      <details><summary>Does my data leave my computer?</summary><p>Run a data tool locally and nothing leaves your machine — the code makes no outbound calls. If you use the free sample check, you choose to email us the file, and you can ask for it back anonymised or deleted. The simulation audit is the exception: you send the deck and run, and we return the report.</p></details>
+      <details><summary>What do I need to install?</summary><p>Nothing, if you use the free sample check. To run the data tools yourself, request a private build link from the <a href="downloads.html">downloads page</a> — no Python, nothing else to configure. <span class="mono">haql-revenue</span> is the exception: it runs from Python 3.8+ with no third-party packages. The engine audit is a service, and haql-copilot ships as a local server and client. Linux x86_64 is available now; Windows and macOS builds are made on request.</p></details>
+      <details><summary>How is it licensed?</summary><p>The commercial data tools are proprietary: running one requires a signed Ed25519 token carrying company, product, tier, seats and expiry, verified entirely offline. One license covers one product; other products are licensed separately. No activation server. The simulation audit is a service engagement, haql-copilot is quoted on request, and <span class="mono">haql-units</span> and <span class="mono">haql-coords</span> are MIT and need no license.</p></details>
     </div>
   </div>
 </section>
@@ -453,15 +477,15 @@
   <div class="wrap close__in">
     <div>
       <p class="kicker"><b>06</b> Contact</p>
-      <h2>Send us a month of data.</h2>
-      <p>Tell us which field, anonymise it if you need to, and mention anything unusual about how your operator reports — a sign convention, a units quirk, a column that means something other than its name.</p>
+      <h2>Send us a sample.</h2>
+      <p>Tell us which product and what the data covers — a month of production, a year of MRV records, or one dataroom package. Anonymise it if you need to, and mention anything unusual about how your operator reports — a sign convention, a units quirk, a column that means something other than its name.</p>
       <a class="close__mail" href="mailto:kunleaz100@gmail.com?subject=Free%20sample%20check%20request">kunleaz100@gmail.com</a>
     </div>
     <div>
       <div class="close__meta">
         <div><b>Downloads</b><a href="downloads.html">Private build links</a></div>
         <div><b>GitHub</b><a href="https://github.com/haql-lab" rel="noopener">github.com/haql-lab</a></div>
-        <div><b>Validation data</b><a href="sample-audit.json" download>sample-audit.json</a></div>
+        <div><b>Sample report</b><a href="sample-audit.json" download>sample-audit.json (fixture)</a></div>
       </div>
       <p class="fine mt-4">This site is static, hosted on GitHub Pages. No cookies, no trackers, no analytics, no backend. Findings are advisory; the judgment is yours.</p>
     </div>
@@ -500,7 +524,7 @@
         <ul>
           <li><a href="haql-units.html">haql-units (MIT)</a></li>
           <li><a href="haql-coords.html">haql-coords (MIT)</a></li>
-          <li><a href="sample-audit.json" download>Sample audit JSON</a></li>
+          <li><a href="sample-audit.json" download>Sample report (fixture)</a></li>
           <li><a href="https://github.com/haql-lab" rel="noopener">GitHub organisation</a></li>
         </ul>
       </div>

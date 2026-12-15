@@ -2945,3 +2945,61 @@ table {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- delivery and value tables ---------- */
+.value {
+  margin-top: var(--sp-7);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--line);
+}
+.value h3 {
+  font-size: var(--fs-lg);
+  margin: 0 0 var(--sp-2);
+  letter-spacing: -0.015em;
+}
+.value .fine {
+  margin: 0 0 var(--sp-4);
+}
+.tablewrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.tablehint {
+  display: none;
+}
+.dtable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+.dtable th,
+.dtable td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.7rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+.dtable th {
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.dtable td:first-child {
+  font-weight: 650;
+  white-space: nowrap;
+}
+.dtable td:last-child {
+  color: var(--ink-2);
+}
+@media (max-width: 720px) {
+  .tablehint {
+    display: block;
+    margin: 0 0 var(--sp-2);
+  }
+  .dtable {
+    min-width: 680px;
+  }
+}

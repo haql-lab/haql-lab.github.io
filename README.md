@@ -9,6 +9,7 @@ One page per product:
 - `haql-closeout.html` — month-end closeout QC (well tests vs daily, downtime vs production, gaps, field balance, cumulatives, negatives, duplicates)
 - `haql-45q.html` — 45Q MRV packager (mass balance, statutory credit rates, certification pack, Subpart RR due clock)
 - `haql-engine.html` — independent three-phase black-oil engine and simulation audit (mass balance, convergence, reproduction, input integrity)
+- `haql-copilot.html` — local-first reservoir what-if studio (separate from the ten data tools)
 - `haql-emission.html` — GHG inventory reconciliation and EU ETS allowance position
 - `haql-rrc.html` — Texas RRC Form PR filing QC (operator, disposition codes, district, deadline, filing status)
 - `haql-dataroom.html` — A&D dataroom cross-check (production vs well master/RRC, revenue, severance, reserves, LAS)
@@ -17,7 +18,7 @@ One page per product:
 - `haql-coords.html` — minimum curvature, DLS, UTM/WGS84 (MIT)
 - `credits.html` — image credits and licenses for the field photography
 - `haql-rs.html` — retired old URL; noindex redirect to `haql-engine.html`
-- `docs/index.html` — public documentation hub for every product
+- `docs/index.html` — public documentation hub for the ten data tools; the copilot studio is documented on its product page
 - `docs/engine/index.html` — public engine guide: plain-language explanation
   of the problem, workflow, results, evidence and limits
 - `docs/engine/fault-barriers.html` — public guide to fault-face
@@ -38,7 +39,7 @@ third-party network requests at runtime.
 
 ## Run locally
 ```bash
-cd /home/cakepc/Desktop/workspace/haql-website
+cd ~/haql-site
 python3 -m http.server 8000
 ```
 

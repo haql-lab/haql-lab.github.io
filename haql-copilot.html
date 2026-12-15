@@ -71,7 +71,7 @@
           <a class="menu__item" href="haql-engine.html"><b>haql-engine</b><span>Simulation audit</span></a>
           <a class="menu__item" href="haql-units.html"><b>haql-units</b><span>Unit conversions · MIT</span></a>
           <a class="menu__item" href="haql-coords.html"><b>haql-coords</b><span>Wellbore math · MIT</span></a>
-          <a class="menu__all" href="index.html#tools">All ten tools →</a>
+          <a class="menu__all" href="index.html#tools">All ten data tools →</a>
         </div>
       </details>
       <a href="haql-copilot.html" aria-current="page">Copilot</a>
@@ -225,7 +225,7 @@ trust  best checkpoint, not last epoch</pre>
         <p class="kicker"><b>04</b> Availability</p>
         <h2>Run it on your own machine.</h2>
       </div>
-      <p class="lede">Linux x86_64 today; Windows and macOS builds on request. The package is a local server plus a static client — nothing leaves the box.</p>
+      <p class="lede">Linux x86_64 today; Windows and macOS builds on request. The package is a local server plus a static client; the solver runs on your machine. The optional chat layer can use a local model, a hosted provider, or none at all.</p>
     </div>
 
     <div class="io">
@@ -235,9 +235,11 @@ trust  best checkpoint, not last epoch</pre>
       </div>
       <div class="io__b">
         <h4>What it needs</h4>
-        <p>Linux x86_64, one CPU thread, and a license for the simulation endpoints. No GPU, no cloud account, no outbound connection. The chat layer can use a local model, a hosted provider, or none at all.</p>
+        <p>Linux x86_64, one CPU thread, and a license for the simulation endpoints. No GPU and no cloud account. With a local model or none, there is no outbound connection; a hosted provider is the one optional outbound call.</p>
       </div>
     </div>
+
+    <p class="fine">Commercial terms: quoted on request. A build licenses the simulation endpoints for your installation; there is no hosted subscription and no public demo. If you configure a hosted chat provider, that account is yours, not ours. It is priced against the engineer-days spent rebuilding a forecast for each what-if question.</p>
 
     <div class="cta">
       <a class="btn btn--p btn--lg" href="mailto:kunleaz100@gmail.com?subject=haql-copilot%20build%20request">Request a build</a>
@@ -284,7 +286,7 @@ trust  best checkpoint, not last epoch</pre>
         <ul>
           <li><a href="haql-units.html">haql-units (MIT)</a></li>
           <li><a href="haql-coords.html">haql-coords (MIT)</a></li>
-          <li><a href="sample-audit.json" download>Sample audit JSON</a></li>
+          <li><a href="sample-audit.json" download>Sample report (fixture)</a></li>
           <li><a href="https://github.com/haql-lab" rel="noopener">GitHub organisation</a></li>
         </ul>
       </div>

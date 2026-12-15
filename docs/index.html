@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Documentation — plain-language guides to every Haql Labs tool</title>
+<title>Documentation — plain-language guides to every Haql Labs data tool</title>
 <meta name="description" content="Public documentation for the Haql Labs suite: production data QC, closeout, revenue, dataroom, 45Q, emissions, RRC, reservoir simulation, units and wellbore geometry.">
 <link rel="canonical" href="https://haql-lab.github.io/docs/index.html">
 <meta name="theme-color" content="#0c100f" media="(prefers-color-scheme: dark)">
@@ -39,10 +39,10 @@
   <section class="doc-hero">
     <div class="wrap">
       <p class="eyebrow">Haql Labs · public documentation</p>
-      <h1>Plain-language guides to <em>every Haql Labs tool.</em></h1>
-      <p class="lede">Each guide explains the problem a tool solves, what goes in and comes out, what it checks, what it does not do, and how to try it. You do not need to read the source code to understand the product.</p>
+      <h1>Plain-language guides to <em>every Haql Labs data tool.</em></h1>
+      <p class="lede">Each guide explains the problem a tool solves, what goes in and comes out, what it checks, what it does not do, and how to try it. You do not need to read the source code to understand the product. The separate haql-copilot reservoir studio is documented on its product page.</p>
       <div class="doc-badges">
-        <span class="doc-badge doc-badge--accent">10 product guides</span>
+        <span class="doc-badge doc-badge--accent">10 data-tool guides</span>
         <span class="doc-badge">offline by design</span>
         <span class="doc-badge">deterministic</span>
         <span class="doc-badge doc-badge--ok">row-level evidence</span>
@@ -109,8 +109,8 @@
       </section>
 
       <section id="all">
-        <h2>All product guides</h2>
-        <p>These are the public guides for the products listed on the Haql Labs site. Each one follows the same structure so the claims are comparable.</p>
+        <h2>All data-tool guides</h2>
+        <p>These are the public guides for the ten data tools listed on the Haql Labs site. Each one follows the same structure so the claims are comparable.</p>
         <div class="doc-product-grid">
           <a class="doc-card doc-card--link" href="/docs/qc/index.html">
             <span class="doc-card__tag">Production data quality</span>
@@ -173,6 +173,7 @@
             <span class="doc-card__more">Read the guide →</span>
           </a>
         </div>
+        <p class="fine">The separate <a href="/haql-copilot.html">haql-copilot</a> reservoir what-if studio is not one of the ten data tools and has no data-tool guide. Its product page carries the interface, limits and build request.</p>
       </section>
 
       <section id="fit">
@@ -205,12 +206,12 @@
 
       <section id="promises">
         <h2>Common promises</h2>
-        <p>These are the design choices shared across the paid suite. They are also the questions to ask before trusting any output.</p>
+        <p>These are the design choices shared across the data tools. They are also the questions to ask before trusting any output.</p>
         <div class="doc-grid">
           <div class="doc-card">
             <span class="doc-card__tag">Local</span>
             <h3>Files in, reports out</h3>
-            <p>The paid tools run offline. The data stays on your machine; there is no portal upload, database connection or telemetry.</p>
+            <p>The data tools run offline. The data stays on your machine; there is no portal upload, database connection or telemetry. The simulation audit is the exception: you send a deck and run, and the report comes back.</p>
           </div>
           <div class="doc-card">
             <span class="doc-card__tag">Deterministic</span>

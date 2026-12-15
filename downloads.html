@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Private builds — Haql Labs</title>
-<meta name="description" content="Request a private build of Haql Labs tools. Linux x86_64 builds are available now; Windows and macOS are built on request. Single self-contained binaries, offline, 30-day evaluation.">
+<meta name="description" content="Request a private build of Haql Labs tools. Linux x86_64 builds are available now; Windows and macOS are built on request. Per-product licenses, offline verification, and a 30-day evaluation for the data tools.">
 <link rel="canonical" href="https://haql-lab.github.io/downloads.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Private builds — Haql Labs tools">
@@ -67,7 +67,7 @@
           <a class="menu__item" href="haql-engine.html"><b>haql-engine</b><span>Simulation audit</span></a>
           <a class="menu__item" href="haql-units.html"><b>haql-units</b><span>Unit conversions · MIT</span></a>
           <a class="menu__item" href="haql-coords.html"><b>haql-coords</b><span>Wellbore math · MIT</span></a>
-          <a class="menu__all" href="index.html#tools">All ten tools →</a>
+          <a class="menu__all" href="index.html#tools">All ten data tools →</a>
         </div>
       </details>
       <a href="haql-copilot.html">Copilot</a>
@@ -89,12 +89,12 @@
     <div class="hero__copy">
       <p class="eyebrow">Private builds</p>
       <h1>Request a build. <em>Run it offline.</em></h1>
-      <p class="lede">The six commercial data tools ship as single self-contained binaries. Builds are sent as private links — Linux x86_64 is available now; Windows and macOS are built on request. No public download index, no Python to install, no network connection.</p>
+      <p class="lede">Six of the data tools ship as single self-contained binaries. haql-revenue ships as a Python 3.8+ package, the simulation audit is a service, haql-copilot is a local-first studio, and the two MIT libraries install from PyPI. Builds are sent as private links — Linux x86_64 is available now; Windows and macOS are built on request.</p>
       <div class="cta">
         <a class="btn btn--p" href="mailto:kunleaz100@gmail.com?subject=Private%20build%20request">Request a private build</a>
-        <a class="btn btn--s" href="mailto:kunleaz100@gmail.com?subject=Free%20sample%20check%20request">Or send a month — free check</a>
+        <a class="btn btn--s" href="mailto:kunleaz100@gmail.com?subject=Free%20sample%20check%20request">Or send a dataset — free check</a>
       </div>
-      <p class="reassure"><b>Evaluation:</b> every tool runs for 30 days with no license key. After that, point it at a signed license file — verified entirely offline, nothing to activate online.</p>
+      <p class="reassure"><b>Evaluation:</b> every commercial data-tool build runs for 30 days with no license key. After that, point it at a signed license file — verified entirely offline, nothing to activate online. The simulation audit is scoped per engagement.</p>
     </div>
 
     <div class="hero__panel">
@@ -125,7 +125,7 @@ unzip haql-qc-0.4.1-linux-x86_64.zip
 <section class="sec" id="tools">
   <div class="wrap">
     <p class="eyebrow">The tools</p>
-    <h2>Six binaries. One private link each.</h2>
+    <h2>Six binaries, plus a package, a service, a studio and two MIT libraries.</h2>
     <p class="lede lede--c">Tell us which tool and platform. We send a private link, the file size and the SHA-256. No public download page, no account, no telemetry.</p>
 
     <div class="tools">
@@ -185,6 +185,12 @@ unzip haql-qc-0.4.1-linux-x86_64.zip
       </article>
 
       <article class="tool">
+        <div class="tool__hd"><h3>haql-copilot</h3><span class="pill">Reservoir studio</span></div>
+        <p>A local-first what-if studio: the assistant routes the question and the solver supplies every number. The package is a local server plus a static client.</p>
+        <p class="fine">Separate from the ten data tools — <a href="mailto:kunleaz100@gmail.com?subject=haql-copilot%20build%20request">request a build</a> · <a href="haql-copilot.html">what it does</a></p>
+      </article>
+
+      <article class="tool">
         <div class="tool__hd"><h3>haql-units · haql-coords</h3><span class="pill">MIT</span></div>
         <p>Unit conversions and wellbore geometry/coordinate math. Free and open source, MIT licensed — install from PyPI or read the source.</p>
         <p class="fine"><code class="mono">pip install haql-units haql-coords</code></p>
@@ -199,10 +205,32 @@ unzip haql-qc-0.4.1-linux-x86_64.zip
 <section class="sec sec--alt" id="inside">
   <div class="wrap">
     <p class="eyebrow">What you receive</p>
-    <h2>One binary, four files, a verifiable hash.</h2>
+    <h2>Exactly what arrives, product by product.</h2>
+    <p class="lede lede--c">A license is product-scoped: one Team license covers one product for up to 10 seats; one On-premise license covers one product at one site with unlimited seats. The signed token names the products, seats and expiry.</p>
+    <p class="fine tablehint">On a phone, scroll the table sideways for the full row.</p>
+    <div class="tablewrap">
+    <table class="dtable">
+      <thead>
+        <tr><th>Product</th><th>Delivery</th><th>What you receive</th><th>License</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>haql-qc</td><td>Linux binary; Windows/macOS on request</td><td>JSON/JSONL audit report, input SHA-256, optional Ed25519 attestation and inspection bundle</td><td>Team or On-premise</td></tr>
+        <tr><td>haql-closeout</td><td>Binary</td><td>Closeout report, clean/blocked verdict, optional signed inspection bundle</td><td>Team or On-premise</td></tr>
+        <tr><td>haql-rrc</td><td>Binary</td><td>Filing audit JSON + HTML, deadline clock, optional fine exposure</td><td>Team or On-premise</td></tr>
+        <tr><td>haql-45q</td><td>Binary</td><td>Certification pack (JSON/HTML), <span class="mono">credits.csv</span>, optional signed inspection bundle</td><td>Team or On-premise</td></tr>
+        <tr><td>haql-emission</td><td>Binary</td><td>Emissions pack (JSON/HTML), <span class="mono">allowance-position.csv</span>, optional signed inspection bundle</td><td>Team or On-premise</td></tr>
+        <tr><td>haql-dataroom</td><td>Binary</td><td>Dataroom audit JSON + HTML red-flag sheet, one record per cross-table finding</td><td>Team or On-premise</td></tr>
+        <tr><td>haql-revenue</td><td>Python 3.8+ package, standard library only, plus local review UI</td><td>Reconciliation JSON/text/CSV/HTML and a dollar-ranked evidence packet</td><td>Team or On-premise</td></tr>
+        <tr><td>haql-engine</td><td>Service engagement</td><td>PDF/Markdown report, JSON record, SHA-256 provenance manifest and the exact reproduction command</td><td>Quoted per engagement</td></tr>
+        <tr><td>haql-copilot</td><td>Local server, client bundle and launcher</td><td>Studio UI and a sample reservoir definition; license for the simulation endpoints</td><td>Quoted on request</td></tr>
+        <tr><td>haql-units · haql-coords</td><td>PyPI package or source</td><td>MIT-licensed libraries; no license key or account</td><td>Free, MIT</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="fine">Binary builds are zips containing the executable, <code class="mono">QUICKSTART.txt</code>, <code class="mono">README.md</code> and <code class="mono">LICENSE</code>.</p>
     <div class="io">
       <div class="io__b">
-        <h4>The executable</h4>
+        <h4>The binary tools</h4>
         <p class="zipbox"><code>haql-qc</code> (Linux) or <code>haql-qc.exe</code> (Windows) — the whole tool compiled into one file. No Python runtime, no site-packages, nothing to pip-install on the target machine.</p>
       </div>
       <div class="io__b">
@@ -215,7 +243,7 @@ unzip haql-qc-0.4.1-linux-x86_64.zip
       <div><b>No network calls</b><p>The binary is built to run air-gapped. Reservoir and MRV data frequently cannot leave your infrastructure, so the tool never asks it to.</p></div>
       <div><b>Read-only by construction</b><p>It cannot auto-correct your data; correcting needs to know which of two contradictory fields is wrong, and the file cannot say. It only reports.</p></div>
       <div><b>Deterministic</b><p>Same input bytes and configuration, same findings — every run, on every machine. The embedded run timestamps vary; the findings do not.</p></div>
-      <div><b>Offline licensing</b><p>A signed ed25519 token carrying company, tier, seats and expiry, verified against an embedded public key. No activation server, no phone-home.</p></div>
+      <div><b>Offline licensing</b><p>A signed Ed25519 token carrying company, tier, seats and expiry, verified against an embedded public key. No activation server, no phone-home.</p></div>
     </div>
   </div>
 </section>
@@ -224,12 +252,12 @@ unzip haql-qc-0.4.1-linux-x86_64.zip
 <section class="sec" id="contact">
   <div class="wrap wrap--narrow">
     <p class="eyebrow">Next</p>
-    <h2>Request a build, or send us a month of data.</h2>
-    <p class="lede">Tell us the tool and platform. If you want a sample check instead, email one month of data — anonymised if you prefer — and get the full report at no cost. Same rules either way.</p>
+    <h2>Request a build, or send a reporting period.</h2>
+    <p class="lede">Tell us the tool and platform. If you want a sample check instead, email one reporting period — a month for production tools, a year for 45Q or emissions, or one dataroom package — anonymised if you prefer, and get the full report at no cost. Same rules either way.</p>
     <a class="btn btn--p btn--lg" href="mailto:kunleaz100@gmail.com?subject=Private%20build%20request">kunleaz100@gmail.com</a>
     <div class="links">
       <div><b>GitHub</b><a href="https://github.com/haql-lab" rel="noopener">github.com/haql-lab</a></div>
-      <div><b>Sample audit</b><a href="sample-audit.json" download>sample-audit.json</a></div>
+      <div><b>Sample report</b><a href="sample-audit.json" download>sample-audit.json (4-row fixture)</a></div>
     </div>
   </div>
 </section>
@@ -265,7 +293,7 @@ unzip haql-qc-0.4.1-linux-x86_64.zip
         <ul>
           <li><a href="haql-units.html">haql-units (MIT)</a></li>
           <li><a href="haql-coords.html">haql-coords (MIT)</a></li>
-          <li><a href="sample-audit.json" download>Sample audit JSON</a></li>
+          <li><a href="sample-audit.json" download>Sample report (fixture)</a></li>
           <li><a href="https://github.com/haql-lab" rel="noopener">GitHub organisation</a></li>
         </ul>
       </div>
