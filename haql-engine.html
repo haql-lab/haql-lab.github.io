@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>haql-engine — independent reservoir-model assurance | Haql Labs</title>
-<meta name="description" content="Independent assurance for delivered Eclipse/OPM-format reservoir-simulation runs: mass balance, convergence, reproduction and input-integrity checks with deterministic reports, SHA-256 provenance, Model CI, revision diffs, ensemble batch audits and a decision risk ledger. Current adapters are format-specific; the optional in-house engine is R&amp;D only.">
+<meta name="description" content="On-premise, customer-run assurance appliance for delivered Eclipse/OPM-format reservoir-simulation runs: mass balance, convergence, reproduction, input integrity, supported deck/initialization/schedule QC, history-comparison metrics and bounded forecast screening, with deterministic reports, SHA-256 provenance and manifest verification. Licensed annually by written quote after a scoped paid pilot. Current adapters are format-specific; extended history/forecast review, UQ, additional adapters and enterprise platform features are planned and not shipped. Optional in-house engine is R&amp;D only.">
 <link rel="canonical" href="https://haql-lab.github.io/haql-engine.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="haql-engine — independent reservoir-model assurance">
-<meta property="og:description" content="Audit-ready evidence for a delivered simulation run: material balance, convergence, reproduction and input integrity, with deterministic provenance and explicit limits. Not a simulator replacement; SPE9/OPM parity is out of scope.">
+<meta property="og:description" content="On-premise, customer-run assurance appliance for delivered Eclipse/OPM-format runs. Deterministic evidence, explicit limits and annual licensing by written quote after a scoped paid pilot. Not a simulator replacement; SPE9/OPM parity is out of scope.">
 <meta property="og:url" content="https://haql-lab.github.io/haql-engine.html">
 <meta name="theme-color" content="#0c100f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Haql Labs — deterministic, offline software for oil and gas data">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="haql-engine — independent reservoir-model assurance">
-<meta name="twitter:description" content="Audit-ready evidence for a delivered simulation run: material balance, convergence, reproduction and input integrity, with deterministic provenance and explicit limits.">
+<meta name="twitter:description" content="On-premise, customer-run assurance appliance for delivered Eclipse/OPM-format runs. Deterministic evidence, explicit limits, written-quote annual licensing.">
 <meta name="twitter:image" content="https://haql-lab.github.io/assets/img/og-cover.png">
 <script type="application/ld+json">
 {
@@ -76,7 +76,7 @@
       <a href="index.html#faq">FAQ</a>
       <a href="docs/index.html">Docs</a>
       <a href="downloads.html">Downloads</a>
-      <a class="nav__cta" href="mailto:kunleaz100@gmail.com?subject=Reservoir-model%20assurance%20enquiry">Send a deck</a>
+      <a class="nav__cta" href="mailto:kunleaz100@gmail.com?subject=Reservoir-model%20assurance%20pilot%20enquiry">Request pilot</a>
     </nav>
   </div>
 </header>
@@ -89,19 +89,19 @@
     <div class="hero__copy">
       <p class="eyebrow">haql-engine · Model assurance</p>
       <h1>A forecast is not evidence. <em>An audit is.</em></h1>
-      <p class="lede">haql-engine is an independent assurance workflow for delivered reservoir-simulation runs. It tests the model input, material balance, solver health and reproduction against an independent reference — and returns deterministic evidence a reviewer can inspect. Current adapters read Eclipse/OPM-format decks, summaries and restarts.</p>
+      <p class="lede">haql-engine is an on-premise, single-user, offline assurance appliance for delivered reservoir-simulation runs. It tests material balance, solver health, reproduction against an independent reference and input integrity, plus supported deck/initialization/schedule QC; optional observations drive history-comparison metrics and bounded forecast screening. Every result is deterministic evidence a reviewer can inspect. Licensed annually under a written quote, and run by you on your own machine — decks, runs and reports do not need to leave your environment. Current adapters read Eclipse/OPM-format decks, summaries and restarts.</p>
       <div class="cta">
-        <a class="btn btn--p" href="mailto:kunleaz100@gmail.com?subject=Reservoir-model%20assurance%20enquiry">Send a deck and run</a>
+        <a class="btn btn--p" href="mailto:kunleaz100@gmail.com?subject=Reservoir-model%20assurance%20pilot%20enquiry">Request a scoped pilot</a>
         <a class="btn btn--s" href="docs/engine/index.html">Read the assurance guide</a>
         <a class="btn btn--s" href="#evidence">See the evidence</a>
       </div>
-      <p class="reassure"><b>Not a faster simulator:</b> haql-engine is not sold as a simulator replacement, and SPE9/OPM parity is out of scope rather than a roadmap gate. The audit checks the delivered run; the optional in-house engine is R&amp;D only.</p>
+      <p class="reassure"><b>Not a faster simulator:</b> haql-engine is not sold as a simulator replacement, and SPE9/OPM parity is out of scope rather than a roadmap gate. The appliance audits the delivered run; the optional in-house engine is R&amp;D only. Customers run audits themselves; Haql Labs does not operate the tooling or process client decks.</p>
     </div>
 
     <div class="hero__panel">
       <div class="panel__bar"><span class="dot"></span>one audit</div>
-      <pre class="panel__body" tabindex="0" aria-label="Example audit output"><span class="c"># audit a delivered run, with an optional reference</span>
-python3 verify/audit.py \
+      <pre class="panel__body" tabindex="0" aria-label="Example audit output"><span class="c"># run locally on your own evidence, with an optional reference</span>
+./haql-verify audit \
   --deck NORNE.DATA \
   --run norne_run/ \
   --reference opm_reference/ \
@@ -116,7 +116,7 @@ verdict           <span class="y">PASS WITH FINDINGS</span>  0 high, 1 medium, 4
 pressure          <span class="g">PASS</span>  max 0.051 psi
 saturation        <span class="r">FAIL</span>  SGAS 0.792 at (24,24,2)
 verdict           <span class="r">FAIL</span>  1 high</pre>
-      <p class="panel__cap">Real output from the public Norne field case, not a mock-up. The audit names the cell, the values on both sides and the gate that failed. The Markdown is the source of truth; the PDF is a designed rendering.</p>
+      <p class="panel__cap">Real output from the public Norne field case, not a mock-up. The customer-run appliance names the cell, the values on both sides and the gate that failed. The Markdown is the source of truth; the PDF is a designed rendering.</p>
     </div>
   </div>
 </section>
@@ -126,15 +126,15 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
   <div class="wrap">
     <p class="eyebrow">What it is</p>
     <h2>Audit-ready evidence for a delivered simulation run.</h2>
-    <p class="lede lede--c">The product is the audit, not a replacement simulator. It reads the deck and the run's own output, tests what the simulator claims about conservation, convergence, reproduction and input integrity, and packages the result for review.</p>
+    <p class="lede lede--c">The product is an on-premise audit appliance, not a replacement simulator. Licensed annually and run by the customer, it reads the deck and the run's own output locally, tests conservation, convergence, reproduction and input integrity, and writes deterministic evidence for review.</p>
     <div class="io">
       <div class="io__b">
         <h4>What it checks</h4>
-        <p>Reads the deck and the run's summary/restart output. Checks field material balance at the recorded gate (default <code>1e-6</code>), convergence and solver-log health, cell-by-cell reproduction against a reference, and input integrity (PVT, relperm, grid, units, schedule, duplicate well definitions). A reference comparison reports the first report step and worst active cell where pressure or saturation stops agreeing, with (I,J,K), both values and same-time checks. Current adapters read Eclipse/OPM-format inputs; other simulator adapters are not shipped.</p>
+        <p>Runs locally on the customer's machine and reads the deck and run's summary/restart output. Checks field material balance at the recorded gate (default <code>1e-6</code>), convergence and solver-log health, cell-by-cell reproduction against a reference, and input integrity (PVT, relperm, grid, units, schedule, duplicate well definitions). Supported deck/initialization/schedule QC covers <code>EQUIL</code> completeness and contacts, capillary pressure, <code>RSVD</code>/<code>RVVD</code>, explicit <code>SWAT</code>/<code>SGAS</code>, <code>PRESSURE</code>, well/group definitions and rate/BHP constraints, after textual <code>INCLUDE</code> resolution and ordered <code>COPY</code>/<code>MULTIPLY</code>/<code>ADD</code>/<code>OPERATE</code> expansion. Optional observations CSV yields matched/missing/non-finite counts and RMSE/MAE/bias/relative RMSE/worst-point metrics; forecast screening checks physical/consistency bounds and explicit tolerances. History and forecast checks are screening evidence, not a match-quality score, accuracy validation or reserves conclusion. Current adapters read Eclipse/OPM-format inputs; other simulator adapters are not shipped.</p>
       </div>
       <div class="io__b">
         <h4>What you receive</h4>
-        <p>Markdown as the source of truth, a designed PDF rendering and a JSON record, with severity-ranked findings and quoted evidence. Every report carries a SHA-256 provenance manifest covering the deck, every INCLUDE file and the pre-registered gates, a report ID derived from content rather than a filesystem path, and the exact reproduction command. If a gate cannot be evaluated, the report says <code>UNKNOWN</code>; it never passes by default.</p>
+        <p>Generated on the customer's machine: Markdown as the source of truth, a designed PDF rendering and a JSON record, with severity-ranked findings and quoted evidence. Every report carries a SHA-256 provenance manifest covering the deck, every INCLUDE file, the pre-registered gates, any supplied observations/tolerances and the report outputs; a report ID derived from content rather than a filesystem path; and the exact reproduction command. Re-hash inputs and outputs with <code>manifest.py verify</code> or <code>haql-verify manifest verify</code>, which also checks the receipt digest and JSON/manifest consistency. Strict gates remain authoritative when the engineering screening overlay is shown. If a gate cannot be evaluated, the report says <code>UNKNOWN</code>; it never passes by default. The appliance writes unsigned drafts; an optional detached supplier receipt verifies a report digest, and the supplier signing key never ships.</p>
       </div>
     </div>
     <p class="fine">The audit does not have to simulate. If a delivered run lacks balance vectors, the workflow can instrument a copy of the deck with output-only vectors and re-run it in OPM Flow, recording both runs and labelling the re-run as an independent reproduction. The optional in-house engine is not required for the audit.</p>
@@ -146,11 +146,11 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
   <div class="wrap">
     <p class="eyebrow">Reproducible by construction</p>
     <h2>Same evidence, same verdict, on any machine.</h2>
-    <p class="lede lede--c">An audit that cannot be re-run years later is an opinion. The workflow proves its own reproducibility, in your environment, on the evidence you sent.</p>
+    <p class="lede lede--c">An audit that cannot be re-run years later is an opinion. The appliance proves its own reproducibility in your environment, on your own local evidence; nothing is uploaded to Haql Labs.</p>
     <div class="pains">
       <article class="pain">
         <h3>Provenance receipts</h3>
-        <p>Every audit writes a manifest: SHA-256 of the deck, every INCLUDE file, the pre-registered gates — and with <code>--hash-run</code>, the entire run and reference tree. Paths are recorded machine-independently (relative, forward-slash), so the same evidence tree hashes identically on Linux, Windows and macOS.</p>
+        <p>Every audit writes a manifest: SHA-256 of the deck, every INCLUDE file, the pre-registered gates and any supplied observations/tolerances — with <code>--hash-run</code>, the entire run and reference tree — and the Markdown/JSON outputs. Paths are relative with forward slashes, so the same evidence tree hashes identically on Linux, Windows and macOS. Re-hash with <code>manifest.py verify</code> or <code>haql-verify manifest verify</code>; changed inputs, changed outputs, a receipt mismatch or JSON/manifest disagreement are reported.</p>
       </article>
       <article class="pain">
         <h3>Content-derived report ID</h3>
@@ -178,7 +178,7 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
       </article>
       <article class="pain">
         <h3>What the gates do not decide</h3>
-        <p>A passing numeric gate does not validate geology, upscaling, SCAL, history-match quality, forecast quality or reserves. The tool makes the model's numerical and input evidence inspectable; engineering judgment stays with the reviewer.</p>
+        <p>A passing numeric gate does not validate geology, upscaling, SCAL, history-match quality, forecast quality or reserves. History-comparison metrics and forecast screening check supplied observations, physical bounds, consistency and explicit thresholds; they are not quality grades, accuracy validation or uncertainty quantification. The tool makes the model's numerical and input evidence inspectable; engineering judgment stays with the reviewer.</p>
       </article>
     </div>
     <p class="fine">Try it on your own machine: <code>python3 verify/doctor.py</code>, then <code>python3 verify/audit.py --deck CASE.DATA --run RUN/ --selfcheck</code>. The selfcheck runs the audit twice and fails loudly if the outputs differ by a single byte.</p>
@@ -216,21 +216,21 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
 <!-- ============ SCOPE & ROADMAP ============ -->
 <section class="sec sec--alt" id="scope">
   <div class="wrap">
-    <p class="eyebrow">Scope &amp; next priority</p>
+    <p class="eyebrow">Scope &amp; roadmap</p>
     <h2>What is available now — and what is not.</h2>
-    <p class="lede lede--c">The current release is a single-user, offline assurance workflow for Eclipse/OPM-format inputs. Paid design-partner pilots come before any broad platform build.</p>
+    <p class="lede lede--c">The current release is a single-user, offline, on-premise appliance for Eclipse/OPM-format inputs, licensed annually under a written quote after a scoped paid design-partner pilot. Customers install and run it themselves; Haql Labs does not operate the tooling or process client decks. Broader platform features remain planned and are not sold as available.</p>
     <div class="pains">
       <article class="pain">
         <h3>Available now</h3>
-        <p>Independent audit of a delivered Eclipse/OPM-format deck and run: material balance, convergence and log health, reference comparison, input integrity, deterministic Markdown/PDF/JSON, SHA-256 provenance, selfcheck, deckdiff, ensemble batch audits, Model CI and Decision Risk Ledger. Second-opinion reruns require OPM Flow; field maps cover the optional engine's Cartesian snapshots. No client field audit has been completed yet.</p>
+        <p>On-premise appliance for a delivered Eclipse/OPM-format deck and run: material balance, convergence and log health, reference comparison, input integrity, supported deck/initialization/schedule QC with ordered derived-array expansion, deterministic Markdown/PDF/JSON, SHA-256 provenance and manifest verification, selfcheck, deckdiff, ensemble batch audits, Model CI and Decision Risk Ledger. Strict gates plus a labeled engineering tolerance overlay are both reported; the overlay is screening only and never changes the strict verdict. Optional observations CSV drives history-comparison metrics and bounded forecast screening. Second-opinion reruns require OPM Flow; field maps cover the optional engine's Cartesian snapshots. Packaged as a Linux x86-64 binary or Docker image with an offline, device-bound trial/lease; the trial is watermarked and cannot produce a PDF or instrumented re-run. No client pilot has been completed yet.</p>
       </article>
       <article class="pain">
-        <h3>Next priority — not yet available</h3>
-        <p>History-match and forecast-quality audit: a structured review of match quality, forecast assumptions and uncertainty evidence — not a history-matching optimizer. This is the first design priority. It is not shipped, has no release date and will be scoped with paid design partners; nothing on this page should be read as a released history-match or forecast-QA feature.</p>
+        <h3>Extended review — planned, not shipped</h3>
+        <p>Beyond the shipped screening checks, a structured history-match and forecast-quality review would diagnose match gaps, forecast assumptions and uncertainty/UQ evidence — not a history-matching optimizer. It has no release date and is not available today. The current release is limited to observation-comparison metrics and physical/consistency/threshold screening; nothing on this page should be read as released match-quality scoring, prediction-accuracy validation, UQ or reserves assurance.</p>
       </article>
       <article class="pain">
         <h3>Also planned — not yet available</h3>
-        <p>Complete deck and initialization QC, including expansion of derived keywords such as <code>MULTIPLY</code>, <code>COPY</code>, <code>ADD</code> and <code>OPERATE</code>; transparent strict-versus-engineering tolerance profiles that record the gate used; and adapters for additional simulators. Current support remains format-specific.</p>
+        <p>Adapters for additional simulators (current support remains Eclipse/OPM-format specific), enterprise team server/UI, workflow approvals, SSO/RBAC/SCIM, API/SDK, HPC and data-standard connectors such as OSDU, RESQML, WITSML and PRODML. These are not shipped.</p>
       </article>
       <article class="pain">
         <h3>Out of scope</h3>
@@ -251,7 +251,7 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
       <div class="stat"><b>1 cell</b><span>SGAS mismatch caught — 0.792 at (24,24,2)</span></div>
       <div class="stat"><b>2.18e-4</b><span>Norne 10-year oil balance — fails 1e-6 gate</span></div>
       <div class="stat"><b>20</b><span>solver failures caught — plus 20 timestep cuts in the public reference log</span></div>
-      <div class="stat"><b>0</b><span>client field audits completed — public evidence only; pilot open</span></div>
+      <div class="stat"><b>0</b><span>client pilots completed — public evidence only; paid scoping open</span></div>
     </div>
     <p class="fine">The evidence is from the public SPE1 benchmark and Equinor's public Norne field case. None of it is a client engagement, a guarantee for another field, or a verdict on geology, upscaling, history match or reserves. The optional engine's published R&amp;D comparisons — including its failed SPE9 comparison against OPM Flow — are retained unchanged in the <a href="docs/engine/technical-reference.html#verification">Technical Description</a>.</p>
 
@@ -284,10 +284,10 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
     <ul class="plain">
       <li><b>Not a simulator replacement.</b> The commercial product is an audit of delivered runs. An optional from-scratch black-oil engine is kept as an R&amp;D verification instrument; it is not a production simulator, does not carry a commercial support commitment, and parity with commercial simulators is out of scope. Published benchmark failures, including the SPE9 400-day comparison against OPM Flow, are retained in the Technical Description.</li>
       <li><b>Not a geology or reserves audit.</b> The audit checks numerical and input integrity. It does not judge geology, upscaling, SCAL, hysteresis, history-match quality, forecast quality or reserves certification.</li>
-      <li><b>Not yet a history-match or forecast-QA product.</b> That review is the next design priority, not a shipped feature. The current release does not score match quality or forecast quality.</li>
+      <li><b>Screening is not quality validation.</b> History comparison and forecast QA are bounded screening aids: mismatch metrics against supplied observations and physical/consistency/threshold findings. The current release does not score history-match quality, validate forecast accuracy, quantify uncertainty or certify reserves. Extended history/forecast review and UQ evidence are planned, not shipped.</li>
       <li><b>Format-specific today.</b> Current adapters read Eclipse/OPM-format decks, summaries and restarts. The product is not simulator-agnostic; adapters for other simulators are not shipped, and the OPM second-opinion path requires OPM Flow.</li>
       <li><b>UNKNOWN is not PASS.</b> OPM's release log does not print scaled residuals, so convergence is often UNKNOWN; the audit says so and reports the log-health proxy separately.</li>
-      <li><b>No client field audit yet.</b> The Norne and SPE1 cases are public; neither is a client engagement. The first client engagement is a paid design-partner pilot, with success criteria signed before work starts.</li>
+      <li><b>No client pilot yet.</b> The Norne and SPE1 cases are public; neither is a client engagement. The first commercial step is a paid, scoped design-partner pilot with written success criteria; pricing and any credit toward the first annual agreement are stated in the written quote.</li>
     </ul>
   </div>
 </section>
@@ -296,34 +296,34 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
 <section class="sec" id="pilot">
   <div class="wrap">
     <p class="eyebrow">The engagement</p>
-    <h2>Pilot first. A verdict you can sign, not a completion message.</h2>
-    <p class="lede lede--c">One run, one report, one readout. The first engagement is a paid design-partner pilot, scoped to what the public samples demonstrate. Further audits are quoted from the actual deck, run size, reference and decision at stake.</p>
+    <h2>Pilot first. Your machine, your evidence.</h2>
+    <p class="lede lede--c">Start with a paid, scoped design-partner pilot for supported Eclipse/OPM-format inputs. You receive a time-limited appliance and run the audits yourself; Haql Labs does not operate the tooling or process your decks and runs. Fee, duration, success criteria and any credit toward the first annual term are stated in the written quote.</p>
     <ol class="flow">
-      <li><b>Send</b><span>The deck with all INCLUDE files, the run directory (SMSPEC/UNSMRY, UNRST for cell comparisons), and a reference run if reproduction is in scope.</span></li>
-      <li><b>Audit</b><span>Mass balance, convergence and log health, cell-by-cell reproduction where a reference is available, and input integrity. Same-day for SPE1-class; 2–3 days for a 10⁴–10⁵-cell sector; 1–2 weeks for a 10⁶-cell full field.</span></li>
-      <li><b>Readout</b><span>A PDF/Markdown report with severity-ranked findings and quoted evidence, a JSON record, a SHA-256 provenance manifest covering the deck, its INCLUDE closure and the gates, and the exact reproduction command. Re-running it is covered: the audit self-checks byte-identical output on any machine.</span></li>
-      <li><b>Sign-off</b><span>A named reviewer is recorded on the report and signs off on the readout. Pass opens the next conversation; fail gets a written failure analysis, not a sales call.</span></li>
+      <li><b>Scope</b><span>Describe the simulator/format, model size, delivered outputs and the decision at stake. No client deck or run needs to be sent for scoping. Agree the pilot success criteria and scope in writing.</span></li>
+      <li><b>Pilot appliance</b><span>After a signed quote and order, you receive the Linux x86-64 binary or Docker image and a time-limited, device-bound offline lease for the agreed scope. You install and run it on your own infrastructure.</span></li>
+      <li><b>Your evidence</b><span>You produce the Markdown/PDF report, JSON record, SHA-256 provenance manifest, verification output and exact reproduction command; <code>--selfcheck</code> requires byte-identical repeated output. Optional OPM Flow second-opinion runs and PDF rendering happen on your machine with those dependencies installed.</span></li>
+      <li><b>Decide</b><span>Review the pilot evidence against the written success criteria. If you proceed, the annual agreement and licence scope are quoted in writing; there is no automatic conversion and no monthly plan.</span></li>
     </ol>
     <div class="tiers">
       <div class="tier">
-        <h3>Pilot</h3>
-        <p class="tier__p"><b>On request</b></p>
-        <p>First engagement only. One run, scoped to what the public samples demonstrate. Success criteria and deliverables agreed in writing before work starts.</p>
+        <h3>Paid pilot</h3>
+        <p class="tier__p"><b>Quoted in writing</b></p>
+        <p>Time-limited, scoped design-partner pilot for supported Eclipse/OPM-format inputs. Customer-run appliance; onboarding and support are as stated in the quote. Any pilot-fee credit toward the first annual term is stated in writing.</p>
       </div>
       <div class="tier tier--mid tier--no-badge">
-        <h3>Standard audit</h3>
-        <p class="tier__p"><b>Quoted</b>/engagement</p>
-        <p>One run, one report, one readout. PDF + JSON + provenance manifest + the exact reproduction command. Quoted after scoping from the actual deck, run size and decision; no public rate card.</p>
+        <h3>Annual assurance</h3>
+        <p class="tier__p"><b>Written quote after pilot</b></p>
+        <p>Annual agreements, not monthly plans, for the on-premise appliance and offline lease; scope and fee are quoted in writing. Current release is single-user; recurring audits, pinned references, ensemble checks and Model CI run on your own machines. No public rate card.</p>
       </div>
       <div class="tier">
-        <h3>Annual assurance</h3>
-        <p class="tier__p"><b>Not offered yet</b></p>
-        <p>Annual agreements, not monthly subscriptions, are the intended structure once a paid pilot proves repeat value. Recurring deck-diff audits, pinned references and ensemble checks are not offered until then.</p>
+        <h3>Planned platform</h3>
+        <p class="tier__p"><b>Not offered</b></p>
+        <p>Additional simulator adapters, team server/UI, workflow approvals, SSO/RBAC/SCIM, API/SDK, HPC, data-standard connectors and enterprise security certifications are planned, not shipped, and not included in current quotes.</p>
       </div>
     </div>
-    <p class="fine">No client engagement has been completed. Pricing is provided in a written quote after technical scoping; it is not published on this page. The audit is a separate per-engagement service, not part of a separately licensed data tool. The public Norne and SPE1 evidence is not a client engagement.</p>
+    <p class="fine">No client engagement has been completed. Pricing is provided only in a written quote after technical scoping; no public rate card. The appliance is a separate licensed product, not part of another data tool. Annual agreements, not monthly plans, are quoted in writing after a paid pilot. The public Norne and SPE1 evidence is not a client engagement.</p>
     <div class="cta">
-      <a class="btn btn--p btn--lg" href="mailto:kunleaz100@gmail.com?subject=Reservoir-model%20assurance%20enquiry">Send a deck and run</a>
+      <a class="btn btn--p btn--lg" href="mailto:kunleaz100@gmail.com?subject=Reservoir-model%20assurance%20pilot%20enquiry">Request a scoped pilot</a>
     </div>
   </div>
 </section>
@@ -334,13 +334,15 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
     <p class="eyebrow">FAQ</p>
     <h2>Straight answers.</h2>
     <details><summary>Does haql-engine replace Eclipse, CMG or tNavigator?</summary><p>No. The product audits delivered model runs; it is not a simulator. The optional in-house engine is an R&amp;D verification instrument, not a production simulator and not a replacement for Eclipse, CMG, tNavigator or OPM Flow. SPE9/OPM parity is out of scope as a product requirement or roadmap gate.</p></details>
+    <details><summary>Who runs the audit?</summary><p>You do. Customers install the licensed on-premise appliance and run audits locally on their own decks and runs. Haql Labs does not operate the tooling or process client decks. The supplier issues offline leases; where separately agreed, a supplier signing host may issue a detached receipt over a report digest, and its private key never ships in the appliance.</p></details>
     <details><summary>Which simulators are supported?</summary><p>Current adapters read Eclipse/OPM-format decks, summaries and restarts. The product is not simulator-agnostic, and adapters for other simulators are not shipped. The independent second-opinion path requires OPM Flow on the machine. Additional simulator adapters are a planned, unshipped design priority.</p></details>
-    <details><summary>What exactly does the audit check?</summary><p>Field material balance from the run's own in-place and cumulative vectors; Newton convergence and solver-log health; cell-by-cell pressure, saturation, BHP, oil rate and water cut against a reference; and input integrity — PVT, relperm, grid, units and schedule. It does not judge geology, upscaling, SCAL, history-match quality, forecast quality or reserves.</p></details>
+    <details><summary>What exactly does the audit check?</summary><p>Field material balance from the run's own in-place and cumulative vectors; Newton convergence and solver-log health; cell-by-cell pressure, saturation, BHP, oil rate and water cut against a reference; input integrity — PVT, relperm, grid, units and schedule; and supported deck/initialization/schedule QC after INCLUDE resolution and ordered COPY/MULTIPLY/ADD/OPERATE expansion. With supplied observations and optional tolerances, it reports history-comparison coverage/error metrics and forecast physical/consistency screening. It does not judge geology, upscaling, SCAL, history-match quality, forecast accuracy or reserves.</p></details>
+    <details><summary>Does it validate history match or forecast quality?</summary><p>Not as a quality score or validation. Given an observations CSV, it reports matched/missing/non-finite counts, RMSE, MAE, bias, relative RMSE and the worst point against matching report vectors; forecast screening reports physical/consistency findings and checks explicitly supplied tolerance thresholds. A broader structured history-match and forecast review, including assumptions and uncertainty evidence, remains planned and unshipped.</p></details>
     <details><summary>What if my run has no balance vectors?</summary><p>The workflow can instrument a copy of the deck with output-only FOIP/FWIP/FGIP vectors and re-run it in OPM Flow, then audit the re-run. The report records both runs and says the re-run is an independent reproduction, not your original run. Without that, the gate is UNKNOWN, not passed.</p></details>
-    <details><summary>Can we reproduce an audit years later?</summary><p>Yes, and it is designed for that. Every audited input is hashed into a provenance manifest (deck, every INCLUDE file, the gates; the full run tree with <code>--hash-run</code>). The report ID is derived from that content, so relocating the evidence or moving machines does not change it. <code>--selfcheck</code> re-runs the audit twice and requires byte-identical output; <code>doctor.py</code> prints the environment passport. No wall clock enters the report unless you explicitly stamp a date.</p></details>
-    <details><summary>We re-run our history match every quarter. Can you audit all of it?</summary><p>The numeric and input-assurance cadence is supported: <code>ensemble.py</code> audits every realisation with the same pre-registered gates in sorted, auditable order and reports the worst run and the residual spread. <code>deckdiff.py</code> then diffs this quarter's deck against the last: input or schedule changes are listed value-by-value, and any physics-class change fails the audit so a silent model swap cannot pass. Your pinned reference run is stored by SHA and proved unchanged at every use. This checks each realisation's numeric and input evidence; it does not yet score history-match or forecast quality, which is the next design priority and is not shipped.</p></details>
+    <details><summary>Can we reproduce an audit years later?</summary><p>Yes, and it is designed for that. Every audited input is hashed into a provenance manifest (deck, every INCLUDE file, the gates and any observations/tolerances; the full run tree with <code>--hash-run</code>), along with the Markdown/JSON outputs. Re-hash with <code>manifest.py verify</code> or <code>haql-verify manifest verify</code>. The report ID is derived from content, so relocating the evidence or moving machines does not change it. <code>--selfcheck</code> re-runs the audit twice and requires byte-identical output; <code>doctor.py</code> prints the environment passport. No wall clock enters the report unless you explicitly stamp a date.</p></details>
+    <details><summary>We re-run our history match every quarter. Can you audit all of it?</summary><p>The numeric and input-assurance cadence is supported: <code>ensemble.py</code> audits every realisation with the same pre-registered gates in sorted, auditable order and reports the worst run and the residual spread. <code>deckdiff.py</code> then diffs this quarter's deck against the last: input or schedule changes are listed value-by-value, and any physics-class change fails the audit so a silent model swap cannot pass. Your pinned reference run is stored by SHA and proved unchanged at every use. This checks each realisation's numeric and input evidence. With supplied observations, history-comparison metrics and bounded forecast screening are also available; match-quality scoring, forecast-accuracy validation, UQ and a structured uncertainty review are planned and not shipped.</p></details>
     <details><summary>What if a forecast revision quietly changed the model?</summary><p>The diff audit classes every changed keyword (grid, PVT, relperm, solution section versus schedule) and exits as a failure when the physics class moved. Value-level tables show exactly which numbers moved and by how much, including repetition defaults.</p></details>
-    <details><summary>Has a client used it?</summary><p>Not yet. The evidence on this page is from the public SPE1 benchmark and Equinor's public Norne field case. The first client engagement is a paid design-partner pilot, with success criteria signed before work starts.</p></details>
+    <details><summary>Has a client used it?</summary><p>Not yet. The evidence on this page is from the public SPE1 benchmark and Equinor's public Norne field case. The first commercial step is a paid, scoped design-partner pilot with written success criteria; fee, term and any credit toward the first annual agreement are stated in the quote.</p></details>
   </div>
 </section>
 
@@ -348,9 +350,9 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
 <section class="sec" id="contact">
   <div class="wrap wrap--narrow">
     <p class="eyebrow">Next</p>
-    <h2>Send the deck and the run.</h2>
-    <p class="lede">Tell us the simulator, the model size and the decision at stake. If the audit fits, you'll have a fixed price and success criteria within a week.</p>
-    <a class="btn btn--p btn--lg" href="mailto:kunleaz100@gmail.com?subject=Reservoir-model%20assurance%20enquiry">kunleaz100@gmail.com</a>
+    <h2>Run it on your own evidence.</h2>
+    <p class="lede">Tell us the simulator, model size, available output and the decision at stake. We will confirm whether a scoped pilot fits and send a written quote; no client deck or run needs to be sent for scoping or for the audit, which runs on your machine.</p>
+    <a class="btn btn--p btn--lg" href="mailto:kunleaz100@gmail.com?subject=Reservoir-model%20assurance%20pilot%20enquiry">kunleaz100@gmail.com</a>
     <div class="links">
       <div><b>Evidence</b><a href="#evidence">Norne and SPE1 results</a></div>
       <div><b>Reproducibility</b><a href="#repro">Provenance receipts and selfcheck</a></div>

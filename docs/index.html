@@ -94,7 +94,7 @@
           <div class="doc-audience__item">
             <span>I need to check a simulation</span>
             <h3>Audit the run behind the forecast</h3>
-            <p><a href="/docs/engine/index.html">haql-engine</a> provides independent assurance for delivered runs. It audits numerical and input evidence, and is explicit about what it does not validate.</p>
+            <p><a href="/docs/engine/index.html">haql-engine</a> provides independent assurance for delivered runs: numerical and input evidence, supported deck QC, and bounded history-comparison/forecast screening. It is explicit about what it does not validate.</p>
           </div>
           <div class="doc-audience__item">
             <span>I am building something</span>
@@ -158,7 +158,7 @@
           <a class="doc-card doc-card--link" href="/docs/engine/index.html">
             <span class="doc-card__tag">Reservoir-model assurance</span>
             <h3>haql-engine</h3>
-            <p>Independent audit of a delivered Eclipse/OPM-format run: material balance, convergence, reproduction and input integrity, with deterministic provenance and explicit limits. Optional engine R&amp;D notes are separate.</p>
+            <p>Independent audit of a delivered Eclipse/OPM-format run: material balance, convergence, reproduction, input integrity, supported deck/initialization/schedule QC, history-comparison metrics and bounded forecast screening, with deterministic provenance and explicit limits. Extended review, UQ and additional simulator adapters are planned. Optional engine R&amp;D notes are separate.</p>
             <span class="doc-card__more">Read the guide →</span>
           </a>
           <a class="doc-card doc-card--link" href="/docs/units/index.html">
@@ -212,7 +212,7 @@
           <div class="doc-card">
             <span class="doc-card__tag">Local</span>
             <h3>Files in, reports out</h3>
-            <p>The data tools run offline. The data stays on your machine; there is no portal upload, database connection or telemetry. The reservoir-model audit is the exception: you send a deck and run, and the report comes back.</p>
+            <p>The data tools run offline. The data stays on your machine; there is no portal upload, database connection or telemetry. The reservoir-model assurance appliance also runs on the customer's machine: decks, runs and reports stay local, nothing is sent to Haql Labs, and customers run audits themselves.</p>
           </div>
           <div class="doc-card">
             <span class="doc-card__tag">Deterministic</span>
@@ -252,7 +252,7 @@
       <section id="questions">
         <h2>How to read a guide</h2>
         <p>Every product guide answers the same questions in the same order: what it does, why it matters, what goes in, what comes out, what it checks, what it does not do, and how to try it. If a claim is not supported, it should not be in the guide.</p>
-        <p>For reservoir-model assurance specifically, the <a href="/docs/engine/index.html">assurance guide</a> explains the scope, the checks and the current limits, including the next design priority that is not yet shipped. The optional in-house engine has a separate <a href="/docs/engine/technical-reference.html">Technical Description</a> and <a href="/docs/engine/reference-manual.html">Reference Manual</a>; SPE9/OPM parity is out of scope, not a roadmap gate.</p>
+        <p>For reservoir-model assurance specifically, the <a href="/docs/engine/index.html">assurance guide</a> explains the scope, delivered-run checks, shipped deck/initialization/schedule QC, history-comparison metrics, forecast screening, tolerance transparency, provenance verification and current limits; extended history/forecast review, UQ and additional simulator adapters are marked planned. The optional in-house engine has a separate <a href="/docs/engine/technical-reference.html">Technical Description</a> and <a href="/docs/engine/reference-manual.html">Reference Manual</a>; SPE9/OPM parity is out of scope, not a roadmap gate.</p>
       </section>
 
       <div class="doc-pager">
