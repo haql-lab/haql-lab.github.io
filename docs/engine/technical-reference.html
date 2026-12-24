@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Technical Description — haql-engine documentation</title>
-<meta name="description" content="Technical description of haql-engine 1.0.0: assumptions, conservation equations, PVT, relative permeability, grid discretization, well model, solution method, input scope, output, verification status and limitations.">
+<title>Technical Description — optional haql-engine R&amp;D engine</title>
+<meta name="description" content="Technical description of the optional haql-engine 1.0.0 R&amp;D engine: assumptions, conservation equations, PVT, relative permeability, grid discretization, well model, solution method, input scope, output, verification status and limitations. The commercial assurance audit is separate.">
 <link rel="canonical" href="https://haql-lab.github.io/docs/engine/technical-reference.html">
 <meta name="theme-color" content="#0c100f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
@@ -38,15 +38,15 @@
 <main id="main">
   <section class="doc-hero">
     <div class="wrap">
-      <p class="eyebrow">haql-engine · technical description</p>
+      <p class="eyebrow">haql-engine · optional engine R&amp;D · technical description</p>
       <h1>Technical Description</h1>
-      <p class="lede">The implemented model: assumptions, equations, discretization, wells, solution method, input scope, output and verification status. Written for reservoir and simulation engineers who need to inspect what the code actually solves.</p>
-      <p class="doc-meta">Document TD-1.0 · Revision 2026-12-12 · Applies to haql-engine 1.0.0</p>
+      <p class="lede">The optional in-house engine: implemented model, assumptions, equations, discretization, wells, solution method, input scope, output and published verification status. Written for reservoir and simulation engineers who need to inspect what the code actually solves. The commercial assurance audit is separate.</p>
+      <p class="doc-meta">Document TD-1.0 · Revision 2026-12-24 · Applies to optional haql-engine 1.0.0 R&amp;D engine</p>
       <div class="doc-badges">
         <span class="doc-badge doc-badge--accent">three-phase black oil</span>
         <span class="doc-badge">fully implicit</span>
         <span class="doc-badge">FIELD units</span>
-        <span class="doc-badge">SPE9: not validated</span>
+        <span class="doc-badge">optional R&amp;D only</span>
       </div>
     </div>
   </section>
@@ -69,21 +69,25 @@
       <a href="#glossary">C. Glossary</a>
       <hr>
       <a href="/docs/engine/reference-manual.html">Reference Manual</a>
-      <a href="/docs/engine/index.html">Plain-language guide</a>
+      <a href="/docs/engine/index.html">Assurance guide</a>
       <a href="/haql-engine.html">Product page</a>
     </aside>
 
     <article class="doc-main">
       <div class="doc-callout">
-        <p><strong>Document set.</strong> This is the Technical Description. Input keywords, record formats and defaults are in the <a href="/docs/engine/reference-manual.html">Reference Manual</a>. The non-specialist introduction is the <a href="/docs/engine/index.html">plain-language guide</a>. The three documents serve different purposes and are not interchangeable.</p>
+        <p><strong>Document set.</strong> This is the optional engine's Technical Description. Input keywords, record formats and defaults are in the <a href="/docs/engine/reference-manual.html">Reference Manual</a>. The commercial assurance workflow is described in the separate <a href="/docs/engine/index.html">assurance guide</a>. The documents serve different purposes and are not interchangeable.</p>
+      </div>
+
+      <div class="doc-callout doc-callout--warn">
+        <p><strong>Optional engine R&amp;D status.</strong> This document describes the optional in-house R&amp;D engine, not the commercial assurance product. The product is an independent audit of delivered runs — start with the <a href="/docs/engine/index.html">assurance guide</a>. SPE9/OPM benchmark parity and simulator replacement are not product requirements or roadmap gates. Published comparisons and failures, including the SPE9 failure in Section 8.3, are retained unchanged for transparency.</p>
       </div>
 
       <section id="intro">
         <h2>1. Introduction</h2>
 
         <h3 id="scope">1.1 Scope</h3>
-        <p><code>haql-engine</code> is an independent, from-scratch three-phase black-oil reservoir simulator written in Python and NumPy. It solves the conservation equations for oil, water and a gas component on a finite-volume grid using a fully implicit Newton method. The production path assembles an analytic Jacobian; dense and coloured finite-difference Jacobians remain in the source tree as independent test oracles.</p>
-        <p>This document describes the model that is implemented, not a model that is planned. Where a capability is absent or unvalidated, the text says so. The current release is a verification and teaching instrument. It is not a replacement for a commercial full-field simulator, and it does not carry a commercial support commitment.</p>
+        <p><code>haql-engine</code> includes an optional from-scratch three-phase black-oil reservoir engine written in Python and NumPy. It solves the conservation equations for oil, water and a gas component on a finite-volume grid using a fully implicit Newton method. The production path assembles an analytic Jacobian; dense and coloured finite-difference Jacobians remain in the source tree as independent test oracles.</p>
+        <p>This document describes the model that is implemented, not a model that is planned. Where a capability is absent or unverified, the text says so. This engine is an optional verification and teaching instrument, not the commercial assurance workflow (see the <a href="/docs/engine/index.html">assurance guide</a>). It is not a replacement for a commercial full-field simulator and does not carry a commercial support commitment. Benchmark parity with commercial simulators, including SPE9/OPM parity, is not a product requirement or roadmap gate.</p>
 
         <h3 id="documents">1.2 How this document relates to the others</h3>
         <table class="doc-table">
@@ -92,7 +96,7 @@
             <tr><td>Technical Description</td><td>What equations are solved, with what assumptions and numerical method?</td><td>This page</td></tr>
             <tr><td>Reference Manual</td><td>Which keywords are accepted, in what record format, with what defaults?</td><td><a href="/docs/engine/reference-manual.html">Reference Manual</a></td></tr>
             <tr><td>Verification status</td><td>What has been tested against an independent reference, and what has not?</td><td><a href="#verification">Section 8</a></td></tr>
-            <tr><td>Plain-language guide</td><td>What does the tool do, in ordinary language?</td><td><a href="/docs/engine/index.html">Public guide</a></td></tr>
+            <tr><td>Assurance guide</td><td>What does the commercial audit check, what is out of scope, and what does the evidence mean?</td><td><a href="/docs/engine/index.html">Assurance guide</a></td></tr>
           </tbody>
         </table>
 
@@ -102,7 +106,7 @@
           <li>Depth <code>z</code> is positive downward. Pressure is the oil-phase pressure <code>p</code> unless another phase is named.</li>
           <li>Capillary pressures are <code>P<sub>cow</sub> = p<sub>o</sub> - p<sub>w</sub></code> and <code>P<sub>cog</sub> = p<sub>g</sub> - p<sub>o</sub></code>.</li>
           <li>Well rates are production-positive. An injection target is stored as a negative rate.</li>
-          <li><strong>Supported</strong> means the parser accepts the feature and the regression suite exercises it. <strong>Validated</strong> means an independent reference comparison passes the project gate. A feature can be supported without being validated.</li>
+          <li><strong>Supported</strong> means the parser accepts the feature and the regression suite exercises it. <strong>Validated</strong> means an independent reference comparison passes the project gate in the engine R&amp;D record. A feature can be supported without being validated. These gates are benchmark integrity records, not product acceptance gates or simulator-parity commitments.</li>
         </ul>
       </section>
 
@@ -288,7 +292,7 @@ dissolved:  v = R<sub>s</sub>,  S<sub>g</sub> = 0,                 S<sub>o</sub>
 
       <section id="verification">
         <h2>8. Verification status</h2>
-        <p><strong>Verification</strong> asks whether the code solves the stated equations correctly. <strong>Validation</strong> asks whether those equations represent the intended physical case. The two are reported separately here.</p>
+        <p><strong>Verification</strong> asks whether the code solves the stated equations correctly. <strong>Validation</strong> asks whether those equations represent the intended physical case. The two are reported separately here. These results are optional engine R&amp;D records: the pre-registered gates are retained unchanged for benchmark integrity and are not product acceptance requirements. Simulator parity is out of scope, not an open roadmap deliverable.</p>
 
         <h3 id="tests">8.1 Regression suite</h3>
         <p>The engine test suite currently contains <strong>194 tests</strong> and passes on the development host. It covers the analytic Jacobian against central finite differences, conservation, variable switching, timestep control, deck parsing, PVT/relperm tables, endpoint scaling, corner-point assembly, provenance and forecasting. A passing suite is evidence of internal consistency, not of physical accuracy.</p>
@@ -306,7 +310,7 @@ dissolved:  v = R<sub>s</sub>,  S<sub>g</sub> = 0,                 S<sub>o</sub>
         </table>
 
         <h3 id="spe9">8.3 SPE9 status</h3>
-        <p>SPE9 is implemented: the 9,000-cell grid, the 26-well schedule and the deck PVT/relperm tables build and run. It is <strong>not validated</strong>. The current post-fix 400-day run conserves mass and respects the BHP limits, but it fails the OPM comparison:</p>
+        <p>SPE9 is implemented as an R&amp;D benchmark: the 9,000-cell grid, the 26-well schedule and the deck PVT/relperm tables build and run. It is <strong>not validated</strong>, and benchmark parity is not a product requirement or roadmap gate. The current post-fix 400-day run conserves mass and respects the BHP limits, but it fails the OPM comparison:</p>
         <table class="doc-table">
           <thead><tr><th>Quantity at 400 d</th><th>Engine</th><th>OPM reference</th><th>Relative</th></tr></thead>
           <tbody>
@@ -333,12 +337,13 @@ dissolved:  v = R<sub>s</sub>,  S<sub>g</sub> = 0,                 S<sub>o</sub>
           </tbody>
         </table>
         <p>Aggregate misses at 370 d are FOPT <strong>-3.906%</strong>, FWPT <strong>-20.692%</strong>, FWIT <strong>-21.665%</strong>, and worst producer BHP <strong>42.330%</strong> (PRODU19). The pressure field is generally close, but cell 1019 is 417 psi low, cell 8748 is 0.131 low in water saturation (the water front is displaced), and cell 419 is 0.051 high in gas saturation. Those are physical-shape differences. The complete record is in <code>runs/spe9_370_final_audit.md</code>.</p>
+        <p>This failure is published for transparency. No SPE9/OPM parity gate or open deliverable is tracked in the assurance product, and no further parity work is planned.</p>
 
         <h3 id="determinism">8.4 Determinism and provenance</h3>
         <p>The committed fixtures are replayed in the regression suite, and the provenance tests verify the manifest seal and content identity. This establishes internal reproducibility for the tested fixtures. It does not establish bit-identical results across different hardware, BLAS/LAPACK builds or SciPy versions, and the documentation does not claim that it does.</p>
 
         <h3 id="full-field">8.5 Full-field status</h3>
-        <p>The binary EGRID/corner-point reader and the corner-point TPFA builder are implemented and tested on the SPE9 static grid. There is no validated full-field dynamic run. A static reader is not a full-field simulator, and a completed run is not a validated forecast.</p>
+        <p>The binary EGRID/corner-point reader and the corner-point TPFA builder are implemented and tested on the SPE9 static grid. There is no validated full-field dynamic run. A static reader is not a full-field simulator, and a completed run is not a validated forecast. The commercial assurance audit is separate from this engine and can audit delivered runs from supported simulator formats without using the in-house engine.</p>
       </section>
 
       <section id="limits">
@@ -354,7 +359,7 @@ dissolved:  v = R<sub>s</sub>,  S<sub>g</sub> = 0,                 S<sub>o</sub>
           <li><strong>No commercial support commitment.</strong> There is no SLA, no enterprise security certification, and no client field audit.</li>
         </ul>
         <div class="doc-callout doc-callout--warn">
-          <p><strong>Do not cite the engine as a validated replacement for Eclipse, CMG or tNavigator.</strong> The defensible claim is narrower: a reproducible black-oil engine with explicit equations, tests and published failure records.</p>
+          <p><strong>Do not cite the engine as a validated replacement for Eclipse, CMG or tNavigator, or as an SPE9/OPM parity commitment.</strong> The defensible claim is narrower: an optional R&amp;D black-oil engine with explicit equations, tests and published failure records. SPE9/OPM parity and simulator replacement are out of scope.</p>
         </div>
       </section>
 
@@ -411,7 +416,7 @@ dissolved:  v = R<sub>s</sub>,  S<sub>g</sub> = 0,                 S<sub>o</sub>
             <tr><td><code>geology.py</code>, <code>run_uncertainty.py</code></td><td>Geological realizations and ensemble execution</td></tr>
             <tr><td><code>forecast.py</code>, <code>run_forecast.py</code></td><td>Common-horizon aggregation and forecast export</td></tr>
             <tr><td><code>provenance.py</code></td><td>Run manifests, sealing and verification</td></tr>
-            <tr><td><code>verify/</code></td><td>Separate audit utility for delivered Eclipse/OPM runs; not part of the engine solver</td></tr>
+            <tr><td><code>verify/</code></td><td>Commercial assurance workflow for delivered Eclipse/OPM-format runs; separate from the optional engine solver</td></tr>
           </tbody>
         </table>
       </section>
@@ -435,7 +440,7 @@ dissolved:  v = R<sub>s</sub>,  S<sub>g</sub> = 0,                 S<sub>o</sub>
       </section>
 
       <div class="doc-pager">
-        <a href="/docs/engine/index.html">← Plain-language guide</a>
+        <a href="/docs/engine/index.html">← Assurance guide</a>
         <a href="/docs/engine/reference-manual.html">Reference Manual →</a>
       </div>
     </article>
@@ -445,7 +450,7 @@ dissolved:  v = R<sub>s</sub>,  S<sub>g</sub> = 0,                 S<sub>o</sub>
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr__bottom">
-      <p>© <span id="yr">2026</span> Haql Labs · Technical Description TD-1.0</p>
+      <p>© <span id="yr">2026</span> Haql Labs · Optional engine R&amp;D · Technical Description TD-1.0</p>
       <p><a href="/index.html">Home</a> · <a href="/haql-engine.html">haql-engine</a> · <a href="mailto:kunleaz100@gmail.com">Contact</a></p>
     </div>
   </div>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Engine guide — haql-engine in plain language</title>
-<meta name="description" content="A plain-language guide to haql-engine: what a reservoir simulator does, how the engine works, what its results mean, how uncertainty and scenario studies are handled, and where its limits are.">
+<title>Assurance guide — independent reservoir-model assurance | haql-engine</title>
+<meta name="description" content="A plain-language guide to haql-engine: independent assurance for delivered reservoir-simulation runs, what the audit checks, inputs and outputs, reproducibility, current scope, the next design priority, and why the optional in-house engine is R&amp;D only.">
 <link rel="canonical" href="https://haql-lab.github.io/docs/engine/index.html">
 <meta name="theme-color" content="#0c100f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
@@ -30,7 +30,7 @@
       <a href="/docs/engine/index.html" aria-current="page">Docs</a>
       <a href="/index.html#pricing">Pricing</a>
       <a href="/downloads.html">Downloads</a>
-      <a class="nav__cta" href="mailto:kunleaz100@gmail.com?subject=Engine%20question">Ask a question</a>
+      <a class="nav__cta" href="mailto:kunleaz100@gmail.com?subject=Reservoir-model%20assurance%20enquiry">Send a deck</a>
     </nav>
   </div>
 </header>
@@ -38,14 +38,14 @@
 <main id="main">
   <section class="doc-hero">
     <div class="wrap">
-      <p class="eyebrow">haql-engine · public guide</p>
-      <h1>A reservoir engine you can <em>actually understand.</em></h1>
-      <p class="lede"><code>haql-engine</code> is an independent reservoir simulator. This guide explains what it does, what its results mean, and how to tell whether a forecast deserves trust — without needing a background in reservoir simulation.</p>
+      <p class="eyebrow">haql-engine · assurance guide</p>
+      <h1>Independent evidence for a <em>reservoir model.</em></h1>
+      <p class="lede"><code>haql-engine</code> is an independent assurance workflow for delivered reservoir-simulation runs. It tests the model input, material balance, solver health and reproduction, then returns deterministic evidence a reviewer can inspect. This guide explains what is checked, what the evidence does not prove, which simulators are supported today, and why the optional in-house engine is R&amp;D only.</p>
       <div class="doc-badges">
         <span class="doc-badge doc-badge--accent">plain-language guide</span>
-        <span class="doc-badge">no simulation background needed</span>
-        <span class="doc-badge">evidence published</span>
-        <span class="doc-badge doc-badge--ok">research-grade</span>
+        <span class="doc-badge">delivered-run audit</span>
+        <span class="doc-badge">Eclipse/OPM-format adapters today</span>
+        <span class="doc-badge">limits published</span>
       </div>
     </div>
   </section>
@@ -54,235 +54,208 @@
     <aside class="doc-side" aria-label="Guide contents">
       <span class="doc-side__label">Start here</span>
       <a href="#start" aria-current="page">What this is</a>
-      <a href="#problem">Why it exists</a>
-      <a href="#does">What it does</a>
-      <a href="#works">How it works</a>
-      <a href="#results">Reading results</a>
-      <a href="#uncertainty">Uncertainty</a>
-      <a href="/docs/engine/fault-barriers.html">Fault barriers</a>
-      <a href="/docs/engine/analytic-jacobian.html">Analytic Jacobian</a>
-      <a href="/docs/engine/deck-properties.html">Deck PVT and SPE9 grid</a>
-      <a href="/docs/engine/decision-grade.html">Decision-grade evidence</a>
-      <a href="#parallel">Scenario speed</a>
-      <a href="#trust">Can I trust it?</a>
+      <a href="#problem">Why assurance exists</a>
+      <a href="#does">What the audit checks</a>
+      <a href="#io">Inputs and outputs</a>
+      <a href="#repro">Reproducibility</a>
+      <a href="#scope">Scope and next priority</a>
+      <a href="#engine">Optional engine R&amp;D</a>
+      <a href="#trust">Public evidence</a>
       <a href="#limits">Limits</a>
       <a href="#audience">Who it is for</a>
       <a href="#faq">Questions</a>
+      <a href="#documents">Assurance documents</a>
       <hr>
       <a href="/docs/index.html">All product guides</a>
       <a href="/docs/engine/technical-reference.html">Technical Description</a>
       <a href="/docs/engine/reference-manual.html">Reference Manual</a>
+      <a href="/docs/engine/decision-grade.html">Decision-grade evidence</a>
       <a href="/haql-engine.html">Product page</a>
-      <a href="#feature-log">Feature log</a>
     </aside>
 
     <article class="doc-main">
       <section id="start">
         <h2>Start here</h2>
-        <p>A <strong>reservoir simulator</strong> is a computer model of an underground oil or gas field. It estimates how pressure and fluids change when wells produce or inject.</p>
-        <p>Think of the field as a sealed box of rock with tiny connected pores. The simulator divides that box into cells and tracks how much oil, water and gas are in each cell, and how they move when a well is opened. The result is a production forecast: how much hydrocarbon may flow, and when.</p>
-        <p><code>haql-engine</code> is a from-scratch simulator built to be inspected. It is deliberately smaller than a commercial full-field package, so its physics, assumptions and outputs can be checked line by line.</p>
+        <p>A <strong>reservoir simulator</strong> is a computer model of an underground oil or gas field. It estimates how pressure and fluids change when wells produce or inject. The result is a production forecast: how much hydrocarbon may flow, and when.</p>
+        <p>The commercial question is usually not whether a solver can run. It is whether a delivered run — its deck, its outputs and its claimed result — carries enough evidence to rely on in a review, a decision or a later audit.</p>
+        <p><code>haql-engine</code> is an independent assurance workflow for that question. It reads a delivered Eclipse/OPM-format deck and run, tests conservation, convergence, reproduction and input integrity, and packages the findings in deterministic, inspectable evidence.</p>
         <div class="doc-callout">
-          <p><strong>The short version:</strong> it helps you test whether a production forecast is physically consistent, reproducible, and honest about uncertainty — and it shows the evidence instead of asking you to trust a black box.</p>
+          <p><strong>The short version:</strong> the product is the audit, not a replacement simulator. It makes a delivered run's numerical and input evidence visible and reproducible. It does not validate geology, upscaling, history-match quality, forecast quality or reserves.</p>
         </div>
         <div class="doc-audience">
           <div class="doc-audience__item">
             <span>New to the subject</span>
-            <h3>Understand the idea</h3>
-            <p>Read this page in order. You do not need to know the software or the petroleum-engineering vocabulary before you start.</p>
+            <h3>Understand the audit</h3>
+            <p>Read this page in order. You do not need to know reservoir-simulation vocabulary before you start.</p>
           </div>
           <div class="doc-audience__item">
             <span>Engineer or reviewer</span>
-            <h3>Inspect the detail</h3>
-            <p>The <a href="/docs/engine/technical-reference.html">Technical Description</a> covers the equations, numerical method and verification status; the <a href="/docs/engine/reference-manual.html">Reference Manual</a> covers the supported deck keywords.</p>
+            <h3>Inspect the checks</h3>
+            <p>The <a href="/docs/engine/technical-reference.html">Technical Description</a> covers the optional engine's equations and verification records; the <a href="/docs/engine/reference-manual.html">Reference Manual</a> covers its supported deck keywords. The audit workflow itself is described here.</p>
           </div>
           <div class="doc-audience__item">
             <span>Decision-maker</span>
-            <h3>Judge the claim</h3>
-            <p>Go straight to <a href="#trust">the evidence</a> and <a href="#limits">the limits</a>. Both are part of the product, not footnotes.</p>
+            <h3>Judge the scope</h3>
+            <p>Go straight to <a href="#scope">current scope</a>, <a href="#trust">public evidence</a> and <a href="#limits">limits</a>. All three are part of the product, not footnotes.</p>
           </div>
         </div>
       </section>
 
       <section id="problem">
-        <h2>Why it exists</h2>
+        <h2>Why assurance exists</h2>
         <p>Production forecasts influence expensive decisions. Yet a forecast can look precise while resting on assumptions that are hidden, stale or simply wrong.</p>
         <p>Four problems are common:</p>
         <ul>
           <li><strong>One model hides uncertainty.</strong> A single “best estimate” can look more certain than the science allows.</li>
           <li><strong>Inputs and settings get lost.</strong> Months later, nobody can reconstruct exactly what produced a number.</li>
           <li><strong>Errors are hard to see.</strong> A plausible-looking curve can still violate mass conservation or use the wrong fluid behaviour.</li>
-          <li><strong>Results are hard to reproduce.</strong> If another engineer cannot rerun the case, the result is difficult to defend.</li>
+          <li><strong>Results are hard to reproduce.</strong> If another engineer cannot rerun the audit, the result is difficult to defend.</li>
         </ul>
-        <p><code>haql-engine</code> takes the opposite approach: a narrow, explicit scope; visible assumptions; automated physics checks; and a digital receipt for every run.</p>
-        <blockquote class="doc-quote">The goal is not to make a forecast look certain. The goal is to make its uncertainty and its evidence visible.</blockquote>
+        <p><code>haql-engine</code> takes the opposite approach: a narrow, explicit audit scope; visible gates; deterministic checks; and a digital receipt for every audited run.</p>
+        <blockquote class="doc-quote">The goal is not to make a forecast look certain. The goal is to make its numerical evidence and its limits inspectable.</blockquote>
       </section>
 
       <section id="does">
-        <h2>What it does</h2>
-        <div class="doc-grid">
-          <div class="doc-card">
-            <span class="doc-card__tag">Simulate</span>
-            <h3>Predict production</h3>
-            <p>Tracks oil, water and gas through a gridded reservoir, including pressure changes, dissolved gas and producing or injecting wells.</p>
-          </div>
-          <div class="doc-card">
-            <span class="doc-card__tag">Explore</span>
-            <h3>Test alternative fields</h3>
-            <p>Runs many plausible versions of the same field — different rock, contacts, structure and operating assumptions — to show a range of outcomes.</p>
-          </div>
-          <div class="doc-card">
-            <span class="doc-card__tag">Verify</span>
-            <h3>Leave a receipt</h3>
-            <p>Records the inputs, settings, outputs and material-balance checks so a reviewer can reproduce and challenge the result.</p>
-          </div>
-        </div>
-        <div class="doc-callout doc-callout--warn">
-          <p><strong>Current scope:</strong> the engine is built around SPE1 and the 9,000-cell SPE9 benchmark, with a binary EGRID/corner-point static-grid reader. SPE1 is a standard public test case used to compare reservoir simulators. SPE9 now runs end to end, but it does not pass the OPM comparison and is not validated. This is a verification and teaching instrument, not a replacement for Eclipse, CMG or tNavigator on a full field.</p>
-        </div>
-      </section>
-
-      <section id="works">
-        <h2>How it works</h2>
-        <p>Every run follows the same chain of evidence. No step is allowed to disappear into a black box.</p>
-        <div class="doc-flow" aria-label="A run moves through four stages: describe, simulate, check and record">
-          <div class="doc-flow__step">
-            <span>01</span>
-            <strong>Describe the field</strong>
-            <p>Grid, rock properties, fluids, wells and operating rules are read from a case definition.</p>
-          </div>
-          <div class="doc-flow__step">
-            <span>02</span>
-            <strong>Solve the physics</strong>
-            <p>The engine advances pressure and fluid volumes through time while conserving mass.</p>
-          </div>
-          <div class="doc-flow__step">
-            <span>03</span>
-            <strong>Check the answer</strong>
-            <p>It measures whether oil, water and gas have been created or lost by numerical error.</p>
-          </div>
-          <div class="doc-flow__step">
-            <span>04</span>
-            <strong>Record the evidence</strong>
-            <p>Inputs, settings, output and a digital fingerprint are written into a run record.</p>
-          </div>
-        </div>
-        <p>For the numerically curious: the engine divides the field into a grid, tracks oil, water and gas cell by cell, and solves the changing pressure and flow through time. The <a href="/docs/engine/technical-reference.html#solution">Technical Description</a> explains the numerical method in detail.</p>
-        <p>The production path now calculates the solver's derivatives analytically rather than measuring them by repeated perturbation. That is a solver change, not a new reservoir model: the same equations, wells, fault barriers and conservation gate still apply. <a href="/docs/engine/analytic-jacobian.html">See how the analytic Jacobian works →</a></p>
-      </section>
-
-      <section id="results">
-        <h2>Reading the results</h2>
-        <p>A run produces more than a single production number. The useful outputs are the curves and checks that explain how the field behaves over time.</p>
+        <h2>What the audit checks</h2>
+        <p>The audit reads the deck and the run's own output. If an independent reference run is supplied, it compares the two cell by cell at matching elapsed times. It never changes the delivered run or the pre-registered gates.</p>
         <table class="doc-table">
-          <thead><tr><th>Output</th><th>What it means in plain language</th></tr></thead>
+          <thead><tr><th>Check</th><th>What it tests</th><th>How it is reported</th></tr></thead>
           <tbody>
-            <tr><td>Production rate</td><td>How quickly oil, water or gas is flowing at a given moment.</td></tr>
-            <tr><td>Cumulative production</td><td>The total produced over a period; useful for comparing scenarios and checking totals.</td></tr>
-            <tr><td>Pressure</td><td>The driving force in the reservoir. A falling pressure may indicate weak support or a difficult production strategy.</td></tr>
-            <tr><td>Water cut</td><td>The share of produced liquid that is water. Rising water cut can signal breakthrough or changing flow paths.</td></tr>
-            <tr><td>Material balance</td><td>A bookkeeping check: what started in the model should equal what remains plus what left through the wells.</td></tr>
+            <tr><td>Material balance</td><td>Field oil, gas and water balance from the run's in-place and cumulative vectors, phase by phase.</td><td>Gate recorded in the report (default <code>1e-6</code>); margin, first failing phase and step. If vectors are absent, <code>UNKNOWN</code>, never PASS by default.</td></tr>
+            <tr><td>Convergence and log health</td><td>Solver failures, timestep cuts and Newton iterations recorded in the PRT/log.</td><td>Explicit failures are High findings. Scaled residuals are checked only when the log prints them; otherwise the residual gate is <code>UNKNOWN</code>.</td></tr>
+            <tr><td>Reference comparison</td><td>Cell-by-cell pressure, saturation, BHP, oil rate and water cut against an independent reference run, matching elapsed <code>TIME</code> — not calendar date.</td><td>First divergent report step and worst active cell with <code>(I,J,K)</code>, both values and the same-time check.</td></tr>
+            <tr><td>Input integrity</td><td>PVT tables, relative permeability, grid, units, schedule, duplicate well definitions and INCLUDE closure.</td><td>Value-checked findings; provenance hashes cover the deck and every INCLUDE file.</td></tr>
+            <tr><td>Revision and batch assurance</td><td>What changed between deck revisions; every realisation in an ensemble; a scheduled gate over configured runs.</td><td><code>deckdiff.py</code> fails on a physics-class change; <code>ensemble.py</code> reports the worst run, not the average; <code>modelci.py</code> returns a reviewed CI exit code.</td></tr>
           </tbody>
         </table>
-        <p><strong>P10, P50 and P90</strong> summarise a range of scenarios. They are not three measurements of the same field. They are statistical markers across the plausible cases you supplied. The engine records which convention it used, because the labels alone are not enough.</p>
-        <blockquote class="doc-quote">A forecast is a conditional statement: <em>if</em> these inputs, this model and these scenarios are right, this is the range. It is not a promise.</blockquote>
+        <div class="doc-callout doc-callout--warn">
+          <p><strong>Numeric assurance, not a geology audit.</strong> The workflow does not judge geology, upscaling, SCAL, hysteresis, history-match quality, forecast quality or reserves. A passing gate means the tested quantities agree within the recorded gate; it is not a certification.</p>
+        </div>
       </section>
 
-      <section id="uncertainty">
-        <h2>Uncertainty, without the fog</h2>
-        <p>The underground is not measured everywhere. Two engineers can build defensible models that differ in rock quality, fault sealing, fluid contacts or operating assumptions. A single “best estimate” hides that disagreement.</p>
-        <p><code>haql-engine</code> represents it as a set of <strong>realizations</strong>: reproducible versions of the field, each written down before it is run.</p>
-        <div class="doc-compare">
-          <div class="doc-compare__item">
-            <span>One deterministic case</span>
-            <strong>One line</strong>
-            <p>Easy to read, but it can look more certain than the evidence allows.</p>
-          </div>
-          <div class="doc-compare__item doc-compare__item--accent">
-            <span>A scenario ensemble</span>
-            <strong>A range of outcomes</strong>
-            <p>Shows which assumptions move the result, and how often the outcome changes.</p>
-          </div>
+      <section id="io">
+        <h2>Inputs and outputs</h2>
+        <p>An audit is scoped from the actual model and run, not from a generic checklist.</p>
+        <table class="doc-table">
+          <thead><tr><th>You provide</th><th>You receive</th></tr></thead>
+          <tbody>
+            <tr><td>The deck and its full INCLUDE closure.</td><td>Markdown report as the source of truth, a designed PDF rendering and a JSON record.</td></tr>
+            <tr><td>The delivered run directory: <code>SMSPEC</code>/<code>UNSMRY</code>, plus <code>UNRST</code> when cell-by-cell comparison is in scope.</td><td>Severity-ranked findings with quoted evidence and exact file locations.</td></tr>
+            <tr><td>An optional independent reference run.</td><td>A SHA-256 provenance manifest covering the deck, every INCLUDE file and the pre-registered gates.</td></tr>
+            <tr><td>The tolerance profile and gates to record against.</td><td>A content-derived report ID and the exact reproduction command.</td></tr>
+          </tbody>
+        </table>
+        <div class="doc-callout doc-callout--warn">
+          <p><strong>Supported today:</strong> current adapters read Eclipse/OPM-format decks, summaries and restarts. The product is not simulator-agnostic; adapters for other simulators are not shipped. The independent second-opinion path requires OPM Flow on the machine.</p>
         </div>
-        <p>The uncertainty layer can vary rock quality and connectivity, rock type, structure and fault throw, fault-flow restriction, fluid contacts, initial pressure, well controls and selected fluid-behaviour multipliers. Each variation is recorded and fingerprinted before the solver sees it.</p>
-        <p>A fault can now be open, partly restrictive or sealed on the grid face it crosses. The assumption is recorded as a transmissibility multiplier rather than hidden in the solver. <a href="/docs/engine/fault-barriers.html">See how fault barriers work →</a></p>
-        <p><a href="/docs/engine/parallel-ensembles.html">See how a scenario study is run →</a></p>
+        <p>The audit does not have to simulate. If a delivered run lacks balance vectors, the workflow can instrument a copy of the deck with output-only vectors and re-run it in OPM Flow, recording both runs and labelling the re-run as an independent reproduction. Without that, the gate is <code>UNKNOWN</code> — not passed. The optional in-house engine is not required for the audit.</p>
       </section>
 
-      <section id="parallel">
-        <h2>Running many scenarios at once</h2>
-        <p>An uncertainty study is rarely one simulation. It may be dozens or hundreds of independent cases. Running them one after another can turn a useful study into an overnight wait.</p>
-        <p>The engine can run several scenarios in parallel on one machine. Each scenario remains a separate process with its own output and its own receipt. The individual simulation does not become faster; the <em>set</em> finishes sooner when the machine has spare capacity.</p>
-        <div class="doc-callout doc-callout--ok">
-          <p><strong>What stays the same:</strong> the result order, the digital receipt and the visibility of failed runs. <a href="/docs/engine/parallel-ensembles.html">Read the scenario-speed guide →</a></p>
+      <section id="repro">
+        <h2>Reproducibility</h2>
+        <p>An audit that cannot be re-run years later is an opinion. The workflow proves its own reproducibility in your environment, on the evidence you sent.</p>
+        <ul>
+          <li><strong>Provenance manifest.</strong> SHA-256 of the deck, every INCLUDE file and the pre-registered gates — and with <code>--hash-run</code>, the entire run and reference tree. Paths are recorded relative with forward slashes, so the same evidence tree hashes identically on Linux, Windows and macOS.</li>
+          <li><strong>Content-derived report ID.</strong> The report ID is the hash of what was audited, not of where it sat on a filesystem. Relocating the evidence or moving machines does not change it.</li>
+          <li><strong>No hidden clock.</strong> By default no wall-clock timestamp enters the report. If a client wants a date on the deliverable, it is passed explicitly with <code>--stamp</code>, never picked up from the environment.</li>
+          <li><strong>Selfcheck and environment passport.</strong> <code>--selfcheck</code> runs the complete audit twice and requires byte-identical Markdown and JSON. <code>doctor.py</code> prints the environment passport and validates the invariants the audit depends on.</li>
+          <li><strong>Revision diff.</strong> <code>deckdiff.py</code> classes every changed keyword into grid, PVT, relperm, solution or schedule and fails on a physics-class change, so a silent model swap cannot pass as “minor updates”.</li>
+          <li><strong>Ensembles and pinned references.</strong> <code>ensemble.py</code> audits every realisation with the same pre-registered gates and reports the worst run and residual spread. The reference run is pinned by SHA in the reference library and checked for drift at every use.</li>
+          <li><strong>Model CI.</strong> <code>modelci.py</code> audits configured runs on a schedule with the same gates and a reviewed policy, returning a CI exit code: high findings and audit errors block; medium findings and physics-level deck drift require review.</li>
+        </ul>
+      </section>
+
+      <section id="scope">
+        <h2>Current scope and next priority</h2>
+        <p>The current release is a single-user, offline assurance workflow for Eclipse/OPM-format inputs. Paid design-partner pilots come before any broad platform build.</p>
+        <table class="doc-table">
+          <thead><tr><th>Area</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Delivered-run audit (material balance, log health, reference comparison, input integrity)</td><td><strong>Available now</strong> for Eclipse/OPM-format inputs.</td></tr>
+            <tr><td>Deterministic reports, SHA-256 provenance, selfcheck, deckdiff, ensemble batch audits, Model CI, Decision Risk Ledger</td><td><strong>Available now.</strong></td></tr>
+            <tr><td>Independent second opinion</td><td><strong>Available</strong> where OPM Flow is installed; re-runs the deck and audits against it.</td></tr>
+            <tr><td>Field maps and VTK export</td><td><strong>Available for the optional engine's</strong> cell-centred Cartesian snapshots; not arbitrary corner-point geometry.</td></tr>
+            <tr><td>History-match and forecast-quality audit</td><td><strong>Next design priority — not yet available.</strong> A structured review of match quality, forecast assumptions and uncertainty evidence; not a history-matching optimizer. No release date; to be scoped with paid design partners.</td></tr>
+            <tr><td>Complete deck and initialization QC, including derived-keyword expansion</td><td><strong>Planned — not yet available.</strong> Includes expansion of <code>MULTIPLY</code>, <code>COPY</code>, <code>ADD</code> and <code>OPERATE</code> and initialization checks.</td></tr>
+            <tr><td>Transparent strict-versus-engineering tolerance profiles</td><td><strong>Planned — not yet available.</strong> Records which profile and gate produced each verdict.</td></tr>
+            <tr><td>Adapters for additional simulators</td><td><strong>Planned — not yet available.</strong> Current support remains format-specific.</td></tr>
+            <tr><td>SPE9/OPM parity and building a production simulator</td><td><strong>Out of scope.</strong> Not a product requirement or roadmap gate.</td></tr>
+          </tbody>
+        </table>
+        <div class="doc-callout">
+          <p><strong>No unshipped feature is presented as available.</strong> The next priority and the other planned items above are design targets only. Nothing here is a release date, a delivery commitment or a claim that the capability exists today.</p>
         </div>
+      </section>
+
+      <section id="engine">
+        <h2>Optional engine R&amp;D</h2>
+        <p>The <code>haql-engine</code> name also covers an in-house three-phase black-oil engine built from scratch. It is kept as an optional R&amp;D verification instrument — not the commercial product, not a production simulator, and not required for an audit. It does not carry a commercial support commitment.</p>
+        <p>Benchmark parity with commercial simulators, including SPE9/OPM parity, is out of scope as a product requirement or roadmap gate. Published comparison results and failures are retained unchanged for transparency.</p>
+        <div class="doc-callout doc-callout--warn">
+          <p><strong>Transparent record:</strong> the optional engine's SPE9 370-day comparison against OPM Flow fails the pre-registered pressure/saturation gate and is published as a failure record, not a validation claim. See the <a href="/docs/engine/technical-reference.html#verification">Technical Description verification status</a>.</p>
+        </div>
+        <p>The engine's technical documentation is separate from this assurance guide:</p>
+        <table class="doc-table">
+          <thead><tr><th>Document</th><th>What it covers</th></tr></thead>
+          <tbody>
+            <tr><td><a href="/docs/engine/technical-reference.html">Technical Description</a></td><td>The optional engine's assumptions, equations, discretization, wells, solution method, input scope and published verification status.</td></tr>
+            <tr><td><a href="/docs/engine/reference-manual.html">Reference Manual</a></td><td>Deck keywords, data and restrictions accepted by the optional engine's reader.</td></tr>
+            <tr><td><a href="/docs/engine/decision-grade.html">Decision-grade evidence</a></td><td>The assurance features around an audit: independent second opinion, Decision Risk Ledger and field maps/VTK.</td></tr>
+            <tr><td><a href="/docs/engine/analytic-jacobian.html">Analytic Jacobian R&amp;D note</a></td><td>How the optional engine calculates its three-phase Jacobian and what the SPE1 timing comparison records.</td></tr>
+            <tr><td><a href="/docs/engine/deck-properties.html">Deck PVT and SPE9 R&amp;D note</a></td><td>Deck-driven PVT, relative permeability, schedule and the SPE9 benchmark model — including its comparison failure.</td></tr>
+            <tr><td><a href="/docs/engine/fault-barriers.html">Fault barriers R&amp;D note</a></td><td>How sealing and partly restrictive faults are tested in the optional engine.</td></tr>
+            <tr><td><a href="/docs/engine/parallel-ensembles.html">Scenario speed R&amp;D note</a></td><td>Parallel scenario execution and result reuse for the optional engine.</td></tr>
+          </tbody>
+        </table>
       </section>
 
       <section id="trust">
-        <h2>Can I trust it?</h2>
-        <p>Not because a page says so. Trust comes from specific claims, specific tests, and a clear statement of what has <em>not</em> been tested.</p>
-        <div class="doc-stat-grid">
-          <div class="doc-stat">
-            <strong>&lt;1 ppm</strong>
-            <span>Oil accounting error in the standard SPE1 benchmark</span>
-            <p>Material balance closed far inside the published gate. Numerical bookkeeping is checked, not assumed.</p>
-          </div>
-          <div class="doc-stat">
-            <strong>1.57%</strong>
-            <span>RMS difference in cumulative oil vs OPM Flow</span>
-            <p>A published comparison against OPM Flow, an open-source reference simulator. The 1.57% is a root-mean-square difference; the final cumulative-oil gap is 3.13%, and pressure differences are larger. All are reported openly.</p>
-          </div>
-          <div class="doc-stat">
-            <strong>194</strong>
-            <span>automated checks passing</span>
-            <p>Solver, geology, forecast, receipt and BHP-control checks. A passing test is evidence, not a guarantee.</p>
-          </div>
-        </div>
-        <p>Every run produces a <strong>digital receipt</strong> (a provenance record) containing the model input, solver settings, output and file fingerprints. Change one byte and the identity changes. That makes silent edits and accidental substitutions visible.</p>
-        <p><a href="/haql-engine.html#evidence">Read the public evidence summary →</a> · <a href="/docs/engine/technical-reference.html#verification">See the technical verification table →</a></p>
-        <div class="doc-callout doc-callout--warn">
-          <p><strong>What this does not prove:</strong> that the engine is accurate for every field. It has been checked on a narrow set of benchmarks, not history-matched to a producing asset. Those are different claims. The SPE9 400-day run is a published failure: it completes and conserves mass, but misses the OPM comparison on oil, water and pressure.</p>
+        <h2>Public evidence</h2>
+        <p>These are measured results from public test cases — not client engagements and not a guarantee for another field.</p>
+        <ul>
+          <li><strong>Norne B1H, 113,344 cells (44,927 active):</strong> oil material balance 3.46e-7, gas 3.20e-7, water 5.41e-8 against the 1e-6 gate; no explicit solver failures; verdict PASS WITH FINDINGS (0 high, 1 medium, 4 info).</li>
+          <li><strong>Norne comparative case:</strong> pressure passes at 0.051 psi max; saturation fails in one cell — <code>SGAS</code> 0.792 at (24,24,2) where the reference has free gas and the candidate has oil.</li>
+          <li><strong>Norne full 10-year case:</strong> oil balance 2.18e-4 fails the 1e-6 gate (~35,044 stb); the PRT records <code>NewtonTolerance=0.01</code> and the report calls it a tolerance/accumulation gap, not a proven conservation bug.</li>
+          <li><strong>Norne full reference log:</strong> 20 solver failures, 15 phase-specific, and 20 timestep cuts over 1,625 Newton iterations; log-health finding High. The public log has no summary, so material balance is <code>UNKNOWN</code>.</li>
+          <li><strong>Client field audits completed: 0.</strong> The first client engagement is a paid design-partner pilot with success criteria agreed before work starts.</li>
+        </ul>
+        <div class="doc-callout">
+          <p><strong>Read the failures as evidence too.</strong> The audit catches real failures in the public Norne cases. A clean result on one gate does not validate geology, upscaling, history match or reserves — and a public case is not a client reference.</p>
         </div>
       </section>
 
       <section id="limits">
-        <h2>What it cannot do yet</h2>
-        <p>A credible tool is clear about its boundaries. These are current limits, not temporary disclaimers.</p>
-        <table class="doc-table">
-          <thead><tr><th>Current scope</th><th>Not yet supported</th></tr></thead>
-          <tbody>
-            <tr><td>Cartesian and hexahedral grids; SPE1 runs; the 9,000-cell SPE9 model and schedule; EGRID static-grid reader</td><td>Validated SPE9 dynamics, arbitrary full-field corner-point models, local refinement and radial grids</td></tr>
-            <tr><td>A limited well and schedule model</td><td>Full commercial schedules, multi-segment wells and complex controls</td></tr>
-            <tr><td>Local scenario parallelism on one machine</td><td>Cluster scheduling, MPI, GPU and distributed runs</td></tr>
-            <tr><td>Reproducible benchmark and uncertainty studies</td><td>History matching, production assimilation and reserves certification</td></tr>
-            <tr><td>Command-line and file-based workflows</td><td>A graphical interface or enterprise support desk</td></tr>
-          </tbody>
-        </table>
-        <div class="doc-callout">
-          <p><strong>Choose the right tool:</strong> if you need a full-field operational simulator today, use a commercial package. If you need an independent, inspectable cross-check on a focused case, this is the right scope.</p>
-        </div>
+        <h2>Limits</h2>
+        <ul>
+          <li><strong>Not a simulator replacement.</strong> The commercial product audits delivered runs. The optional in-house engine is R&amp;D only; SPE9/OPM parity and production simulator replacement are out of scope.</li>
+          <li><strong>Not a geology or reserves audit.</strong> It checks numerical and input integrity, not geology, upscaling, SCAL, hysteresis, history-match quality, forecast quality or reserves.</li>
+          <li><strong>Not yet history-match or forecast QA.</strong> The current release does not score match quality or forecast quality; that is the next design priority and is not shipped.</li>
+          <li><strong>Format-specific today.</strong> Eclipse/OPM-format inputs only; the product is not simulator-agnostic, and the second-opinion path requires OPM Flow.</li>
+          <li><strong><code>UNKNOWN</code> is not <code>PASS</code>.</strong> When the run lacks vectors or printed residuals, the report says so instead of inferring a pass.</li>
+          <li><strong>No client field audit yet.</strong> Public Norne and SPE1 evidence is not a client engagement or a return-on-investment claim.</li>
+        </ul>
       </section>
 
       <section id="audience">
         <h2>Who it is for</h2>
         <div class="doc-audience">
           <div class="doc-audience__item">
-            <span>Asset and reservoir teams</span>
-            <h3>A second opinion</h3>
-            <p>Test whether a forecast is internally consistent, and see how much the answer moves when the geology or operating assumptions change.</p>
+            <span>Reservoir and asset teams</span>
+            <h3>Independent review of delivered runs</h3>
+            <p>Check the numerical and input evidence behind a forecast before a review, audit or revision cycle — without asking the model owner to mark their own work.</p>
           </div>
           <div class="doc-audience__item">
-            <span>Professors and students</span>
-            <h3>A teachable engine</h3>
-            <p>Inspect a complete reservoir-simulation workflow, from grid and fluids to the solve, the checks and the audit record.</p>
+            <span>Consultancies</span>
+            <h3>A repeatable evidence layer</h3>
+            <p>Run a consistent, reproducible audit alongside your own engineering judgement, with a record your client can inspect later.</p>
           </div>
           <div class="doc-audience__item">
             <span>Technical due diligence</span>
             <h3>Evidence over adjectives</h3>
-            <p>Review the assumptions, reproduce the case and separate what the model supports from what it merely suggests.</p>
+            <p>Review what the delivered run supports and where the evidence stops — for the current numerical and input scope, not as a reserves certification.</p>
           </div>
         </div>
-        <p><strong>It is not for</strong> production operations, reserves certification or replacing the judgement of a reservoir engineer.</p>
+        <p><strong>It is not for</strong> production operations, reserves certification, history-match or forecast-quality scoring (not shipped), or replacing the judgement of a reservoir engineer.</p>
       </section>
 
       <section id="faq">
@@ -290,46 +263,42 @@
         <div class="doc-faq">
           <details>
             <summary>Is this a replacement for Eclipse, CMG or tNavigator?</summary>
-            <p>No. Those are full-field commercial simulators with broad deck support, complex wells, history matching and operational workflows. <code>haql-engine</code> is a focused, inspectable engine for verification and teaching. It complements a commercial study; it does not replace one.</p>
+            <p>No. Those are commercial simulators with broad deck support, complex wells and production workflows. <code>haql-engine</code> audits delivered runs; it is not a simulator. The optional in-house engine is a focused R&amp;D verification instrument, not a replacement.</p>
           </details>
           <details>
-            <summary>What is a realization, in ordinary language?</summary>
-            <p>It is one plausible version of the field. If the rock properties are uncertain, you can create many versions that all honour the available data but differ in the unsampled places. Running the set shows a range instead of pretending there is one true answer.</p>
+            <summary>Which simulators are supported?</summary>
+            <p>Current adapters read Eclipse/OPM-format decks, summaries and restarts. The product is not simulator-agnostic, and adapters for other simulators are not shipped. The second-opinion path needs OPM Flow installed.</p>
           </details>
           <details>
-            <summary>What do P10, P50 and P90 mean?</summary>
-            <p>They are statistical markers across the scenarios. They show where the middle and the edges of the range sit. They are only as meaningful as the scenarios that produced them, and the engine records the convention used to calculate them.</p>
+            <summary>Do I have to run the in-house engine?</summary>
+            <p>No. The audit reads your delivered run directly. The optional engine is R&amp;D and is not required for an audit; its benchmark parity is not a product requirement.</p>
           </details>
           <details>
-            <summary>Does parallel running make one simulation faster?</summary>
-            <p>No. It lets several independent simulations run at the same time. If your computer has spare cores and memory, the whole study can finish sooner. It is not a faster solver and it is not a cluster.</p>
+            <summary>Does it audit history-match or forecast quality?</summary>
+            <p>Not yet. The current release checks numerical and input assurance. A structured history-match and forecast-quality audit is the next design priority; it is not shipped and no release date is promised.</p>
           </details>
           <details>
             <summary>Can I use my own field deck?</summary>
-            <p>Not for an arbitrary field yet. The reader handles the SPE1 deck, the standard SPE9 model and a binary EGRID static grid, and the generic driver walks the SPE9 26-well schedule. SPE9 does not pass the comparison gate, and arbitrary full-field corner-point workflows remain outside the present scope.</p>
+            <p>The audit reads Eclipse/OPM-format decks and runs for scoped cases, with public evidence on SPE1 and Norne. That is not a claim of arbitrary simulator or full-field support. Send the deck details and we will confirm whether the case fits before quoting.</p>
           </details>
           <details>
             <summary>How do I get a case reviewed or run?</summary>
-            <p>Use the contact link in the header, or start from the <a href="/haql-engine.html">haql-engine product page</a>. The useful first step is a short description of the case, the decision it supports, and the evidence you already have.</p>
+            <p>Use the contact link in the header, or start from the <a href="/haql-engine.html">haql-engine product page</a>. The useful first step is a short description of the simulator, the model size, the run output you have and the decision it supports.</p>
           </details>
         </div>
       </section>
 
-      <section id="feature-log">
-        <h2>Feature log</h2>
-        <p>Each shipped feature gets a public explanation, not only a code note.</p>
+      <section id="documents">
+        <h2>Assurance documents</h2>
+        <p>The document set keeps the commercial assurance guide separate from the optional engine's formal technical documents.</p>
         <table class="doc-table">
-          <thead><tr><th>Feature</th><th>What it means for you</th><th>Guide</th></tr></thead>
+          <thead><tr><th>Document</th><th>Purpose</th></tr></thead>
           <tbody>
-            <tr><td>Analytic three-phase Jacobian</td><td>Solve each timestep from calculated slopes instead of repeated perturbation. The full SPE1 run fell from 504–618 s to 49.0 s at the same conservation gate.</td><td><a href="/docs/engine/analytic-jacobian.html">Analytic Jacobian</a></td></tr>
-            <tr><td>Deck-driven PVT/relperm and SPE9 model</td><td>Load a deck's own fluid and rock tables, resolve includes and <code>COPY</code>/<code>MULTIPLY</code>, assemble the 9,000-cell SPE9 model, and walk its 26-well, 90-step schedule. The schedule runs; the physics is not yet validated against OPM.</td><td><a href="/docs/engine/deck-properties.html">Deck PVT and SPE9 grid</a></td></tr>
-            <tr><td>Endpoint rescaling for relative permeability</td><td>Move connate, critical and maximum saturations and the <code>kr</code> endpoints without redrawing the table. The curve shape is preserved, decks without the keywords stay bit-identical, and the analytic derivative stays consistent.</td><td><a href="/docs/engine/deck-properties.html#endpoint-scaling">Endpoint scaling</a></td></tr>
-            <tr><td>Deterministic QC report</td><td>Write a plain-text run report with per-phase conservation against a gate, solver statistics, warnings and one <code>PASS</code> / <code>PASS WITH WARNINGS</code> / <code>FAIL</code> verdict. No timestamp, atomic file write, and the JSON summary carries the same verdict.</td><td><a href="/docs/engine/deck-properties.html#qc-report">QC report</a></td></tr>
-            <tr><td>Geological uncertainty</td><td>Run a range of plausible fields instead of one guess.</td><td><a href="#uncertainty">Uncertainty</a></td></tr>
-            <tr><td>Fault-flow barriers</td><td>Test an open, partly restrictive or sealed fault without leaving the assumption implicit.</td><td><a href="/docs/engine/fault-barriers.html">Fault barriers</a></td></tr>
-            <tr><td>Forecast aggregation</td><td>Turn a set of scenarios into a readable range and summary statistics.</td><td><a href="#results">Reading results</a></td></tr>
-            <tr><td>Parallel scenario execution</td><td>Finish a scenario study sooner while keeping every result traceable.</td><td><a href="/docs/engine/parallel-ensembles.html">Scenario speed</a></td></tr>
-            <tr><td>Second opinion, Decision Risk Ledger and field maps</td><td>Find the first divergent cell against an independent OPM run, record the decision and its residual risk, and see pressure/saturation maps or a ParaView grid.</td><td><a href="/docs/engine/decision-grade.html">Decision-grade evidence</a></td></tr>
+            <tr><td>Assurance guide (this page)</td><td>Plain-language scope, checks, outputs, limits and current status of the assurance workflow.</td></tr>
+            <tr><td><a href="/docs/engine/decision-grade.html">Decision-grade evidence</a></td><td>Second opinion, Decision Risk Ledger, field maps and their limits.</td></tr>
+            <tr><td><a href="/docs/engine/technical-reference.html">Technical Description (optional engine)</a></td><td>Formal model description of the optional R&amp;D engine, including published verification records and failures.</td></tr>
+            <tr><td><a href="/docs/engine/reference-manual.html">Reference Manual (optional engine)</a></td><td>Deck keyword reference for the optional engine's reader.</td></tr>
+            <tr><td><a href="/haql-engine.html">Product page</a></td><td>Commercial scope, public evidence, limits and pilot engagement.</td></tr>
           </tbody>
         </table>
       </section>
@@ -345,7 +314,7 @@
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr__bottom">
-      <p>© <span id="yr">2026</span> Haql Labs · A plain-language guide to an inspectable reservoir engine.</p>
+      <p>© <span id="yr">2026</span> Haql Labs · Independent reservoir-model assurance and optional engine R&amp;D documentation.</p>
       <p><a href="/index.html">Home</a> · <a href="/haql-engine.html">haql-engine</a> · <a href="mailto:kunleaz100@gmail.com">Contact</a></p>
     </div>
   </div>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Documentation — plain-language guides to every Haql Labs data tool</title>
-<meta name="description" content="Public documentation for the Haql Labs suite: production data QC, closeout, revenue, dataroom, 45Q, emissions, RRC, reservoir simulation, units and wellbore geometry.">
+<title>Documentation — Haql Labs data tools and reservoir-model assurance</title>
+<meta name="description" content="Public documentation for the Haql Labs suite: production data QC, closeout, revenue, dataroom, 45Q, emissions, RRC, independent reservoir-model assurance and optional engine R&amp;D, units and wellbore geometry.">
 <link rel="canonical" href="https://haql-lab.github.io/docs/index.html">
 <meta name="theme-color" content="#0c100f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
@@ -39,7 +39,7 @@
   <section class="doc-hero">
     <div class="wrap">
       <p class="eyebrow">Haql Labs · public documentation</p>
-      <h1>Plain-language guides to <em>every Haql Labs data tool.</em></h1>
+      <h1>Plain-language guides to <em>every Haql Labs product.</em></h1>
       <p class="lede">Each guide explains the problem a tool solves, what goes in and comes out, what it checks, what it does not do, and how to try it. You do not need to read the source code to understand the product. The separate haql-copilot reservoir studio is documented on its product page.</p>
       <div class="doc-badges">
         <span class="doc-badge doc-badge--accent">10 data-tool guides</span>
@@ -59,12 +59,13 @@
       <a href="#promises">Common promises</a>
       <a href="#free">Free libraries</a>
       <hr>
-      <a href="/docs/engine/index.html">Engine guide</a>
-      <a href="/docs/engine/analytic-jacobian.html">Analytic Jacobian</a>
-      <a href="/docs/engine/deck-properties.html">Deck PVT and SPE9 grid</a>
+      <a href="/docs/engine/index.html">Assurance guide</a>
       <a href="/docs/engine/decision-grade.html">Decision-grade evidence</a>
-      <a href="/docs/engine/fault-barriers.html">Fault barriers</a>
-      <a href="/docs/engine/parallel-ensembles.html">Scenario speed</a>
+      <a href="/docs/engine/technical-reference.html">Engine R&amp;D Technical Description</a>
+      <a href="/docs/engine/analytic-jacobian.html">Engine R&amp;D: analytic Jacobian</a>
+      <a href="/docs/engine/deck-properties.html">Engine R&amp;D: deck PVT and SPE9</a>
+      <a href="/docs/engine/fault-barriers.html">Engine R&amp;D: fault barriers</a>
+      <a href="/docs/engine/parallel-ensembles.html">Engine R&amp;D: parallel scenarios</a>
       <a href="/index.html">Haql Labs home</a>
     </aside>
 
@@ -92,8 +93,8 @@
         <div class="doc-audience">
           <div class="doc-audience__item">
             <span>I need to check a simulation</span>
-            <h3>Look behind the forecast</h3>
-            <p><a href="/docs/engine/index.html">haql-engine</a> explains the reservoir engine in plain language, with evidence and limits.</p>
+            <h3>Audit the run behind the forecast</h3>
+            <p><a href="/docs/engine/index.html">haql-engine</a> provides independent assurance for delivered runs. It audits numerical and input evidence, and is explicit about what it does not validate.</p>
           </div>
           <div class="doc-audience__item">
             <span>I am building something</span>
@@ -155,9 +156,9 @@
             <span class="doc-card__more">Read the guide →</span>
           </a>
           <a class="doc-card doc-card--link" href="/docs/engine/index.html">
-            <span class="doc-card__tag">Reservoir engineering</span>
+            <span class="doc-card__tag">Reservoir-model assurance</span>
             <h3>haql-engine</h3>
-            <p>A plain-language guide to the reservoir simulator: what a forecast means, how uncertainty is handled, and what the evidence proves.</p>
+            <p>Independent audit of a delivered Eclipse/OPM-format run: material balance, convergence, reproduction and input integrity, with deterministic provenance and explicit limits. Optional engine R&amp;D notes are separate.</p>
             <span class="doc-card__more">Read the guide →</span>
           </a>
           <a class="doc-card doc-card--link" href="/docs/units/index.html">
@@ -201,7 +202,7 @@
             <p><a href="/docs/45q/index.html">haql-45q</a>, <a href="/docs/emission/index.html">haql-emission</a> and <a href="/docs/rrc/index.html">haql-rrc</a> prepare the evidence.</p>
           </div>
         </div>
-        <p>For an acquisition, <a href="/docs/dataroom/index.html">haql-dataroom</a> cross-checks the seller's package. For a reservoir forecast, <a href="/docs/engine/index.html">haql-engine</a> explains how the model and its uncertainty are checked.</p>
+        <p>For an acquisition, <a href="/docs/dataroom/index.html">haql-dataroom</a> cross-checks the seller's package. For a reservoir forecast, <a href="/docs/engine/index.html">haql-engine</a> audits the delivered run's numerical and input evidence — not the geology, history-match quality, forecast quality or reserves.</p>
       </section>
 
       <section id="promises">
@@ -211,7 +212,7 @@
           <div class="doc-card">
             <span class="doc-card__tag">Local</span>
             <h3>Files in, reports out</h3>
-            <p>The data tools run offline. The data stays on your machine; there is no portal upload, database connection or telemetry. The simulation audit is the exception: you send a deck and run, and the report comes back.</p>
+            <p>The data tools run offline. The data stays on your machine; there is no portal upload, database connection or telemetry. The reservoir-model audit is the exception: you send a deck and run, and the report comes back.</p>
           </div>
           <div class="doc-card">
             <span class="doc-card__tag">Deterministic</span>
@@ -251,12 +252,12 @@
       <section id="questions">
         <h2>How to read a guide</h2>
         <p>Every product guide answers the same questions in the same order: what it does, why it matters, what goes in, what comes out, what it checks, what it does not do, and how to try it. If a claim is not supported, it should not be in the guide.</p>
-        <p>For the reservoir engine specifically, the <a href="/docs/engine/index.html">public engine guide</a> also explains the evidence and the current scientific limits. The <a href="/docs/engine/technical-reference.html">Technical Description</a> is there for engineers who want the equations and numerical method, and the <a href="/docs/engine/reference-manual.html">Reference Manual</a> covers the supported deck keywords.</p>
+        <p>For reservoir-model assurance specifically, the <a href="/docs/engine/index.html">assurance guide</a> explains the scope, the checks and the current limits, including the next design priority that is not yet shipped. The optional in-house engine has a separate <a href="/docs/engine/technical-reference.html">Technical Description</a> and <a href="/docs/engine/reference-manual.html">Reference Manual</a>; SPE9/OPM parity is out of scope, not a roadmap gate.</p>
       </section>
 
       <div class="doc-pager">
         <a href="/index.html">← Haql Labs home</a>
-        <a href="/docs/engine/index.html">Engine guide →</a>
+        <a href="/docs/engine/index.html">Assurance guide →</a>
       </div>
     </article>
   </div>

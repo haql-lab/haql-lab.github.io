@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>haql-engine — independent reservoir simulation audit | Haql Labs</title>
-<meta name="description" content="A from-scratch three-phase black-oil engine and an independent audit for Eclipse and OPM runs. Mass balance, convergence, reproduction and input integrity — with SHA-256 provenance receipts, scheduled Model CI gates, independent OPM second opinions, a Decision Risk Ledger, field maps and VTK export, quarterly revision diffs, ensemble batch audits and byte-identical reproducibility, verified on your machine.">
+<title>haql-engine — independent reservoir-model assurance | Haql Labs</title>
+<meta name="description" content="Independent assurance for delivered Eclipse/OPM-format reservoir-simulation runs: mass balance, convergence, reproduction and input-integrity checks with deterministic reports, SHA-256 provenance, Model CI, revision diffs, ensemble batch audits and a decision risk ledger. Current adapters are format-specific; the optional in-house engine is R&amp;D only.">
 <link rel="canonical" href="https://haql-lab.github.io/haql-engine.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="haql-engine — independent reservoir simulation audit">
-<meta property="og:description" content="A three-phase black-oil engine and an independent audit for Eclipse and OPM runs. SPE1 and Norne evidence, a published SPE9 failure, and a verdict that reproduces byte-identically on your machine.">
+<meta property="og:title" content="haql-engine — independent reservoir-model assurance">
+<meta property="og:description" content="Audit-ready evidence for a delivered simulation run: material balance, convergence, reproduction and input integrity, with deterministic provenance and explicit limits. Not a simulator replacement; SPE9/OPM parity is out of scope.">
 <meta property="og:url" content="https://haql-lab.github.io/haql-engine.html">
 <meta name="theme-color" content="#0c100f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
@@ -24,8 +24,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Haql Labs — deterministic, offline software for oil and gas data">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="haql-engine — independent reservoir simulation audit">
-<meta name="twitter:description" content="A three-phase black-oil engine and an independent audit for Eclipse and OPM runs. SPE1 and Norne evidence, a published SPE9 failure, and a verdict that reproduces byte-identically on your machine.">
+<meta name="twitter:title" content="haql-engine — independent reservoir-model assurance">
+<meta name="twitter:description" content="Audit-ready evidence for a delivered simulation run: material balance, convergence, reproduction and input integrity, with deterministic provenance and explicit limits.">
 <meta name="twitter:image" content="https://haql-lab.github.io/assets/img/og-cover.png">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "url": "https://haql-lab.github.io/",
   "logo": "https://haql-lab.github.io/assets/img/icon-512.png",
   "email": "kunleaz100@gmail.com",
-  "description": "Haql Labs builds deterministic, offline software for oil and gas production data.",
+  "description": "Haql Labs builds deterministic, offline software for oil and gas production data and independent reservoir-model assurance.",
   "sameAs": ["https://github.com/haql-lab"]
 }
 </script>
@@ -64,7 +64,7 @@
           <a class="menu__item" href="haql-rrc.html"><b>haql-rrc</b><span>Texas RRC Form PR</span></a>
           <a class="menu__item" href="haql-dataroom.html"><b>haql-dataroom</b><span>A&amp;D dataroom QC</span></a>
           <a class="menu__item" href="haql-revenue.html"><b>haql-revenue</b><span>Purchaser statements</span></a>
-          <a class="menu__item" href="haql-engine.html"><b>haql-engine</b><span>Simulation audit</span></a>
+          <a class="menu__item" href="haql-engine.html"><b>haql-engine</b><span>Model assurance</span></a>
           <a class="menu__item" href="haql-units.html"><b>haql-units</b><span>Unit conversions · MIT</span></a>
           <a class="menu__item" href="haql-coords.html"><b>haql-coords</b><span>Wellbore math · MIT</span></a>
           <a class="menu__all" href="index.html#tools">All ten data tools →</a>
@@ -76,7 +76,7 @@
       <a href="index.html#faq">FAQ</a>
       <a href="docs/index.html">Docs</a>
       <a href="downloads.html">Downloads</a>
-      <a class="nav__cta" href="mailto:kunleaz100@gmail.com?subject=Simulation%20audit%20enquiry">Send a deck</a>
+      <a class="nav__cta" href="mailto:kunleaz100@gmail.com?subject=Reservoir-model%20assurance%20enquiry">Send a deck</a>
     </nav>
   </div>
 </header>
@@ -87,15 +87,15 @@
 <section class="hero" id="top">
   <div class="wrap hero__in">
     <div class="hero__copy">
-      <p class="eyebrow">haql-engine · Simulation audit</p>
+      <p class="eyebrow">haql-engine · Model assurance</p>
       <h1>A forecast is not evidence. <em>An audit is.</em></h1>
-      <p class="lede">haql-engine is a from-scratch three-phase black-oil engine and an independent audit for Eclipse and OPM runs. It checks the run's own mass balance, convergence, reproduction and input integrity — and publishes the misses, including the ones it finds in public field data.</p>
+      <p class="lede">haql-engine is an independent assurance workflow for delivered reservoir-simulation runs. It tests the model input, material balance, solver health and reproduction against an independent reference — and returns deterministic evidence a reviewer can inspect. Current adapters read Eclipse/OPM-format decks, summaries and restarts.</p>
       <div class="cta">
-        <a class="btn btn--p" href="mailto:kunleaz100@gmail.com?subject=Simulation%20audit%20enquiry">Send a deck and run</a>
-        <a class="btn btn--s" href="docs/engine/index.html">Read the engine docs</a>
+        <a class="btn btn--p" href="mailto:kunleaz100@gmail.com?subject=Reservoir-model%20assurance%20enquiry">Send a deck and run</a>
+        <a class="btn btn--s" href="docs/engine/index.html">Read the assurance guide</a>
         <a class="btn btn--s" href="#evidence">See the evidence</a>
       </div>
-      <p class="reassure"><b>Not a faster simulator:</b> on SPE1 the engine is about 3.3× slower than OPM Flow at the tolerance that passes its mass-balance gate (49.0 s vs 14.8 s). The analytic Jacobian removed the finite-difference tax; its value is independent verification, not speed.</p>
+      <p class="reassure"><b>Not a faster simulator:</b> haql-engine is not sold as a simulator replacement, and SPE9/OPM parity is out of scope rather than a roadmap gate. The audit checks the delivered run; the optional in-house engine is R&amp;D only.</p>
     </div>
 
     <div class="hero__panel">
@@ -125,19 +125,19 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
 <section class="sec" id="what">
   <div class="wrap">
     <p class="eyebrow">What it is</p>
-    <h2>An engine for checking the physics. An audit for checking the run.</h2>
-    <p class="lede lede--c">Two pieces, one purpose: make a simulation result something a reviewer can sign. The engine is the independent implementation; the audit reads a delivered deck and run and tests what the simulator itself claims.</p>
+    <h2>Audit-ready evidence for a delivered simulation run.</h2>
+    <p class="lede lede--c">The product is the audit, not a replacement simulator. It reads the deck and the run's own output, tests what the simulator claims about conservation, convergence, reproduction and input integrity, and packages the result for review.</p>
     <div class="io">
       <div class="io__b">
-        <h4>The engine</h4>
-        <p>Three-phase black oil — oil, water, free gas and dissolved gas — with implicit finite volumes, TPFA fluxes, upstream mobility, Peaceman wells with per-connection skin and well-level <code>WELOPEN</code>/<code>WELSHUT</code>/<code>WPIMULT</code>, variable switching between <code>Sg</code> and <code>Rs</code>, and an analytic three-phase Jacobian. Python/NumPy, one CPU thread, Cartesian and corner-point hexahedral grids. Deck PVT/relperm tables, the 9,000-cell SPE9 model and its 26-well, 90-step schedule now load through the same driver. Every accepted step can record per-connection rates, pressures and Peaceman indices with <code>--well-detail</code>. Native time-stepping runs SPE9, but <strong>SPE9 is not validated</strong>: the current 400-day run conserves mass and respects its BHP limits, then fails the OPM comparison on oil, water and pressure. SPE1 remains a published comparison, not a pass of the strict gate. It is a verification instrument, not a production simulator. <a href="docs/engine/deck-properties.html">See the deck and SPE9 status →</a> · <a href="docs/engine/analytic-jacobian.html">How the Jacobian works →</a></p>
+        <h4>What it checks</h4>
+        <p>Reads the deck and the run's summary/restart output. Checks field material balance at the recorded gate (default <code>1e-6</code>), convergence and solver-log health, cell-by-cell reproduction against a reference, and input integrity (PVT, relperm, grid, units, schedule, duplicate well definitions). A reference comparison reports the first report step and worst active cell where pressure or saturation stops agreeing, with (I,J,K), both values and same-time checks. Current adapters read Eclipse/OPM-format inputs; other simulator adapters are not shipped.</p>
       </div>
       <div class="io__b">
-        <h4>The audit</h4>
-        <p>Reads the deck and the run's own summary/restart output. Checks field material balance at 1e-6, convergence and solver-log health, cell-by-cell reproduction against a reference, and input integrity (PVT, relperm, grid, units, schedule, duplicate well definitions). Emits Markdown, PDF and JSON with a SHA-256 provenance manifest, and a report ID derived from the content of the inputs — not from wherever the audit happened to run.</p>
+        <h4>What you receive</h4>
+        <p>Markdown as the source of truth, a designed PDF rendering and a JSON record, with severity-ranked findings and quoted evidence. Every report carries a SHA-256 provenance manifest covering the deck, every INCLUDE file and the pre-registered gates, a report ID derived from content rather than a filesystem path, and the exact reproduction command. If a gate cannot be evaluated, the report says <code>UNKNOWN</code>; it never passes by default.</p>
       </div>
     </div>
-    <p class="fine">The audit does not simulate. When a run lacks balance vectors, it can instrument the deck with output-only vectors and re-run it in OPM Flow — and it records both runs. When a gate cannot be evaluated, it reports <code>UNKNOWN</code>; it never passes by default.</p>
+    <p class="fine">The audit does not have to simulate. If a delivered run lacks balance vectors, the workflow can instrument a copy of the deck with output-only vectors and re-run it in OPM Flow, recording both runs and labelling the re-run as an independent reproduction. The optional in-house engine is not required for the audit.</p>
   </div>
 </section>
 
@@ -146,11 +146,11 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
   <div class="wrap">
     <p class="eyebrow">Reproducible by construction</p>
     <h2>Same evidence, same verdict, on any machine.</h2>
-    <p class="lede lede--c">An audit that cannot be re-run years later is an opinion. The toolchain now proves its own reproducibility, in your environment, on the evidence you sent.</p>
+    <p class="lede lede--c">An audit that cannot be re-run years later is an opinion. The workflow proves its own reproducibility, in your environment, on the evidence you sent.</p>
     <div class="pains">
       <article class="pain">
         <h3>Provenance receipts</h3>
-        <p>Every run writes a manifest: SHA-256 of the deck, every INCLUDE file, the pre-registered gates — and with <code>--hash-run</code>, the entire run and reference tree. Paths are recorded machine-independently (relative, forward-slash), so the same evidence tree hashes identically on Linux, Windows and macOS.</p>
+        <p>Every audit writes a manifest: SHA-256 of the deck, every INCLUDE file, the pre-registered gates — and with <code>--hash-run</code>, the entire run and reference tree. Paths are recorded machine-independently (relative, forward-slash), so the same evidence tree hashes identically on Linux, Windows and macOS.</p>
       </article>
       <article class="pain">
         <h3>Content-derived report ID</h3>
@@ -159,10 +159,6 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
       <article class="pain">
         <h3>No hidden clock</h3>
         <p>By default no wall-clock timestamp enters the report — re-runs are byte-stable. If the client wants a date on the deliverable, it is passed explicitly (<code>--stamp</code>), never picked up from the environment.</p>
-      </article>
-      <article class="pain">
-        <h3>Accepted-step hash chain</h3>
-        <p>Each accepted engine step carries a SHA-256 link over its canonical record and a separate <code>state_sha256</code> over the raw pressure/saturation/mode/time vector. <code>run_deck.py --verify-chain</code> rejects an edited record; <code>--compare-chains</code> names the first step where two independent replays diverge.</p>
       </article>
       <article class="pain">
         <h3>Selfcheck and doctor</h3>
@@ -174,11 +170,15 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
       </article>
       <article class="pain">
         <h3>Ensembles and pinned references</h3>
-        <p><code>ensemble.py</code> audits every history-match realisation with the identical pre-registered gates and reports the worst run, not the average — plus the residual spread. Your ground-truth run is pinned by SHA in the reference library with drift detection, so every later audit can be proved to use the same reference.</p>
+        <p><code>ensemble.py</code> audits every realisation in a batch with the identical pre-registered gates and reports the worst run, not the average — plus the residual spread. It tests the numeric and input evidence of each realisation, not whether the history match is geologically right. Your reference run is pinned by SHA in the reference library with drift detection, so every later audit can be proved to use the same reference.</p>
       </article>
       <article class="pain">
         <h3>Model CI</h3>
         <p><code>modelci.py</code> turns the audit into a scheduled gate. It audits every configured run with the same pre-registered gates, applies a reviewed policy, and returns a CI exit code: high findings and audit errors block; medium findings and physics-level deck drift require review. One malformed run is isolated and reported without aborting the batch, and unchanged inputs are reused only after a fingerprint check.</p>
+      </article>
+      <article class="pain">
+        <h3>What the gates do not decide</h3>
+        <p>A passing numeric gate does not validate geology, upscaling, SCAL, history-match quality, forecast quality or reserves. The tool makes the model's numerical and input evidence inspectable; engineering judgment stays with the reviewer.</p>
       </article>
     </div>
     <p class="fine">Try it on your own machine: <code>python3 verify/doctor.py</code>, then <code>python3 verify/audit.py --deck CASE.DATA --run RUN/ --selfcheck</code>. The selfcheck runs the audit twice and fails loudly if the outputs differ by a single byte.</p>
@@ -189,8 +189,8 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
 <section class="sec" id="decision">
   <div class="wrap">
     <p class="eyebrow">From run to decision</p>
-    <h2>A second opinion, a decision record, and a picture of the field.</h2>
-    <p class="lede lede--c">An audit says whether the numbers hold together. These three layers connect that evidence to the thing a reviewer actually has to do: decide, record the residual risk, and see where the field is changing.</p>
+    <h2>A second opinion, a decision record, and a picture of the state.</h2>
+    <p class="lede lede--c">An audit says whether the numbers hold together. These layers connect that evidence to what a reviewer has to do: investigate the first disagreement, record the residual risk and see where the field is changing.</p>
     <div class="pains">
       <article class="pain">
         <h3>Independent second opinion</h3>
@@ -202,32 +202,58 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
       </article>
       <article class="pain">
         <h3>Field maps and VTK</h3>
-        <p><code>run_spe1.py --save-fields</code> records pressure and saturation snapshots in a self-describing NPZ. <code>plot_fields.py</code> renders layer maps and x/y cross-sections for pressure, Sw, Sg and So, and exports a ParaView-readable <code>.vts</code> structured grid. Plotting is post-processing: the solver core does not import matplotlib.</p>
+        <p>For the optional engine's Cartesian snapshots, <code>run_spe1.py --save-fields</code> records pressure and saturation snapshots in a self-describing NPZ. <code>plot_fields.py</code> renders layer maps and x/y cross-sections for pressure, Sw, Sg and So, and exports a ParaView-readable <code>.vts</code> structured grid. Plotting is post-processing: the solver core does not import matplotlib.</p>
       </article>
       <article class="pain">
         <h3>What the ledger does not do</h3>
         <p>It does not make a forecast correct, erase a residual risk, or turn a simulation into a reserves booking. It makes the decision and the evidence behind it inspectable years later — including the checks that were skipped and the assumptions that were accepted.</p>
       </article>
     </div>
-    <p class="fine">Field snapshots are cell-centred and Cartesian, matching the engine's current scope. The second opinion needs OPM Flow and restart output; the ledger needs the JSON evidence records, not a live simulator. <a href="/docs/engine/decision-grade.html">Read the decision-grade guide →</a></p>
+    <p class="fine">Field snapshots are cell-centred and Cartesian, covering the optional engine's current scope rather than arbitrary full-field corner-point geometry. The second opinion needs OPM Flow and restart output; the ledger needs the JSON evidence records, not a live simulator. <a href="/docs/engine/decision-grade.html">Read the decision-grade guide →</a></p>
+  </div>
+</section>
+
+<!-- ============ SCOPE & ROADMAP ============ -->
+<section class="sec sec--alt" id="scope">
+  <div class="wrap">
+    <p class="eyebrow">Scope &amp; next priority</p>
+    <h2>What is available now — and what is not.</h2>
+    <p class="lede lede--c">The current release is a single-user, offline assurance workflow for Eclipse/OPM-format inputs. Paid design-partner pilots come before any broad platform build.</p>
+    <div class="pains">
+      <article class="pain">
+        <h3>Available now</h3>
+        <p>Independent audit of a delivered Eclipse/OPM-format deck and run: material balance, convergence and log health, reference comparison, input integrity, deterministic Markdown/PDF/JSON, SHA-256 provenance, selfcheck, deckdiff, ensemble batch audits, Model CI and Decision Risk Ledger. Second-opinion reruns require OPM Flow; field maps cover the optional engine's Cartesian snapshots. No client field audit has been completed yet.</p>
+      </article>
+      <article class="pain">
+        <h3>Next priority — not yet available</h3>
+        <p>History-match and forecast-quality audit: a structured review of match quality, forecast assumptions and uncertainty evidence — not a history-matching optimizer. This is the first design priority. It is not shipped, has no release date and will be scoped with paid design partners; nothing on this page should be read as a released history-match or forecast-QA feature.</p>
+      </article>
+      <article class="pain">
+        <h3>Also planned — not yet available</h3>
+        <p>Complete deck and initialization QC, including expansion of derived keywords such as <code>MULTIPLY</code>, <code>COPY</code>, <code>ADD</code> and <code>OPERATE</code>; transparent strict-versus-engineering tolerance profiles that record the gate used; and adapters for additional simulators. Current support remains format-specific.</p>
+      </article>
+      <article class="pain">
+        <h3>Out of scope</h3>
+        <p>SPE9/OPM parity and building a production simulator are not product requirements or roadmap gates. The optional in-house engine is an R&amp;D verification instrument; benchmark parity with commercial simulators is not promised.</p>
+      </article>
+    </div>
   </div>
 </section>
 
 <!-- ============ EVIDENCE ============ -->
-<section class="sec sec--alt" id="evidence">
+<section class="sec" id="evidence">
   <div class="wrap">
     <p class="eyebrow">Measured, not claimed</p>
     <h2>The scorecard, including the failures.</h2>
     <div class="stats">
-      <div class="stat"><b>4.6e-7</b><span>SPE1 oil mass balance, 3,285 days — gate 1e-6</span></div>
-      <div class="stat"><b>3.13%</b><span>final SPE1 cumulative-oil gap vs OPM Flow — 1.57% RMS</span></div>
-      <div class="stat"><b>3.6%</b><span>SPE1 flowing BHP RMS vs OPM Flow</span></div>
       <div class="stat"><b>113,344</b><span>Norne cells audited — 44,927 active</span></div>
-      <div class="stat"><b>194</b><span>engine checks passing, including well lifecycle and BHP-limit enforcement</span></div>
-      <div class="stat"><b>4.18%</b><span>SPE9 cumulative-oil miss at 400 d — a failed comparison, not validation</span></div>
+      <div class="stat"><b>3.46e-7</b><span>Norne B1H oil material balance — gate 1e-6</span></div>
+      <div class="stat"><b>1 cell</b><span>SGAS mismatch caught — 0.792 at (24,24,2)</span></div>
+      <div class="stat"><b>2.18e-4</b><span>Norne 10-year oil balance — fails 1e-6 gate</span></div>
+      <div class="stat"><b>20</b><span>solver failures caught — plus 20 timestep cuts in the public reference log</span></div>
+      <div class="stat"><b>0</b><span>client field audits completed — public evidence only; pilot open</span></div>
     </div>
-    <p class="fine">SPE1 is a comparison, not a pass of the pre-registered 1 psi / 1e-3 saturation gate: the 3.13% cumulative-oil gap is real and largest late in the run. The analytic Jacobian cut the full 3,285-day run to 49.0 s (129 steps) at the same 1e-6 conservation gate; OPM Flow takes 14.8 s on this host, so the engine is about 3.3× slower. It is an independent, conservative check, not a speed record.</p>
-    <p class="fine"><strong>SPE9 status:</strong> the 400-day reported history reproduced exactly across independent executions, and its first 45 accepted states are bit-identical to the 370-day run. It is published as a failure, not as validation: FOPT −4.182%, FWPT −17.780%, FWIT −22.063%, worst producer BHP 43.507%, and initial OIP 0.108% low before flow. The exact 370-day field comparison also fails: pressure RMSE 60.815 psi, max 417.021 psi at cell 1019; water-saturation max 0.130939 at cell 8748. A post-fix 900-day run is still open.</p>
+    <p class="fine">The evidence is from the public SPE1 benchmark and Equinor's public Norne field case. None of it is a client engagement, a guarantee for another field, or a verdict on geology, upscaling, history match or reserves. The optional engine's published R&amp;D comparisons — including its failed SPE9 comparison against OPM Flow — are retained unchanged in the <a href="docs/engine/technical-reference.html#verification">Technical Description</a>.</p>
 
     <div class="pains">
       <article class="pain">
@@ -246,38 +272,35 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
         <h3>Norne full reference log — convergence</h3>
         <p>20 solver failures (15 phase-specific) and 20 timestep cuts over 1,625 Newton iterations. The audit flags solver-log health High. The public log has no summary, so material balance is UNKNOWN, not passed.</p>
       </article>
-      <article class="pain">
-        <h3>SPE9 400-day — implemented, not validated</h3>
-        <p>The full 26-well schedule now runs: 48 accepted steps, 0 rejections, 1,385.2 s, material balance inside 5.9e-9, and no recorded BHP outside its control limit. It still fails the OPM comparison — FOPT <b>−4.182%</b>, FWPT <b>−17.780%</b>, FWIT <b>−22.063%</b>, worst producer BHP <b>43.507%</b> (PRODU19) — and initial OIP is <b>0.108%</b> low before flow. The exact 370-day field comparison also fails: pressure RMSE <b>60.815 psi</b>, max <b>417.021 psi</b> at cell 1019; water-saturation max <b>0.130939</b> at cell 8748. The per-connection audit reconciles every well total exactly. The 400-day reported history reproduced exactly across independent executions, and the first 45 accepted states are bit-identical to the 370-day run. Do not cite it as validation.</p>
-      </article>
     </div>
   </div>
 </section>
 
 <!-- ============ LIMITS ============ -->
-<section class="sec" id="limits">
+<section class="sec sec--alt" id="limits">
   <div class="wrap wrap--narrow">
     <p class="eyebrow">Honest limits</p>
     <h2>What this is not.</h2>
     <ul class="plain">
-      <li><b>Not a replacement simulator.</b> Native time-stepping now runs SPE1 and the SPE9 benchmark. SPE9 is implemented but not validated: the 400-day run completes and conserves mass, then misses FOPT by 4.182%, FWPT by 17.780%, FWIT by 22.063% and the worst producer BHP by 43.507%; the exact 370-day field comparison also fails (pressure RMSE 60.815 psi, max 417.021 psi; water-saturation max 0.130939). The 400-day reported history reproduced exactly across independent executions and the first 45 accepted states are bit-identical to the 370-day run, but no post-fix 900-day run exists. A binary EGRID/corner-point static reader is present, but arbitrary full-field workflows, fault-generated NNCs and pinch-outs are not validated. Cartesian and hexahedral grids, single-threaded Python. The engine is a cross-check, not a development-planning tool.</li>
-      <li><b>Not faster.</b> About 3.3× slower than OPM Flow on SPE1 at the 1e-6 mass-balance gate (49.0 s vs 14.8 s). The analytic Jacobian removed the finite-difference tax, but this is not a throughput claim.</li>
-      <li><b>Not a geology or reserves audit.</b> The audit checks numerical and input integrity. It does not judge upscaling, SCAL, hysteresis, history match, or whether the field will produce what the model says.</li>
-      <li><b>No client field audit yet.</b> The Norne case is public; it is not a client engagement. The first client audit is priced and scoped as a pilot, with success criteria signed before work starts.</li>
+      <li><b>Not a simulator replacement.</b> The commercial product is an audit of delivered runs. An optional from-scratch black-oil engine is kept as an R&amp;D verification instrument; it is not a production simulator, does not carry a commercial support commitment, and parity with commercial simulators is out of scope. Published benchmark failures, including the SPE9 400-day comparison against OPM Flow, are retained in the Technical Description.</li>
+      <li><b>Not a geology or reserves audit.</b> The audit checks numerical and input integrity. It does not judge geology, upscaling, SCAL, hysteresis, history-match quality, forecast quality or reserves certification.</li>
+      <li><b>Not yet a history-match or forecast-QA product.</b> That review is the next design priority, not a shipped feature. The current release does not score match quality or forecast quality.</li>
+      <li><b>Format-specific today.</b> Current adapters read Eclipse/OPM-format decks, summaries and restarts. The product is not simulator-agnostic; adapters for other simulators are not shipped, and the OPM second-opinion path requires OPM Flow.</li>
       <li><b>UNKNOWN is not PASS.</b> OPM's release log does not print scaled residuals, so convergence is often UNKNOWN; the audit says so and reports the log-health proxy separately.</li>
+      <li><b>No client field audit yet.</b> The Norne and SPE1 cases are public; neither is a client engagement. The first client engagement is a paid design-partner pilot, with success criteria signed before work starts.</li>
     </ul>
   </div>
 </section>
 
 <!-- ============ ENGAGEMENT ============ -->
-<section class="sec sec--alt" id="pilot">
+<section class="sec" id="pilot">
   <div class="wrap">
     <p class="eyebrow">The engagement</p>
     <h2>Pilot first. A verdict you can sign, not a completion message.</h2>
-    <p class="lede lede--c">One run, one report, one readout. The first engagement is a paid pilot, scoped to what the samples demonstrate. Further audits are quoted from the actual deck, run size, reference and decision at stake.</p>
+    <p class="lede lede--c">One run, one report, one readout. The first engagement is a paid design-partner pilot, scoped to what the public samples demonstrate. Further audits are quoted from the actual deck, run size, reference and decision at stake.</p>
     <ol class="flow">
       <li><b>Send</b><span>The deck with all INCLUDE files, the run directory (SMSPEC/UNSMRY, UNRST for cell comparisons), and a reference run if reproduction is in scope.</span></li>
-      <li><b>Audit</b><span>Mass balance, convergence and log health, cell-by-cell reproduction, and input integrity. Same-day for SPE1-class; 2–3 days for a 10⁴–10⁵-cell sector; 1–2 weeks for a 10⁶-cell full field.</span></li>
+      <li><b>Audit</b><span>Mass balance, convergence and log health, cell-by-cell reproduction where a reference is available, and input integrity. Same-day for SPE1-class; 2–3 days for a 10⁴–10⁵-cell sector; 1–2 weeks for a 10⁶-cell full field.</span></li>
       <li><b>Readout</b><span>A PDF/Markdown report with severity-ranked findings and quoted evidence, a JSON record, a SHA-256 provenance manifest covering the deck, its INCLUDE closure and the gates, and the exact reproduction command. Re-running it is covered: the audit self-checks byte-identical output on any machine.</span></li>
       <li><b>Sign-off</b><span>A named reviewer is recorded on the report and signs off on the readout. Pass opens the next conversation; fail gets a written failure analysis, not a sales call.</span></li>
     </ol>
@@ -293,43 +316,43 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
         <p>One run, one report, one readout. PDF + JSON + provenance manifest + the exact reproduction command. Quoted after scoping from the actual deck, run size and decision; no public rate card.</p>
       </div>
       <div class="tier">
-        <h3>Recurring work</h3>
+        <h3>Annual assurance</h3>
         <p class="tier__p"><b>Not offered yet</b></p>
-        <p>Quarterly deck-diff audits, pinned reference runs and ensemble audits are a possible later service. There is no monthly subscription until a paid pilot and repeat demand exist.</p>
+        <p>Annual agreements, not monthly subscriptions, are the intended structure once a paid pilot proves repeat value. Recurring deck-diff audits, pinned references and ensemble checks are not offered until then.</p>
       </div>
     </div>
-    <p class="fine">No client engagement has been completed. Pricing is provided in a written quote after technical scoping; it is not published on this page. No monthly subscription is offered. The audit is a separate per-engagement service, not part of a separately licensed data tool. The public Norne case is not a client engagement.</p>
+    <p class="fine">No client engagement has been completed. Pricing is provided in a written quote after technical scoping; it is not published on this page. The audit is a separate per-engagement service, not part of a separately licensed data tool. The public Norne and SPE1 evidence is not a client engagement.</p>
     <div class="cta">
-      <a class="btn btn--p btn--lg" href="mailto:kunleaz100@gmail.com?subject=Simulation%20audit%20enquiry">Send a deck and run</a>
+      <a class="btn btn--p btn--lg" href="mailto:kunleaz100@gmail.com?subject=Reservoir-model%20assurance%20enquiry">Send a deck and run</a>
     </div>
   </div>
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="sec" id="faq">
+<section class="sec sec--alt" id="faq">
   <div class="wrap wrap--narrow">
     <p class="eyebrow">FAQ</p>
     <h2>Straight answers.</h2>
-    <details><summary>Does haql-engine replace Eclipse or CMG?</summary><p>No. It audits their output and cross-checks the physics. The engine is an independent implementation for verification, not a production simulator. It supports SPE1 and the SPE9 benchmark schedule, but SPE9 does not pass the comparison gate and arbitrary full-field corner-point workflows are not validated.</p></details>
-    <details><summary>Is it faster?</summary><p>Relative to its own previous version, yes: the analytic Jacobian cut the full SPE1 run from 504–618 s to 49.0 s at the 1e-6 gate. Relative to OPM Flow, no — OPM Flow takes 14.8 s on the same host, so the engine is about 3.3× slower. The value is independent verification, not speed.</p></details>
-    <details><summary>What exactly does the audit check?</summary><p>Field material balance from the run's own in-place and cumulative vectors; Newton convergence and solver-log health; cell-by-cell pressure, saturation, BHP, oil rate and water cut against a reference; and input integrity — PVT, relperm, grid, units and schedule. It does not judge geology, upscaling, SCAL or history match.</p></details>
-    <details><summary>What if my run has no balance vectors?</summary><p>The audit can instrument the deck with output-only FOIP/FWIP/FGIP vectors and re-run it in OPM Flow, then audit the re-run. The report records both runs and says the re-run is an independent reproduction, not your original run. Without that, the gate is UNKNOWN, not passed.</p></details>
+    <details><summary>Does haql-engine replace Eclipse, CMG or tNavigator?</summary><p>No. The product audits delivered model runs; it is not a simulator. The optional in-house engine is an R&amp;D verification instrument, not a production simulator and not a replacement for Eclipse, CMG, tNavigator or OPM Flow. SPE9/OPM parity is out of scope as a product requirement or roadmap gate.</p></details>
+    <details><summary>Which simulators are supported?</summary><p>Current adapters read Eclipse/OPM-format decks, summaries and restarts. The product is not simulator-agnostic, and adapters for other simulators are not shipped. The independent second-opinion path requires OPM Flow on the machine. Additional simulator adapters are a planned, unshipped design priority.</p></details>
+    <details><summary>What exactly does the audit check?</summary><p>Field material balance from the run's own in-place and cumulative vectors; Newton convergence and solver-log health; cell-by-cell pressure, saturation, BHP, oil rate and water cut against a reference; and input integrity — PVT, relperm, grid, units and schedule. It does not judge geology, upscaling, SCAL, history-match quality, forecast quality or reserves.</p></details>
+    <details><summary>What if my run has no balance vectors?</summary><p>The workflow can instrument a copy of the deck with output-only FOIP/FWIP/FGIP vectors and re-run it in OPM Flow, then audit the re-run. The report records both runs and says the re-run is an independent reproduction, not your original run. Without that, the gate is UNKNOWN, not passed.</p></details>
     <details><summary>Can we reproduce an audit years later?</summary><p>Yes, and it is designed for that. Every audited input is hashed into a provenance manifest (deck, every INCLUDE file, the gates; the full run tree with <code>--hash-run</code>). The report ID is derived from that content, so relocating the evidence or moving machines does not change it. <code>--selfcheck</code> re-runs the audit twice and requires byte-identical output; <code>doctor.py</code> prints the environment passport. No wall clock enters the report unless you explicitly stamp a date.</p></details>
-    <details><summary>We re-run our history match every quarter. Can you audit all of it?</summary><p>That is the intended cadence. <code>ensemble.py</code> audits every realisation with the same pre-registered gates in sorted, auditable order and reports the worst run and the residual spread — a match fair on average but loose on individual realisations is flagged. <code>deckdiff.py</code> then diffs this quarter's deck against the last: input or schedule changes are listed value-by-value, and any physics-class change fails the audit so a silent model swap cannot pass. Your pinned reference run is stored by SHA and proved unchanged at every use.</p></details>
+    <details><summary>We re-run our history match every quarter. Can you audit all of it?</summary><p>The numeric and input-assurance cadence is supported: <code>ensemble.py</code> audits every realisation with the same pre-registered gates in sorted, auditable order and reports the worst run and the residual spread. <code>deckdiff.py</code> then diffs this quarter's deck against the last: input or schedule changes are listed value-by-value, and any physics-class change fails the audit so a silent model swap cannot pass. Your pinned reference run is stored by SHA and proved unchanged at every use. This checks each realisation's numeric and input evidence; it does not yet score history-match or forecast quality, which is the next design priority and is not shipped.</p></details>
     <details><summary>What if a forecast revision quietly changed the model?</summary><p>The diff audit classes every changed keyword (grid, PVT, relperm, solution section versus schedule) and exits as a failure when the physics class moved. Value-level tables show exactly which numbers moved and by how much, including repetition defaults.</p></details>
-    <details><summary>Has a client used it?</summary><p>Not yet. The evidence on this page is from the public SPE1 benchmark and Equinor's public Norne field case. The first client engagement is a pilot, with success criteria signed before work starts.</p></details>
+    <details><summary>Has a client used it?</summary><p>Not yet. The evidence on this page is from the public SPE1 benchmark and Equinor's public Norne field case. The first client engagement is a paid design-partner pilot, with success criteria signed before work starts.</p></details>
   </div>
 </section>
 
 <!-- ============ CONTACT ============ -->
-<section class="sec sec--alt" id="contact">
+<section class="sec" id="contact">
   <div class="wrap wrap--narrow">
     <p class="eyebrow">Next</p>
     <h2>Send the deck and the run.</h2>
     <p class="lede">Tell us the simulator, the model size and the decision at stake. If the audit fits, you'll have a fixed price and success criteria within a week.</p>
-    <a class="btn btn--p btn--lg" href="mailto:kunleaz100@gmail.com?subject=Simulation%20audit%20enquiry">kunleaz100@gmail.com</a>
+    <a class="btn btn--p btn--lg" href="mailto:kunleaz100@gmail.com?subject=Reservoir-model%20assurance%20enquiry">kunleaz100@gmail.com</a>
     <div class="links">
-      <div><b>Evidence</b><a href="#evidence">SPE1 and Norne results</a></div>
+      <div><b>Evidence</b><a href="#evidence">Norne and SPE1 results</a></div>
       <div><b>Reproducibility</b><a href="#repro">Provenance receipts and selfcheck</a></div>
       <div><b>Source</b><a href="https://github.com/haql-lab" rel="noopener">github.com/haql-lab</a></div>
     </div>
@@ -360,7 +383,7 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
           <li><a href="haql-revenue.html">haql-revenue</a></li>
           <li><a href="haql-engine.html">haql-engine</a></li>
           <li><a href="haql-copilot.html">haql-copilot</a></li>
-          <li><a href="docs/engine/index.html">Engine docs</a></li>
+          <li><a href="docs/engine/index.html">Assurance docs</a></li>
         </ul>
       </div>
       <div class="ftr__col">
@@ -390,7 +413,6 @@ verdict           <span class="r">FAIL</span>  1 high</pre>
     </div>
   </div>
 </footer>
-
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js"></script>
 </body>
 </html>

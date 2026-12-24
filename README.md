@@ -8,7 +8,7 @@ One page per product:
 - `haql-qc.html` — production data QC with verifiable audit trails
 - `haql-closeout.html` — month-end closeout QC (well tests vs daily, downtime vs production, gaps, field balance, cumulatives, negatives, duplicates)
 - `haql-45q.html` — 45Q MRV packager (mass balance, statutory credit rates, certification pack, Subpart RR due clock)
-- `haql-engine.html` — independent three-phase black-oil engine and simulation audit (mass balance, convergence, reproduction, input integrity)
+- `haql-engine.html` — independent reservoir-model assurance for delivered Eclipse/OPM-format runs (mass balance, convergence, reproduction, input integrity, provenance, limits and pilot scope); the optional in-house engine is R&D only and SPE9/OPM parity is out of scope
 - `haql-copilot.html` — local-first reservoir what-if studio (separate from the ten data tools)
 - `haql-emission.html` — GHG inventory reconciliation and EU ETS allowance position
 - `haql-rrc.html` — Texas RRC Form PR filing QC (operator, disposition codes, district, deadline, filing status)
@@ -19,14 +19,24 @@ One page per product:
 - `credits.html` — image credits and licenses for the field photography
 - `haql-rs.html` — retired old URL; noindex redirect to `haql-engine.html`
 - `docs/index.html` — public documentation hub for the ten data tools; the copilot studio is documented on its product page
-- `docs/engine/index.html` — public engine guide: plain-language explanation
-  of the problem, workflow, results, evidence and limits
-- `docs/engine/fault-barriers.html` — public guide to fault-face
-  transmissibility barriers: sealing assumptions, schema and limits
-- `docs/engine/parallel-ensembles.html` — public guide to parallel scenario
-  execution and what it does (and does not) change
-- `docs/engine/technical-reference.html` — engineering reference: numerical
-  method, file map, commands, uncertainty schema and validation detail
+- `docs/engine/index.html` — plain-language assurance guide: delivered-run
+  audit scope, checks, inputs/outputs, reproducibility, public evidence,
+  limits and the unshipped next design priority
+- `docs/engine/decision-grade.html` — assurance features: OPM Flow second
+  opinion, Decision Risk Ledger, field maps/VTK and their limits
+- `docs/engine/technical-reference.html` — optional engine R&D Technical
+  Description: numerical method, assumptions, verification records, published
+  failures and limitations (not a product gate)
+- `docs/engine/reference-manual.html` — optional engine R&D deck keyword
+  reference
+- `docs/engine/analytic-jacobian.html` — optional engine R&D note on the
+  analytic three-phase Jacobian
+- `docs/engine/deck-properties.html` — optional engine R&D note on deck PVT,
+  endpoint scaling, schedule and the SPE9 benchmark failure record
+- `docs/engine/fault-barriers.html` — optional engine R&D note on fault-face
+  transmissibility barriers
+- `docs/engine/parallel-ensembles.html` — optional engine R&D note on parallel
+  scenario execution
 - `docs/qc/`, `docs/closeout/`, `docs/revenue/`, `docs/dataroom/`,
   `docs/45q/`, `docs/emission/`, `docs/rrc/`, `docs/units/`, `docs/coords/` —
   public guides for the corresponding products

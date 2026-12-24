@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Decision-grade evidence — second opinion, ledger and field maps</title>
-<meta name="description" content="How haql-engine connects an independent OPM second opinion, a Decision Risk Ledger and field maps to a simulation decision — with first-divergence cells, evidence hashes and explicit limits.">
+<title>Decision-grade evidence — assurance guide | haql-engine</title>
+<meta name="description" content="How the haql-engine assurance workflow connects an independent OPM Flow second opinion, a Decision Risk Ledger and field maps to a delivered simulation run — with first-divergence cells, evidence hashes and explicit limits.">
 <link rel="canonical" href="https://haql-lab.github.io/docs/engine/decision-grade.html">
 <meta name="theme-color" content="#0c100f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
@@ -38,11 +38,11 @@
 <main id="main">
   <section class="doc-hero">
     <div class="wrap">
-      <p class="eyebrow">haql-engine · decision guide</p>
+      <p class="eyebrow">haql-engine · assurance guide · decision-grade evidence</p>
       <h1>Evidence is not a decision. <em>Make the decision inspectable.</em></h1>
       <p class="lede">An audit can say whether a run reproduces and conserves. A decision needs more: where the runs separate, what residual risk is being accepted, who owns it, and what the field actually looks like. These three layers make that record visible.</p>
       <div class="doc-badges">
-        <span class="doc-badge doc-badge--ok">shipped</span>
+        <span class="doc-badge doc-badge--ok">shipped assurance features</span>
         <span class="doc-badge">independent OPM second opinion</span>
         <span class="doc-badge">Decision Risk Ledger</span>
         <span class="doc-badge">field maps and VTK</span>
@@ -60,12 +60,16 @@
       <a href="#limits">Limits</a>
       <hr>
       <a href="/docs/index.html">All product guides</a>
-      <a href="/docs/engine/index.html">← Public guide</a>
+      <a href="/docs/engine/index.html">← Assurance guide</a>
       <a href="/haql-engine.html">Product page</a>
     </aside>
 
     <article class="doc-main">
-      <p class="doc-meta">Features: <code>verify/secondopinion.py</code>, <code>verify/ledger.py</code>, <code>engine/plot_fields.py</code> · Status: shipped · Evidence: public SPE1 checks and tests</p>
+      <p class="doc-meta">Assurance features: <code>verify/secondopinion.py</code>, <code>verify/ledger.py</code>, <code>engine/plot_fields.py</code> · Status: shipped · Current adapters: Eclipse/OPM-format decks, summaries and restarts; second opinion requires OPM Flow · Evidence: public SPE1 checks and tests</p>
+
+      <div class="doc-callout">
+        <p><strong>Assurance feature note.</strong> This page covers shipped features around the delivered-run audit. It is not a claim of simulator-agnostic support, reserves certification or history-match/forecast-quality scoring. Start with the <a href="/docs/engine/index.html">assurance guide</a> for scope and limits.</p>
+      </div>
 
       <section id="second-opinion">
         <h2>Second opinion: find the first disagreement, not just the verdict</h2>
@@ -137,12 +141,14 @@ python3 -m unittest discover -p 'test_*.py'</code></pre>
           <li><strong>The ledger is not a reserves certification.</strong> It records a decision and its residual risk; it does not validate geology, upscaling or history match.</li>
           <li><strong>The ledger hash is tamper-evident, not a signature.</strong> Use a signing process when the record must be non-repudiable.</li>
           <li><strong>The field-map exporter is Cartesian and cell-centred.</strong> The solver accepts corner-point/EGRID geometry, but this map exporter does not yet render it; there are no flux vectors or streamlines.</li>
+          <li><strong>Format-specific today.</strong> Current adapters read Eclipse/OPM-format decks, summaries and restarts; the product is not simulator-agnostic, and adapters for other simulators are not shipped. The second opinion requires OPM Flow on this machine.</li>
+          <li><strong>No history-match or forecast-quality scoring yet.</strong> The ledger can record a decision and its residual risk, but the current release does not score match quality or forecast quality; that is the next design priority and is not shipped.</li>
           <li><strong>No client field audit is claimed.</strong> The public evidence is SPE1 and the public Norne case; the first client engagement is a pilot.</li>
         </ul>
       </section>
 
       <div class="doc-pager">
-        <a href="/docs/engine/index.html">← Public guide</a>
+        <a href="/docs/engine/index.html">← Assurance guide</a>
         <a href="/haql-engine.html#decision">Product page →</a>
       </div>
     </article>
@@ -152,7 +158,7 @@ python3 -m unittest discover -p 'test_*.py'</code></pre>
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr__bottom">
-      <p>© <span id="yr">2026</span> Haql Labs · A plain-language guide to an inspectable reservoir engine.</p>
+      <p>© <span id="yr">2026</span> Haql Labs · Assurance guide · decision-grade evidence for delivered simulation runs.</p>
       <p><a href="/index.html">Home</a> · <a href="/haql-engine.html">haql-engine</a> · <a href="mailto:kunleaz100@gmail.com">Contact</a></p>
     </div>
   </div>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deck-driven PVT, schedule and the generic SPE9 model — haql-engine</title>
-<meta name="description" content="How haql-engine reads PVTO/PVDG/PVTW/SWOF/SGOF/DENSITY, resolves INCLUDE and COPY/MULTIPLY, builds the 9,000-cell Cartesian SPE9 model and walks a deck's own well schedule — with an explicit statement of what is not yet validated.">
+<title>Deck-driven PVT, schedule and the SPE9 R&amp;D model — optional haql-engine</title>
+<meta name="description" content="Optional engine R&amp;D note: how haql-engine reads PVTO/PVDG/PVTW/SWOF/SGOF/DENSITY, resolves INCLUDE and COPY/MULTIPLY, builds the 9,000-cell Cartesian SPE9 model and walks a deck's own well schedule — with the published comparison failure retained for transparency.">
 <link rel="canonical" href="https://haql-lab.github.io/docs/engine/deck-properties.html">
 <meta name="theme-color" content="#0c100f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
@@ -38,11 +38,11 @@
 <main id="main">
   <section class="doc-hero">
     <div class="wrap">
-      <p class="eyebrow">haql-engine · deck, schedule and driver</p>
+      <p class="eyebrow">haql-engine R&amp;D · optional engine feature note</p>
       <h1>The deck is the input. <em>Now the schedule is too.</em></h1>
-      <p class="lede">The property layer, static grid, well schedule and a generic time-step driver are now deck-driven. The standard SPE9 model builds as 9,000 cells, 26 wells and 900 days. A small synthetic deck runs end to end with a closed mass ledger. The full SPE9 run is deliberately not claimed as validated yet.</p>
+      <p class="lede">An optional in-house engine R&amp;D note. The property layer, static grid, well schedule and a generic time-step driver are deck-driven: the standard SPE9 benchmark builds as 9,000 cells, 26 wells and 900 days, and a small synthetic deck runs end to end with a closed mass ledger. Benchmark parity is not a product requirement or roadmap gate; the SPE9 comparison failure is retained below for transparency.</p>
       <div class="doc-badges">
-        <span class="doc-badge doc-badge--ok">model + driver shipped</span>
+        <span class="doc-badge doc-badge--accent">optional engine R&amp;D</span>
         <span class="doc-badge">deck PVT/relperm</span>
         <span class="doc-badge">schedule + multi-completion wells</span>
         <span class="doc-badge">endpoint rescaling</span>
@@ -61,17 +61,21 @@
       <a href="#use">How to use it</a>
       <a href="#driver">What the driver does</a>
       <a href="#qc-report">QC report</a>
-      <a href="#grid">SPE9 model and status</a>
+      <a href="#grid">SPE9 R&amp;D benchmark</a>
       <a href="#check">How to check it</a>
       <a href="#limits">Limits</a>
       <hr>
       <a href="/docs/index.html">All product guides</a>
-      <a href="/docs/engine/index.html">← Public guide</a>
+      <a href="/docs/engine/index.html">← Assurance guide</a>
       <a href="/haql-engine.html">Product page</a>
     </aside>
 
     <article class="doc-main">
-      <p class="doc-meta">Features: <code>engine/deckprops.py</code>, <code>engine/deckparse.py</code>, <code>engine/fieldgrid.py</code>, <code>engine/schedule.py</code>, <code>engine/deckmodel.py</code>, <code>engine/run_deck.py</code>, <code>engine/qc.py</code> · Status: model, synthetic driver, endpoint rescaling and QC report shipped; full SPE9 validation open · Evidence: 15 deck/model tests + 11 endpoint-scaling tests + 12 QC tests, synthetic run, SPE9 model-build check</p>
+      <p class="doc-meta">Features: <code>engine/deckprops.py</code>, <code>engine/deckparse.py</code>, <code>engine/fieldgrid.py</code>, <code>engine/schedule.py</code>, <code>engine/deckmodel.py</code>, <code>engine/run_deck.py</code>, <code>engine/qc.py</code> · Scope: optional engine R&amp;D; SPE9 benchmark parity is not a product gate or roadmap item · Evidence: 15 deck/model tests + 11 endpoint-scaling tests + 12 QC tests, synthetic run, SPE9 model-build check, published comparison failure</p>
+
+      <div class="doc-callout doc-callout--warn">
+        <p><strong>R&amp;D note, not the assurance product.</strong> This page documents the optional in-house engine. The commercial workflow is an independent audit of delivered runs — see the <a href="/docs/engine/index.html">assurance guide</a>. The audit does not require this engine, and SPE9/OPM parity is out of scope as a product requirement or roadmap gate.</p>
+      </div>
 
       <section id="changed">
         <h2>What changed</h2>
@@ -88,7 +92,7 @@
             <tr><td><code>TSTEP</code></td><td>The deck's own report-step sequence</td></tr>
           </tbody>
         </table>
-        <p><code>PVT()</code> still gives the historical SPE1 tables. A regression test asserts that the SPE1 deck tables are bit-identical to those defaults, so existing SPE1 results do not move.</p>
+        <p><code>PVT()</code> still gives the historical SPE1 tables. A regression test asserts that the SPE1 deck tables are bit-identical to those defaults, so existing SPE1 R&amp;D fixture results do not move.</p>
         <div class="doc-callout">
           <p><strong>Deck reading is broader, but still bounded.</strong> <code>deckparse.py</code> resolves recursive <code>INCLUDE</code> files relative to the including deck, detects include cycles, expands <code>N*value</code> and <code>N*</code>, and applies <code>COPY</code>/<code>MULTIPLY</code> array operations, including optional six-index I/J/K regions.</p>
         </div>
@@ -117,13 +121,13 @@ KRG 0.95 /</code></pre>
         <div class="doc-callout">
           <p><strong>Why it is safe to use in a run:</strong> the rescaled curves are ordinary piecewise-linear tables. The analytic Jacobian differentiates the same tables, so the Newton system stays consistent. Inverted or out-of-range endpoints, zero maxima, duplicate records and overlapping connate water/gas are rejected at build time.</p>
         </div>
-        <p><strong>What it does not do:</strong> it is not a full hysteresis model, and it does not add a <code>STONE</code> three-phase oil model. Those remain open. Evidence: 11 endpoint tests, including a finite-difference check of the analytic derivatives and a short end-to-end deck run.</p>
+        <p><strong>What it does not do:</strong> it is not a full hysteresis model, and it does not add a <code>STONE</code> three-phase oil model. Those remain absent from the optional engine. Evidence: 11 endpoint tests, including a finite-difference check of the analytic derivatives and a short end-to-end deck run.</p>
       </section>
 
       <section id="why">
         <h2>From static grid to a deck model</h2>
         <p>The standard SPE9 deck is Cartesian: <strong>24 × 25 × 15 = 9,000 cells</strong>. Its published grid uses <code>DX</code>, <code>DY</code>, <code>DZ</code>, <code>TOPS</code> and <code>PERMX</code>, not corner-point <code>COORD</code>/<code>ZCORN</code>. Starting with corner-point geometry would add geometric risk before the property and schedule layers are deck-driven.</p>
-        <p>The model builder now closes the static and schedule part: <code>EQUIL</code>/<code>RSVD</code> initial state, 25 producers with three completions each, one water injector with five completions, wildcard <code>WCONPROD</code> records, and 90 <code>TSTEP</code> entries. <code>run_deck.py</code> is a generic driver over that model, not an SPE9-only wrapper.</p>
+        <p>The optional engine's model builder now closes the static and schedule part for this benchmark: <code>EQUIL</code>/<code>RSVD</code> initial state, 25 producers with three completions each, one water injector with five completions, wildcard <code>WCONPROD</code> records, and 90 <code>TSTEP</code> entries. <code>run_deck.py</code> is a generic driver over that model, not an SPE9-only wrapper.</p>
         <p>Unsupported features still fail at the boundary. The builder raises an explicit schedule or model error for non-FIELD units, multiple regions, <code>DRSDT</code>, completion-specific <code>WELOPEN</code>/<code>WELSHUT</code>/<code>WPIMULT</code>, <code>STOP</code>/<code>AUTO</code> well states and group controls. <code>START</code>/<code>DATES</code>, <code>WCONHIST</code> (ORAT/WRAT/GRAT), <code>WELTARG</code> (rate/BHP), well-level <code>WELOPEN</code>/<code>WELSHUT</code>, <code>WPIMULT</code> and <code>COMPDAT</code> skin are accepted at their schedule position. Missing tables never fall back to SPE1 properties.</p>
       </section>
 
@@ -138,7 +142,7 @@ print(len(model.wells))    # 26
 print(len(model.steps))    # 90
 print(model.total_days)    # 900.0
 
-# A small synthetic deck; the standard SPE9 run is not yet validated.
+# A small synthetic deck; SPE9 benchmark parity is not a product requirement.
 model = build_model("fixtures/mini_blackoil.DATA")
 out = simulate(model, T=3.0, dtmax=1.0, practical_tol=2e-4)
 print(out["status"], out["t_reached"], out["mb"])</code></pre>
@@ -170,7 +174,7 @@ python3 run_deck.py --deck benchmark/decks/spe9/SPE9.DATA --T 30</code></pre>
         <p>A completed run can write a plain-text report that a reviewer can read without opening the JSON:</p>
         <pre><code>python3 run_deck.py --deck case.DATA --T 30 --json case.json \
     --report case.qc.txt --report-gate 1e-6</code></pre>
-        <p>The report has five parts: conservation (oil, water and gas drift against the gate), convergence (accepted, rejected and chopped steps; Newton min/median/max; largest saturation and pressure changes; the hardest steps), warnings, final state (pressure range, free-gas cells, rates and controller settings) and one verdict.</p>
+        <p>The optional engine's report has five parts: conservation (oil, water and gas drift against the gate), convergence (accepted, rejected and chopped steps; Newton min/median/max; largest saturation and pressure changes; the hardest steps), warnings, final state (pressure range, free-gas cells, rates and controller settings) and one verdict.</p>
         <table class="doc-table">
           <thead><tr><th>Verdict</th><th>Meaning</th></tr></thead>
           <tbody>
@@ -179,11 +183,11 @@ python3 run_deck.py --deck benchmark/decks/spe9/SPE9.DATA --T 30</code></pre>
             <tr><td><code>FAIL</code></td><td>Truncated or failed run, missing/non-finite ledger, or a phase outside the gate.</td></tr>
           </tbody>
         </table>
-        <p>The default gate is <code>1e-6</code>, the published SPE1 acceptance limit. A run driven at a looser practical tolerance should set a correspondingly looser <code>--report-gate</code>; the report prints the gate it used, so the claim is never ambiguous. The file is written atomically and contains no wall-clock timestamp, so identical runs produce identical reports.</p>
+        <p>The default gate is <code>1e-6</code>, matching the historical SPE1 reference gate. A run driven at a looser practical tolerance should set a correspondingly looser <code>--report-gate</code>; the report prints the gate it used, so the claim is never ambiguous. The file is written atomically and contains no wall-clock timestamp, so identical runs produce identical reports.</p>
       </section>
 
       <section id="grid">
-        <h2>SPE9 model and status</h2>
+        <h2>SPE9 R&amp;D benchmark and status</h2>
         <p><code>fieldgrid.build_cartesian</code> assembles and validates the standard SPE9 geometry:</p>
         <ul>
           <li>24 × 25 × 15 cells, 9,000 active cells;</li>
@@ -194,7 +198,7 @@ python3 run_deck.py --deck benchmark/decks/spe9/SPE9.DATA --T 30</code></pre>
         </ul>
         <p>The SPE9 include file copies <code>PERMX</code> to <code>PERMY</code> and <code>PERMZ</code>, then multiplies <code>PERMZ</code> by <code>0.01</code>. The test suite asserts that result, not just that a parser returned a number.</p>
         <div class="doc-callout doc-callout--warn">
-          <p><strong>Implemented, not validated.</strong> The standard deck builds a 9,000-cell model with 25 producers, one injector, 90 steps and 900 days. The current 400-day run completes in 48 accepted steps and passes its own <code>1e-6</code> material-balance gate, but it fails the OPM comparison: FOPT <code>-4.182%</code>, FWPT <code>-17.780%</code>, FWIT <code>-22.063%</code> and worst producer BHP <code>43.507%</code>. The exact 370-day field comparison is complete: pressure RMSE <code>60.815 psi</code>, max <code>417.021 psi</code> at cell 1019; water-saturation max <code>0.130939</code> at cell 8748. The 400-day reported history reproduced exactly across independent executions, and the first 45 accepted states match the 370-day run bit-for-bit. No SPE9 validation is claimed.</p>
+          <p><strong>R&amp;D failure record — not a product gate.</strong> The standard deck builds a 9,000-cell model with 25 producers, one injector, 90 steps and 900 days. The current 400-day run completes in 48 accepted steps and passes its own <code>1e-6</code> material-balance gate, but it fails the OPM comparison: FOPT <code>-4.182%</code>, FWPT <code>-17.780%</code>, FWIT <code>-22.063%</code> and worst producer BHP <code>43.507%</code>. The exact 370-day field comparison is complete: pressure RMSE <code>60.815 psi</code>, max <code>417.021 psi</code> at cell 1019; water-saturation max <code>0.130939</code> at cell 8748. The 400-day reported history reproduced exactly across independent executions, and the first 45 accepted states match the 370-day run bit-for-bit. No SPE9 validation is claimed, and SPE9/OPM parity is not a product requirement or roadmap item; no further parity work is planned.</p>
         </div>
       </section>
 
@@ -210,7 +214,7 @@ python3 selftest.py</code></pre>
       <section id="limits">
         <h2>Limits you should state</h2>
         <ul>
-          <li><strong>SPE9 is implemented but not validated.</strong> The grid, tables, 26 wells and 900-day schedule build and run. The post-fix 400-day comparison fails on oil, water and near-OWC BHP; the exact 370-day field comparison also fails (417 psi worst-cell pressure, 0.131 worst-cell water saturation). The 400-day reported history reproduced exactly across independent executions, and the first 45 accepted states match the 370-day run bit-for-bit. This page does not claim an SPE9 history match.</li>
+          <li><strong>SPE9 is an R&amp;D benchmark, not a validation target.</strong> The grid, tables, 26 wells and 900-day schedule build and run. The post-fix 400-day comparison fails on oil, water and near-OWC BHP; the exact 370-day field comparison also fails (417 psi worst-cell pressure, 0.131 worst-cell water saturation). The 400-day reported history reproduced exactly across independent executions, and the first 45 accepted states match the 370-day run bit-for-bit. This page does not claim an SPE9 history match. Benchmark parity is out of scope and not a roadmap gate.</li>
           <li><strong>No DRSDT.</strong> <code>DRSDT</code> is rejected rather than ignored. The historical SPE1 replay keeps its separate frozen-Rs <code>DRSDT=0</code> path.</li>
           <li><strong>Corner-point support is static-first.</strong> <code>COORD</code>/<code>ZCORN</code>/<code>ACTNUM</code>, binary EGRID and <code>FAULTS</code>/<code>MULTFLT</code> are implemented for the static grid, but there is no validated full-field corner-point dynamic run, no local refinement and no fault juxtaposition model.</li>
           <li><strong>One table per keyword, one region.</strong> Multiple PVT/rock/saturation regions and <code>EQUALS</code> are not dispatched yet.</li>
@@ -220,7 +224,7 @@ python3 selftest.py</code></pre>
       </section>
 
       <div class="doc-pager">
-        <a href="/docs/engine/index.html">← Public guide</a>
+        <a href="/docs/engine/index.html">← Assurance guide</a>
         <a href="/haql-engine.html">Product page →</a>
       </div>
     </article>
@@ -230,7 +234,7 @@ python3 selftest.py</code></pre>
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr__bottom">
-      <p>© <span id="yr">2026</span> Haql Labs · A plain-language guide to an inspectable reservoir engine.</p>
+      <p>© <span id="yr">2026</span> Haql Labs · Optional engine R&amp;D note · not the commercial assurance product.</p>
       <p><a href="/index.html">Home</a> · <a href="/haql-engine.html">haql-engine</a> · <a href="mailto:kunleaz100@gmail.com">Contact</a></p>
     </div>
   </div>

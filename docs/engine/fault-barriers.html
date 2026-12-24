@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fault-flow barriers — haql-engine feature guide</title>
-<meta name="description" content="A plain-language guide to fault-face transmissibility barriers in haql-engine: how a fault can restrict or seal flow, how the multiplier is recorded, and what the model does not claim.">
+<title>Fault-flow barriers R&amp;D note — optional haql-engine engine</title>
+<meta name="description" content="Optional engine R&amp;D note on fault-face transmissibility barriers in haql-engine: how a fault can restrict or seal flow, how the multiplier is recorded, and what the model does not claim. Not the commercial assurance product.">
 <link rel="canonical" href="https://haql-lab.github.io/docs/engine/fault-barriers.html">
 <meta name="theme-color" content="#0c100f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
@@ -38,11 +38,11 @@
 <main id="main">
   <section class="doc-hero">
     <div class="wrap">
-      <p class="eyebrow">haql-engine · feature guide</p>
+      <p class="eyebrow">haql-engine R&amp;D · optional engine feature note</p>
       <h1>A fault can move the rock. <em>It can also stop the flow.</em></h1>
       <p class="lede">A fault is not only a break in the layers. It can be a partial barrier to fluid moving from one side to the other. This guide explains the new fault-face multiplier, how to set it, and what the result does — and does not — mean.</p>
       <div class="doc-badges">
-        <span class="doc-badge doc-badge--ok">new</span>
+        <span class="doc-badge doc-badge--accent">optional engine R&amp;D</span>
         <span class="doc-badge">sealing or partial barrier</span>
         <span class="doc-badge">recorded output</span>
         <span class="doc-badge">solver equations unchanged</span>
@@ -64,13 +64,17 @@
       <a href="#faq">Questions</a>
       <hr>
       <a href="/docs/index.html">All product guides</a>
-      <a href="/docs/engine/index.html">← Public guide</a>
+      <a href="/docs/engine/index.html">← Assurance guide</a>
       <a href="/docs/engine/technical-reference.html">Technical Description</a>
       <a href="/haql-engine.html">Product page</a>
     </aside>
 
     <article class="doc-main">
-      <p class="doc-meta">Feature: fault-face transmissibility barriers · Available in <code>geology.py</code> and <code>run_uncertainty.py</code> · Status: shipped</p>
+      <p class="doc-meta">Optional engine R&amp;D feature: fault-face transmissibility barriers · Available in <code>geology.py</code> and <code>run_uncertainty.py</code> · Status: implemented in the optional engine, not the assurance product</p>
+
+      <div class="doc-callout doc-callout--warn">
+        <p><strong>Optional R&amp;D note.</strong> This documents the in-house engine, not the commercial assurance workflow. The audit does not require this engine; simulator parity is out of scope, not a product gate. Start with the <a href="/docs/engine/index.html">assurance guide</a>.</p>
+      </div>
 
       <section id="idea">
         <h2>The idea, in one picture</h2>
@@ -248,7 +252,7 @@ python3 -c "import json; print(json.load(open('fault_run.json'))['fault_summary'
       </section>
 
       <div class="doc-pager">
-        <a href="/docs/engine/index.html">← Public guide</a>
+        <a href="/docs/engine/index.html">← Assurance guide</a>
         <a href="/docs/engine/technical-reference.html">Technical Description →</a>
       </div>
     </article>
@@ -258,7 +262,7 @@ python3 -c "import json; print(json.load(open('fault_run.json'))['fault_summary'
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr__bottom">
-      <p>© <span id="yr">2026</span> Haql Labs · A plain-language guide to an inspectable reservoir engine.</p>
+      <p>© <span id="yr">2026</span> Haql Labs · Optional engine R&amp;D note · not the commercial assurance product.</p>
       <p><a href="/index.html">Home</a> · <a href="/haql-engine.html">haql-engine</a> · <a href="mailto:kunleaz100@gmail.com">Contact</a></p>
     </div>
   </div>

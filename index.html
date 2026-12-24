@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Haql Labs — Deterministic software for oil &amp; gas data</title>
-<meta name="description" content="Deterministic, offline software for oil and gas data: production QC, month-end closeout, 45Q carbon credit MRV, emissions/GHG inventory MRV, Texas RRC filing QC, A&amp;D dataroom QC, simulation audit, units and coordinates. The data tools use no AI and no cloud uploads.">
+<meta name="description" content="Deterministic, offline software for oil and gas data: production QC, month-end closeout, 45Q carbon credit MRV, emissions/GHG inventory MRV, Texas RRC filing QC, A&amp;D dataroom QC, independent reservoir-model assurance, units and coordinates. The data tools use no AI and no cloud uploads.">
 <link rel="canonical" href="https://haql-lab.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Haql Labs">
 <meta property="og:title" content="Haql Labs — Catch what the summary hides">
-<meta property="og:description" content="Deterministic, offline tools for oil and gas data: production QC, closeout, 45Q, emissions MRV, RRC filing QC, A&amp;D dataroom QC, simulation audit, units, coordinates. Every finding cites a row and rule ID.">
+<meta property="og:description" content="Deterministic, offline tools for oil and gas data: production QC, closeout, 45Q, emissions MRV, RRC filing QC, A&amp;D dataroom QC, independent reservoir-model assurance, units, coordinates. Every finding cites a row and rule ID.">
 <meta property="og:url" content="https://haql-lab.github.io/">
 <meta property="og:image" content="https://haql-lab.github.io/assets/img/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Haql Labs — catch what the summary hides, over a sunset view of the Trans-Alaska Pipeline">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Haql Labs — Catch what the summary hides">
-<meta name="twitter:description" content="Deterministic, offline tools for oil and gas data: production QC, closeout, 45Q, emissions MRV, RRC filing QC, A&amp;D dataroom QC, simulation audit, units, coordinates. Offline, traceable, and transparent.">
+<meta name="twitter:description" content="Deterministic, offline tools for oil and gas data: production QC, closeout, 45Q, emissions MRV, RRC filing QC, A&amp;D dataroom QC, independent reservoir-model assurance, units, coordinates. Offline, traceable, and transparent.">
 <meta name="twitter:image" content="https://haql-lab.github.io/assets/img/og-cover.png">
 <meta name="twitter:image:alt" content="Haql Labs — catch what the summary hides, over a sunset view of the Trans-Alaska Pipeline">
 <meta name="theme-color" content="#f2efe6" media="(prefers-color-scheme: light)">
@@ -37,7 +37,7 @@
   "url": "https://haql-lab.github.io/",
   "logo": "https://haql-lab.github.io/assets/img/icon-512.png",
   "email": "kunleaz100@gmail.com",
-  "description": "Haql Labs builds deterministic, offline software for oil and gas production data: production QC, month-end closeout, 45Q and emissions MRV, Texas RRC filing QC, A&D dataroom QC and simulation audit.",
+  "description": "Haql Labs builds deterministic, offline software for oil and gas production data and independent reservoir-model assurance: production QC, month-end closeout, 45Q and emissions MRV, Texas RRC filing QC, A&D dataroom QC and delivered-run assurance.",
   "sameAs": ["https://github.com/haql-lab"]
 }
 </script>
@@ -65,7 +65,7 @@
           <a class="menu__item" href="haql-rrc.html"><b>haql-rrc</b><span>Texas RRC Form PR</span></a>
           <a class="menu__item" href="haql-dataroom.html"><b>haql-dataroom</b><span>A&amp;D dataroom QC</span></a>
           <a class="menu__item" href="haql-revenue.html"><b>haql-revenue</b><span>Purchaser statements</span></a>
-          <a class="menu__item" href="haql-engine.html"><b>haql-engine</b><span>Simulation audit</span></a>
+          <a class="menu__item" href="haql-engine.html"><b>haql-engine</b><span>Model assurance</span></a>
           <a class="menu__item" href="haql-units.html"><b>haql-units</b><span>Unit conversions (MIT)</span></a>
           <a class="menu__item" href="haql-coords.html"><b>haql-coords</b><span>Wellbore math (MIT)</span></a>
           <a class="menu__all" href="index.html#tools">All ten data tools</a>
@@ -169,7 +169,7 @@
         <p class="kicker"><b>01</b> Catalogue</p>
         <h2>Ten data tools. Each answers one question you already ask.</h2>
       </div>
-      <p class="lede">Eight commercial data products — six self-contained binaries, one independent simulation audit and one purchaser-statement audit — plus two MIT libraries. The file tools never modify their input; the audit writes new reports and can instrument a copy of a deck, never the source. All run offline and are deterministic; every finding or gate traces back to the input you supplied. The separate <a href="haql-copilot.html">haql-copilot</a> studio is not part of the ten data tools.</p>
+      <p class="lede">Eight commercial data products — six self-contained binaries, one independent reservoir-model assurance service and one purchaser-statement audit — plus two MIT libraries. The file tools never modify their input; the audit writes new reports and can instrument a copy of a deck, never the source. All run offline and are deterministic; every finding or gate traces back to the input you supplied. The separate <a href="haql-copilot.html">haql-copilot</a> studio is not part of the ten data tools.</p>
     </div>
 
     <div class="registry">
@@ -235,7 +235,7 @@
         <a class="registry__row" href="haql-engine.html">
           <span class="registry__idx">08</span>
           <span class="registry__name">haql-engine</span>
-          <span class="registry__desc">Independent audit of an Eclipse/OPM run: mass balance, convergence, reproduction and input integrity — with provenance receipts, quarterly revision diffs and ensemble audits. The engine is the verification instrument; the audit is the deliverable, and it reproduces byte-identically on your machine.</span>
+          <span class="registry__desc">Independent assurance for delivered Eclipse/OPM-format runs: mass balance, convergence, reproduction and input integrity — with deterministic reports, SHA-256 provenance, revision diffs, ensemble audits, Model CI and a decision risk ledger. Format-specific today; the optional in-house engine is R&amp;D only, and SPE9/OPM parity is out of scope.</span>
           <span class="registry__tag">per engagement · pilot</span>
           <span class="registry__go" aria-hidden="true">→</span>
         </a>
@@ -371,7 +371,7 @@
         <p class="kicker"><b>04</b> Pricing</p>
         <h2>Priced against the hours you already spend.</h2>
       </div>
-      <p class="lede">Licenses are annual, per product, and verified offline. Every commercial data-tool build runs for 30 days with no license key; the simulation audit is scoped per engagement and haql-copilot is quoted on request. The two MIT libraries are free forever.</p>
+      <p class="lede">Licenses are annual, per product, and verified offline. Every commercial data-tool build runs for 30 days with no license key; reservoir-model assurance is scoped per engagement in a written quote, and haql-copilot is quoted on request. The two MIT libraries are free forever.</p>
     </div>
 
     <div class="tiers">
@@ -419,7 +419,7 @@
       </div>
     </div>
 
-    <p class="fine">Each commercial product is licensed separately; a multi-product quote combines them at the same tier. The simulation audit is quoted per engagement, and haql-copilot is quoted on request. Field-specific work is available separately at $175/hour — the per-basin knowledge of how your operator's export actually behaves. <span class="mono">haql-units</span> and <span class="mono">haql-coords</span> are MIT and free forever.</p>
+    <p class="fine">Each commercial product is licensed separately; a multi-product quote combines them at the same tier. The reservoir-model assurance audit is quoted per engagement; annual agreements are the intended structure after a paid pilot but are not offered yet. haql-copilot is quoted on request. Field-specific work is available separately at $175/hour — the per-basin knowledge of how your operator's export actually behaves. <span class="mono">haql-units</span> and <span class="mono">haql-coords</span> are MIT and free forever.</p>
 
     <div class="value">
       <h3>What one avoided event pays for.</h3>
@@ -438,7 +438,7 @@
           <tr><td>haql-emission</td><td>Binary + emissions pack and allowance position</td><td>An amended inventory or an allowance deficit</td></tr>
           <tr><td>haql-dataroom</td><td>Binary + red-flag sheet (JSON/HTML)</td><td>One bad acquisition line</td></tr>
           <tr><td>haql-revenue</td><td>Python package, review UI and evidence packet</td><td>One missed statement or a stale price deck</td></tr>
-          <tr><td>haql-engine</td><td>Per-engagement audit report, JSON record and provenance manifest</td><td>A capital decision made on an unverified forecast</td></tr>
+          <tr><td>haql-engine</td><td>Independent assurance report, JSON record and provenance manifest; optional engine R&amp;D is separate</td><td>A capital decision made on an unverified forecast</td></tr>
         </tbody>
       </table>
       </div>
@@ -453,7 +453,7 @@
     <div class="faq2__head">
       <p class="kicker"><b>05</b> Trust</p>
       <h2>Why hand us a sample.</h2>
-      <p class="lede">Six of the data tools are single self-contained binaries that run entirely on your machine, offline, with no installer and no Python. haql-revenue is a licensed Python 3.8+ package, standard library only, with a local review UI — still no network call. The simulation audit is a service: send a deck and run, and we return a signed report. The MIT libraries install from PyPI. haql-copilot is a separate local-first studio, not one of the ten data tools. None of these data tools opens a network connection. The rules are numbered permanently — adding a rule never renumbers an existing one.</p>
+      <p class="lede">Six of the data tools are single self-contained binaries that run entirely on your machine, offline, with no installer and no Python. haql-revenue is a licensed Python 3.8+ package, standard library only, with a local review UI — still no network call. The reservoir-model audit is a service: send a deck and run, and we return a deterministic evidence report. Current adapters are Eclipse/OPM-format; the optional in-house engine is R&amp;D only. The MIT libraries install from PyPI. haql-copilot is a separate local-first studio, not one of the ten data tools. None of these data tools opens a network connection. The rules are numbered permanently — adding a rule never renumbers an existing one.</p>
       <p class="fine">haql-qc is validated against one public field — Equinor's Volve dataset, 15,634 daily and 526 monthly rows, producing 80 findings. One field is a starting point, not a general guarantee, and we will not claim otherwise. <a href="sample-audit.json" download>Download the sample report (a 4-row fixture, not the Volve run)</a>.</p>
     </div>
 
@@ -465,9 +465,9 @@
       </ul>
 
       <details><summary>Does it use AI?</summary><p>The data tools do not. Every rule is deterministic arithmetic on your data — comparisons, monotonicity checks, medians. No model, no network call. Running the same file twice gives the same answer. <span class="mono">haql-copilot</span> is the separate studio where an assistant routes a question and the solver supplies the numbers.</p></details>
-      <details><summary>Does my data leave my computer?</summary><p>Run a data tool locally and nothing leaves your machine — the code makes no outbound calls. If you use the free sample check, you choose to email us the file, and you can ask for it back anonymised or deleted. The simulation audit is the exception: you send the deck and run, and we return the report.</p></details>
-      <details><summary>What do I need to install?</summary><p>Nothing, if you use the free sample check. To run the data tools yourself, request a private build link from the <a href="downloads.html">downloads page</a> — no Python, nothing else to configure. <span class="mono">haql-revenue</span> is the exception: it runs from Python 3.8+ with no third-party packages. The engine audit is a service, and haql-copilot ships as a local server and client. Linux x86_64 is available now; Windows and macOS builds are made on request.</p></details>
-      <details><summary>How is it licensed?</summary><p>The commercial data tools are proprietary: running one requires a signed Ed25519 token carrying company, product, tier, seats and expiry, verified entirely offline. One license covers one product; other products are licensed separately. No activation server. The simulation audit is a service engagement, haql-copilot is quoted on request, and <span class="mono">haql-units</span> and <span class="mono">haql-coords</span> are MIT and need no license.</p></details>
+      <details><summary>Does my data leave my computer?</summary><p>Run a data tool locally and nothing leaves your machine — the code makes no outbound calls. If you use the free sample check, you choose to email us the file, and you can ask for it back anonymised or deleted. The reservoir-model audit is the exception: you send the deck and run, and we return the report.</p></details>
+      <details><summary>What do I need to install?</summary><p>Nothing, if you use the free sample check. To run the data tools yourself, request a private build link from the <a href="downloads.html">downloads page</a> — no Python, nothing else to configure. <span class="mono">haql-revenue</span> is the exception: it runs from Python 3.8+ with no third-party packages. The reservoir-model audit is a service, and haql-copilot ships as a local server and client. Linux x86_64 is available now; Windows and macOS builds are made on request.</p></details>
+      <details><summary>How is it licensed?</summary><p>The commercial data tools are proprietary: running one requires a signed Ed25519 token carrying company, product, tier, seats and expiry, verified entirely offline. One license covers one product; other products are licensed separately. No activation server. The reservoir-model audit is a service engagement (annual agreements are intended after a paid pilot, not offered yet), haql-copilot is quoted on request, and <span class="mono">haql-units</span> and <span class="mono">haql-coords</span> are MIT and need no license.</p></details>
     </div>
   </div>
 </section>
@@ -516,7 +516,7 @@
           <li><a href="haql-revenue.html">haql-revenue</a></li>
           <li><a href="haql-engine.html">haql-engine</a></li>
           <li><a href="haql-copilot.html">haql-copilot</a></li>
-          <li><a href="docs/engine/index.html">Engine docs</a></li>
+          <li><a href="docs/engine/index.html">Assurance docs</a></li>
         </ul>
       </div>
       <div class="ftr__col">

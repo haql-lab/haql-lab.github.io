@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Analytic Jacobian — haql-engine feature guide</title>
-<meta name="description" content="A plain-language guide to the analytic three-phase Jacobian in haql-engine: why the solver needed derivatives, how the new path avoids finite differences, what improved, and what it does not claim.">
+<title>Analytic Jacobian R&amp;D note — optional haql-engine engine</title>
+<meta name="description" content="Optional engine R&amp;D note on the analytic three-phase Jacobian in haql-engine: why the solver needed derivatives, how the path avoids finite differences, what improved, and what it does not claim. Not the commercial assurance product.">
 <link rel="canonical" href="https://haql-lab.github.io/docs/engine/analytic-jacobian.html">
 <meta name="theme-color" content="#0c100f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
@@ -38,11 +38,11 @@
 <main id="main">
   <section class="doc-hero">
     <div class="wrap">
-      <p class="eyebrow">haql-engine · feature guide</p>
+      <p class="eyebrow">haql-engine R&amp;D · optional engine feature note</p>
       <h1>Same physics. <em>Better derivatives.</em></h1>
       <p class="lede">Every Newton step needs to know which way the equations are heading. The engine now calculates that direction from formulas instead of measuring it by repeatedly perturbing the model. The result is the same black-oil physics, a shorter run, and one less numerical approximation in the loop.</p>
       <div class="doc-badges">
-        <span class="doc-badge doc-badge--ok">new</span>
+        <span class="doc-badge doc-badge--accent">optional engine R&amp;D</span>
         <span class="doc-badge">analytic three-phase Jacobian</span>
         <span class="doc-badge">same conservation gate</span>
         <span class="doc-badge">checked against finite differences</span>
@@ -64,13 +64,17 @@
       <a href="#faq">Questions</a>
       <hr>
       <a href="/docs/index.html">All product guides</a>
-      <a href="/docs/engine/index.html">← Public guide</a>
+      <a href="/docs/engine/index.html">← Assurance guide</a>
       <a href="/docs/engine/technical-reference.html">Technical Description</a>
       <a href="/haql-engine.html">Product page</a>
     </aside>
 
     <article class="doc-main">
-      <p class="doc-meta">Feature: analytic three-phase Jacobian · Available in <code>blackoil_vs.py</code>, <code>run_spe1.py</code> and <code>run_blackoil_vs.py</code> · Status: shipped</p>
+      <p class="doc-meta">Optional engine R&amp;D feature: analytic three-phase Jacobian · Available in <code>blackoil_vs.py</code>, <code>run_spe1.py</code> and <code>run_blackoil_vs.py</code> · Status: implemented in the optional engine, not the assurance product</p>
+
+      <div class="doc-callout doc-callout--warn">
+        <p><strong>Optional R&amp;D note.</strong> This documents the in-house engine, not the commercial assurance workflow. The audit does not require this engine; baseline simulator parity is out of scope, not a product gate. Start with the <a href="/docs/engine/index.html">assurance guide</a>.</p>
+      </div>
 
       <section id="idea">
         <h2>The idea, in one sentence</h2>
@@ -176,7 +180,7 @@ python3 compare_spe1.py --run fixtures/spe1_full.json</code></pre>
           <li><strong>It is not a speed record.</strong> The engine remains single-threaded Python and is slower than OPM Flow. The claim is the measured 49.0 s at the 1e-6 gate on this host, not a general throughput promise.</li>
           <li><strong>It is not a global convergence proof.</strong> Four test branches and the full SPE1 conservation run are strong evidence, not a guarantee for every possible state or deck.</li>
           <li><strong>Corners remain corners.</strong> At an exact table knot or upstream flip the derivative is one-sided. A run can still need an extra Newton iteration there.</li>
-          <li><strong>The scope is still narrow.</strong> Native runs cover SPE1, the SPE9 deck and a corner-point/EGRID static-grid path, but the SPE9 dynamics fail the OPM comparison. There is no compositional or thermal model, no group or multi-segment wells, and no history matching.</li>
+          <li><strong>The scope is still narrow.</strong> Native runs cover SPE1, the SPE9 deck and a corner-point/EGRID static-grid path, but the SPE9 dynamics fail the OPM comparison; parity is not a product requirement or roadmap gate. There is no compositional or thermal model, no group or multi-segment wells, and no history matching.</li>
           <li><strong>One machine, one case.</strong> The timings are from the two-core reference host. Absolute times will differ elsewhere; the relative comparison and the conservation result are the reproducible parts.</li>
         </ul>
         <div class="doc-callout doc-callout--warn">
@@ -215,7 +219,7 @@ python3 compare_spe1.py --run fixtures/spe1_full.json</code></pre>
       </section>
 
       <div class="doc-pager">
-        <a href="/docs/engine/index.html">← Public guide</a>
+        <a href="/docs/engine/index.html">← Assurance guide</a>
         <a href="/docs/engine/technical-reference.html">Technical Description →</a>
       </div>
     </article>
@@ -225,7 +229,7 @@ python3 compare_spe1.py --run fixtures/spe1_full.json</code></pre>
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr__bottom">
-      <p>© <span id="yr">2026</span> Haql Labs · A plain-language guide to an inspectable reservoir engine.</p>
+      <p>© <span id="yr">2026</span> Haql Labs · Optional engine R&amp;D note · not the commercial assurance product.</p>
       <p><a href="/index.html">Home</a> · <a href="/haql-engine.html">haql-engine</a> · <a href="mailto:kunleaz100@gmail.com">Contact</a></p>
     </div>
   </div>

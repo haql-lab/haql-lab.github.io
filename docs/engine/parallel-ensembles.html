@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Run many scenarios at once — haql-engine scenario guide</title>
-<meta name="description" content="A plain-language guide to parallel scenario execution in haql-engine: why uncertainty studies need many simulations, how parallel running helps, and why every result stays traceable.">
+<title>Parallel scenarios R&amp;D note — optional haql-engine engine</title>
+<meta name="description" content="Optional engine R&amp;D note on parallel scenario execution in haql-engine: why uncertainty studies use many simulations, how parallel running helps, and why every result stays traceable. Not the commercial assurance product.">
 <link rel="canonical" href="https://haql-lab.github.io/docs/engine/parallel-ensembles.html">
 <meta name="theme-color" content="#0c100f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
@@ -38,11 +38,11 @@
 <main id="main">
   <section class="doc-hero">
     <div class="wrap">
-      <p class="eyebrow">haql-engine · scenario guide</p>
+      <p class="eyebrow">haql-engine R&amp;D · optional engine scenario note</p>
       <h1>Run many scenarios at once. <em>Keep every result.</em></h1>
       <p class="lede">A scenario study is a set of independent simulations. Parallel running lets the set finish sooner on a capable machine — without changing the result of any single simulation or losing the audit trail.</p>
       <div class="doc-badges">
-        <span class="doc-badge doc-badge--ok">new</span>
+        <span class="doc-badge doc-badge--accent">optional engine R&amp;D</span>
         <span class="doc-badge">shorter scenario studies</span>
         <span class="doc-badge">no lost cases</span>
         <span class="doc-badge">result order preserved</span>
@@ -65,12 +65,16 @@
       <a href="#limits">Limits</a>
       <hr>
       <a href="/docs/index.html">All product guides</a>
-      <a href="/docs/engine/index.html">← Public guide</a>
+      <a href="/docs/engine/index.html">← Assurance guide</a>
       <a href="/docs/engine/technical-reference.html">Technical Description</a>
     </aside>
 
     <article class="doc-main">
-      <p class="doc-meta">Feature: parallel scenario execution · Available in <code>run_uncertainty.py</code> · Status: shipped</p>
+      <p class="doc-meta">Optional engine R&amp;D feature: parallel scenario execution · Available in <code>run_uncertainty.py</code> · Status: implemented in the optional engine, not the assurance product</p>
+
+      <div class="doc-callout doc-callout--warn">
+        <p><strong>Optional R&amp;D note.</strong> This documents the in-house engine, not the commercial assurance workflow. The audit of delivered runs does not require this engine; parallel scenario work here is R&amp;D tooling, not an HPC or cluster service. Start with the <a href="/docs/engine/index.html">assurance guide</a>.</p>
+      </div>
 
       <section id="idea">
         <h2>The idea, in one picture</h2>
@@ -215,12 +219,12 @@
           </tbody>
         </table>
         <div class="doc-callout">
-          <p><strong>Next infrastructure step:</strong> a scheduler adapter and per-scenario resource accounting. That is a separate feature, not part of this release.</p>
+          <p><strong>Not offered as a product:</strong> no scheduler adapter, cluster service or per-scenario resource accounting is part of this R&amp;D note. Those would be separate work, not a shipped capability.</p>
         </div>
       </section>
 
       <div class="doc-pager">
-        <a href="/docs/engine/index.html">← Public guide</a>
+        <a href="/docs/engine/index.html">← Assurance guide</a>
         <a href="/docs/engine/technical-reference.html">Technical Description →</a>
       </div>
     </article>
@@ -230,8 +234,8 @@
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr__bottom">
-      <p>© <span id="yr">2026</span> Haql Labs · Public guide to parallel scenario execution.</p>
-      <p><a href="/index.html">Home</a> · <a href="/haql-engine.html">haql-engine</a> · <a href="/docs/engine/index.html">Docs</a></p>
+      <p>© <span id="yr">2026</span> Haql Labs · Optional engine R&amp;D note · not the commercial assurance product.</p>
+      <p><a href="/index.html">Home</a> · <a href="/haql-engine.html">haql-engine</a> · <a href="/docs/engine/index.html">Assurance guide</a></p>
     </div>
   </div>
 </footer>

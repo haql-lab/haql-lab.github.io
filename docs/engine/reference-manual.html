@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reference Manual — haql-engine documentation</title>
-<meta name="description" content="Keyword reference for haql-engine 1.0.0: supported FIELD-unit deck records, data, defaults, restrictions and examples.">
+<title>Reference Manual — optional haql-engine R&amp;D engine</title>
+<meta name="description" content="Keyword reference for the optional haql-engine 1.0.0 R&amp;D engine: supported FIELD-unit deck records, data, defaults, restrictions and examples. Separate from the commercial assurance workflow.">
 <link rel="canonical" href="https://haql-lab.github.io/docs/engine/reference-manual.html">
 <meta name="theme-color" content="#0c100f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
@@ -38,10 +38,10 @@
 <main id="main">
   <section class="doc-hero">
     <div class="wrap">
-      <p class="eyebrow">haql-engine · reference manual</p>
+      <p class="eyebrow">haql-engine · optional engine R&amp;D · reference manual</p>
       <h1>Reference Manual</h1>
-      <p class="lede">The supported deck subset: keyword records, data conventions, defaults, restrictions and examples. This manual describes input syntax. The equations and numerical method are in the <a href="/docs/engine/technical-reference.html">Technical Description</a>.</p>
-      <p class="doc-meta">Document RM-1.0 · Revision 2026-12-12 · Applies to haql-engine 1.0.0</p>
+      <p class="lede">The optional engine's supported deck subset: keyword records, data conventions, defaults, restrictions and examples. This manual describes input syntax for the optional R&amp;D engine. The equations and numerical method are in the <a href="/docs/engine/technical-reference.html">Technical Description</a>; the commercial assurance workflow is in the <a href="/docs/engine/index.html">assurance guide</a>.</p>
+      <p class="doc-meta">Document RM-1.0 · Revision 2026-12-24 · Applies to optional haql-engine 1.0.0 R&amp;D engine</p>
       <div class="doc-badges">
         <span class="doc-badge doc-badge--accent">FIELD units only</span>
         <span class="doc-badge">one PVT region</span>
@@ -66,19 +66,19 @@
       <a href="#limits">10. Input limits</a>
       <hr>
       <a href="/docs/engine/technical-reference.html">Technical Description</a>
-      <a href="/docs/engine/index.html">Plain-language guide</a>
+      <a href="/docs/engine/index.html">Assurance guide</a>
       <a href="/haql-engine.html">Product page</a>
     </aside>
 
     <article class="doc-main">
-      <div class="doc-callout">
-        <p><strong>Scope.</strong> This manual covers the deck records accepted by the generic <code>run_deck.py</code> driver. Historical fixtures such as <code>run_spe1.py</code> have their own fixed model and command-line options; they are not a general deck interface.</p>
+      <div class="doc-callout doc-callout--warn">
+        <p><strong>Optional engine scope.</strong> This manual covers the deck records accepted by the optional in-house R&amp;D engine's generic <code>run_deck.py</code> driver. Historical fixtures such as <code>run_spe1.py</code> have their own fixed model and command-line options; they are not a general deck interface. This is not documentation of a simulator replacement, and benchmark parity is not a product requirement or roadmap gate. The commercial assurance audit can read delivered Eclipse/OPM-format runs without this engine — see the <a href="/docs/engine/index.html">assurance guide</a>.</p>
       </div>
 
       <section id="about">
         <h2>1. About this manual</h2>
         <p>The input is an Eclipse-style data deck. The parser is intentionally strict: a record that the solver cannot honour raises a model or schedule error instead of being ignored. That behaviour is part of the safety model, because a silently ignored keyword can produce a plausible but wrong run.</p>
-        <p>The supported subset is a single <code>FIELD</code>-unit case with one PVT/relperm/rock region, Cartesian or corner-point geometry, hydrostatic equilibrium, simple wells and a <code>TSTEP</code> or <code>START</code>/<code>DATES</code> schedule. It is not a complete Eclipse input implementation.</p>
+        <p>The supported subset is a single <code>FIELD</code>-unit case with one PVT/relperm/rock region, Cartesian or corner-point geometry, hydrostatic equilibrium, simple wells and a <code>TSTEP</code> or <code>START</code>/<code>DATES</code> schedule. It is not a complete Eclipse input implementation and makes no parity claim.</p>
         <p>Each entry below states the record data, defaults and restrictions. Record items are numbered from 1. A defaulted item is written with the Eclipse <code>n*</code> convention, for example <code>1*</code> for one defaulted item.</p>
       </section>
 
@@ -405,7 +405,7 @@ python3 run_deck.py --deck fixtures/mini_blackoil.DATA \
         <pre><code>python3 run_deck.py --deck case.DATA \
   --egrid case.EGRID --grid-cache /tmp/haql-grid-cache \
   --T 30 --json /tmp/case.json</code></pre>
-        <p>Read the JSON <code>status</code> and <code>qc</code> block first, then the <code>history</code> and <code>warnings</code>. Every record carries per-well phase rates; add <code>--well-detail</code> to record each connection's cell, I/J/K, Peaceman index, cell pressure, flowing pressure, drawdown and signed phase rates. A completed run is not a validated run; the comparison status is in the <a href="/docs/engine/technical-reference.html#verification">Technical Description</a>.</p>
+        <p>Read the JSON <code>status</code> and <code>qc</code> block first, then the <code>history</code> and <code>warnings</code>. Every record carries per-well phase rates; add <code>--well-detail</code> to record each connection's cell, I/J/K, Peaceman index, cell pressure, flowing pressure, drawdown and signed phase rates. A completed run is not a validated run; the published R&amp;D comparison record is in the <a href="/docs/engine/technical-reference.html#verification">Technical Description</a>.</p>
         <p>Verify the per-step record hash chain before citing a JSON:</p>
         <pre><code>python3 run_deck.py --verify-chain /tmp/mini.json</code></pre>
         <p>This detects an edited record or a truncated chain. Each record also stores a <code>state_sha256</code> over the raw physical state; two independent runs can be compared on those hashes even when their printed rates agree:</p>
@@ -421,7 +421,7 @@ python3 run_deck.py --deck fixtures/mini_blackoil.DATA \
 
       <div class="doc-pager">
         <a href="/docs/engine/technical-reference.html">← Technical Description</a>
-        <a href="/docs/engine/index.html">Plain-language guide →</a>
+        <a href="/docs/engine/index.html">Assurance guide →</a>
       </div>
     </article>
   </div>
@@ -430,7 +430,7 @@ python3 run_deck.py --deck fixtures/mini_blackoil.DATA \
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr__bottom">
-      <p>© <span id="yr">2026</span> Haql Labs · Reference Manual RM-1.0</p>
+      <p>© <span id="yr">2026</span> Haql Labs · Optional engine R&amp;D · Reference Manual RM-1.0</p>
       <p><a href="/index.html">Home</a> · <a href="/haql-engine.html">haql-engine</a> · <a href="mailto:kunleaz100@gmail.com">Contact</a></p>
     </div>
   </div>
