@@ -68,7 +68,7 @@
       <p class="doc-meta">Assurance features: <code>verify/secondopinion.py</code>, <code>verify/ledger.py</code>, <code>engine/plot_fields.py</code> · Status: shipped · Current adapters: Eclipse/OPM-format decks, summaries and restarts; second opinion requires OPM Flow · Evidence: public SPE1 checks and tests</p>
 
       <div class="doc-callout">
-        <p><strong>Assurance feature note.</strong> This page covers shipped features around the delivered-run audit. It is not a claim of simulator-agnostic support, reserves certification or history-match/forecast-quality scoring; shipped history and forecast checks are bounded screening only. Start with the <a href="/docs/engine/index.html">assurance guide</a> for scope and limits.</p>
+        <p><strong>Assurance feature note.</strong> This page covers shipped features around the delivered-run audit. It is not a claim of simulator-agnostic support, reserves certification, optimization, revision ranking or history-match/forecast-quality scoring; shipped history coverage/misfit detail, baseline-vs-candidate revision comparisons and forecast checks are bounded screening only. Start with the <a href="/docs/engine/index.html">assurance guide</a> for scope and limits.</p>
       </div>
 
       <section id="second-opinion">
@@ -142,7 +142,7 @@ python3 -m unittest discover -p 'test_*.py'</code></pre>
           <li><strong>The ledger hash is tamper-evident, not a signature.</strong> Use a signing process when the record must be non-repudiable.</li>
           <li><strong>The field-map exporter is Cartesian and cell-centred.</strong> The solver accepts corner-point/EGRID geometry, but this map exporter does not yet render it; there are no flux vectors or streamlines.</li>
           <li><strong>Format-specific today.</strong> Current adapters read Eclipse/OPM-format decks, summaries and restarts; the product is not simulator-agnostic, and adapters for other simulators are not shipped. The second opinion requires OPM Flow on this machine.</li>
-          <li><strong>No history-match or forecast-quality scoring.</strong> The ledger can record a decision and its residual risk. Shipped history-comparison metrics and forecast screening are bounded checks, not a match-quality score, prediction-accuracy validation or uncertainty quantification; extended review and UQ evidence remain planned and are not shipped.</li>
+          <li><strong>No history-match or forecast-quality scoring.</strong> The ledger can record a decision and its residual risk. Shipped history coverage/misfit detail, baseline-vs-candidate revision comparisons and forecast screening are bounded checks, not optimization, revision ranking, a match-quality score, prediction-accuracy validation or uncertainty quantification; further forecast-quality review, revision optimization/ranking and UQ evidence remain planned and are not shipped.</li>
           <li><strong>No client pilot is claimed.</strong> The public evidence is SPE1 and the public Norne case; the first commercial step is a scoped paid design-partner pilot in which the customer runs the appliance locally.</li>
         </ul>
       </section>
