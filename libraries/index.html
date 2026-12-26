@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open-source libraries — 24 MIT Python &amp; C++ tools | Haql Labs</title>
+<meta name="description" content="Explore 24 MIT-licensed open-source libraries from Haql Labs for oil and gas data QC, reservoir engineering, well logs, seismic data, units and subsurface workflows. Python and C++, on PyPI and GitHub.">
+<link rel="canonical" href="https://haql-lab.github.io/libraries/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haql Labs">
+<meta property="og:title" content="Open-source libraries — 24 MIT Python &amp; C++ tools | Haql Labs">
+<meta property="og:description" content="Explore 24 MIT-licensed open-source libraries from Haql Labs for oil and gas data QC, reservoir engineering, well logs, seismic data, units and subsurface workflows. Python and C++, on PyPI and GitHub.">
+<meta property="og:url" content="https://haql-lab.github.io/libraries/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f2efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16140e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/libraries.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Haql Labs open-source libraries", "numberOfItems": 24, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://haql-lab.github.io/libraries/haql-qc/", "name": "haql-qc", "description": "Deterministic checks for missing, negative, duplicate and contradictory production records. Every finding cites a rule ID, source row and input SHA-256."}, {"@type": "ListItem", "position": 2, "url": "https://haql-lab.github.io/libraries/haql-closeout/", "name": "haql-closeout", "description": "Checks well tests against daily rates, downtime against production, field balance, date continuity, cumulative monotonicity, negatives and duplicates."}, {"@type": "ListItem", "position": 3, "url": "https://haql-lab.github.io/libraries/haql-45q/", "name": "haql-45q", "description": "Turns capture, injection, monitoring and lab CSVs into a deterministic certification pack with statutory credit rates and an offline-verifiable bundle."}, {"@type": "ListItem", "position": 4, "url": "https://haql-lab.github.io/libraries/haql-emission/", "name": "haql-emission", "description": "Recomputes flare and vent emissions from activity data, checks reporting coverage and calculates EU ETS allowance positions with row-level evidence."}, {"@type": "ListItem", "position": 5, "url": "https://haql-lab.github.io/libraries/haql-rrc/", "name": "haql-rrc", "description": "Checks production exports before they are filed with the Railroad Commission, with per-rule findings, calendar math and weighted penalty exposure."}, {"@type": "ListItem", "position": 6, "url": "https://haql-lab.github.io/libraries/haql-dataroom/", "name": "haql-dataroom", "description": "Cross-checks the seller's acquisition package before a deal closes and writes an offline red-flag sheet with row-level evidence."}, {"@type": "ListItem", "position": 7, "url": "https://haql-lab.github.io/libraries/haql-rs/", "name": "haql-rs", "description": "PINN reservoir engine for single-phase, black-oil two-phase and three-phase waterflood models, with ECLIPSE import and validation benchmarks."}, {"@type": "ListItem", "position": 8, "url": "https://haql-lab.github.io/libraries/haql-pyres/", "name": "haql-pyres", "description": "Havlena-Odeh material balance, four analytical aquifer models, CO₂/H₂ storage estimates and Plotly charts for tank-style reservoir analysis."}, {"@type": "ListItem", "position": 9, "url": "https://haql-lab.github.io/libraries/haql-pvt/", "name": "haql-pvt", "description": "Standing, Vasquez-Beggs, Beggs-Robinson, Papay and Lee-Gonzalez-Eakin correlations for oil, gas and water properties."}, {"@type": "ListItem", "position": 10, "url": "https://haql-lab.github.io/libraries/haql-pipesim/", "name": "haql-pipesim", "description": "Beggs-Brill multiphase flow, Vogel and straight-line IPR, Forchheimer inflow, tubing traverses and VLP curves."}, {"@type": "ListItem", "position": 11, "url": "https://haql-lab.github.io/libraries/haql-forecast/", "name": "haql-forecast", "description": "Fit Arps (exponential, hyperbolic, harmonic) and Duong decline models to monthly production and estimate EUR from the CLI or Python."}, {"@type": "ListItem", "position": 12, "url": "https://haql-lab.github.io/libraries/haql-history-match/", "name": "haql-history-match", "description": "Search porosity, permeability and initial pressure against observed pressures and saturation with PSO or brute-force grids, writing ranked fits to CSV."}, {"@type": "ListItem", "position": 13, "url": "https://haql-lab.github.io/libraries/haql-resopt/", "name": "haql-resopt", "description": "PSO, genetic and gradient optimisation for well placement, rate allocation and BHP control with NPV and recovery objectives."}, {"@type": "ListItem", "position": 14, "url": "https://haql-lab.github.io/libraries/haql-moho/", "name": "haql-moho", "description": "3D gravity and magnetic prism forward modelling, Tikhonov-regularized gravity inversion, FFT grid tools, visualisation and a CLI."}, {"@type": "ListItem", "position": 15, "url": "https://haql-lab.github.io/libraries/haql-units/", "name": "haql-units", "description": "Converts field and SI units through module functions or a generic `convert()` API, with dimension-checked quantities and cited conversion factors."}, {"@type": "ListItem", "position": 16, "url": "https://haql-lab.github.io/libraries/haql-coords/", "name": "haql-coords", "description": "Minimum curvature trajectories, vertical section, DLS QC, UTM/lat-lon conversion and deterministic SHA-256 survey certificates."}, {"@type": "ListItem", "position": 17, "url": "https://haql-lab.github.io/libraries/haql-lasio/", "name": "haql-lasio", "description": "Parse LAS 2.0 headers, curve definitions and ASCII data with wrapped-line, null-value and EBCDIC support."}, {"@type": "ListItem", "position": 18, "url": "https://haql-lab.github.io/libraries/haql-segy/", "name": "haql-segy", "description": "Read SEG-Y textual headers, binary headers, trace headers and samples with IBM float, integer and IEEE float formats."}, {"@type": "ListItem", "position": 19, "url": "https://haql-lab.github.io/libraries/haql-wireline/", "name": "haql-wireline", "description": "Zero-dependency functions for shale volume, porosity, water saturation, permeability and net-pay cutoffs."}, {"@type": "ListItem", "position": 20, "url": "https://haql-lab.github.io/libraries/haql-copilot/", "name": "haql-copilot", "description": "FastAPI dashboard around the haql PINN engine: train a baseline, run what-if rate scenarios and compare pressure and saturation results."}, {"@type": "ListItem", "position": 21, "url": "https://haql-lab.github.io/libraries/haql-web/", "name": "haql-web", "description": "Adjust rock, pressure and well controls in a local Streamlit UI, run haql-rs and inspect pressure/saturation heatmaps and well results."}, {"@type": "ListItem", "position": 22, "url": "https://haql-lab.github.io/libraries/haql-insight/", "name": "haql-insight", "description": "Click CLI and Textual TUI for profiling, anomaly detection, pattern discovery, correlation and forecasting on CSV and Parquet pipeline data."}, {"@type": "ListItem", "position": 23, "url": "https://haql-lab.github.io/libraries/haql-insight-cpp/", "name": "haql-insight-cpp", "description": "Data classification for PII and secrets, encrypted vault, DataFrame query engine, sandboxing, redaction and audit logging in one C++17 binary."}, {"@type": "ListItem", "position": 24, "url": "https://haql-lab.github.io/libraries/haql-memory/", "name": "haql-memory", "description": "One self-contained header for projects, entities, relations, events and artifacts in a single JSON graph file, plus a small CLI."}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="brand" href="/libraries/" aria-label="Haql Labs — open-source libraries">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" focusable="false"><rect width="32" height="32" rx="7" fill="#0B1B33"/><path fill="#F6F4EE" d="M6.5 8.6 L10.5 7.75 L10.5 24.25 L6.5 23.4 Z"/><path fill="#F6F4EE" d="M21.5 7.75 L25.5 8.6 L25.5 23.4 L21.5 24.25 Z"/><path d="M3.6 18.75 C 9.9 18.75, 11.4 15.6, 16 15.6 C 20.6 15.6, 22.1 12.9, 28.4 12.9" fill="none" stroke="#4F9BFF" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+      <span class="brand__word">haql<span class="brand__lab">Labs</span></span>
+      <span class="lib-brand-tag">open source</span>
+    </a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="nav" aria-label="Open-source libraries">
+      <a href="/libraries/" aria-current="page">Catalogue</a>
+      <a href="/libraries/#start">Quick start</a>
+      <a href="/libraries/#principles">Principles</a>
+      <a href="/docs/index.html">Guides</a>
+      <a href="https://github.com/haql-lab" rel="noopener">GitHub</a>
+      <a class="nav__cta" href="/index.html">Haql Labs ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="lib-hero">
+    <div class="wrap lib-hero__in">
+      <div class="lib-hero__copy">
+        <p class="hero__kicker">Haql Labs · Open-source libraries</p>
+        <h1>Field-tested code,<br><em>open by default.</em></h1>
+        <p class="lede">24 MIT-licensed Python and C++ libraries for production data QC, reservoir engineering, well logs, seismic data and subsurface workflows. Install from PyPI or build from source — no vendor lock-in, no telemetry, no requirement to use the rest of the suite.</p>
+        <div class="cta">
+          <a class="btn btn--p" href="#catalogue">Browse the catalogue</a>
+          <a class="btn btn--s" href="#start">Quick start</a>
+          <a class="btn btn--s" href="https://github.com/haql-lab" rel="noopener">GitHub ↗</a>
+        </div>
+        <ul class="proof">
+          <li>24 libraries under MIT</li>
+          <li>20 Python · 4 C++</li>
+          <li>PyPI + source builds</li>
+          <li>Local-first core, offline</li>
+        </ul>
+      </div>
+      <div class="panel lib-hero__panel">
+        <div class="panel__bar"><span class="dot"></span><span>quick start — from the terminal</span></div>
+        <pre class="panel__body">$ pip install haql-units
+$ python
+&gt;&gt;&gt; from haql_units import convert
+&gt;&gt;&gt; convert(100, "bbl", "m3")
+15.8987294928
+
+$ pip install haql-qc
+$ haql-qc -i production.csv \
+    --well-column WELL_BORE_CODE \
+    --date-column DATEPRD -r audit.json
+
+# C++ packages compile during pip install
+$ pip install haql-rs haql-memory \
+    haql-resopt haql-insight-cpp</pre>
+        <p class="panel__cap">Most Python packages use only the standard library; see each library page for runtime and system prerequisites.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lib-ledger" aria-label="Catalogue summary">
+    <div class="wrap">
+      <dl class="lib-stats">
+        <div><dt>Libraries</dt><dd>24</dd></div>
+        <div><dt>Languages</dt><dd>20 Python · 4 C++</dd></div>
+        <div><dt>License</dt><dd>MIT</dd></div>
+        <div><dt>On PyPI</dt><dd>9 live · 15 queued</dd></div>
+      </dl>
+      <p class="lib-rollout"><span class="lib-rollout__dot" aria-hidden="true"></span><b>PyPI rollout in progress:</b> 9 packages are live now; the remaining 15 are staged for the current PyPI rollout. Every library is available from source on GitHub today. Pending packages are marked <span class="lib-chip lib-chip--pending">PyPI queued</span> in the catalogue.</p>
+    </div>
+  </section>
+
+  <section class="lib-cat" id="catalogue">
+    <div class="wrap">
+      <div class="lib-sec__head">
+        <p class="kicker"><b>01</b> Catalogue</p>
+        <h2>Twenty-four libraries. One per job.</h2>
+        <p class="lede">Filter by domain or search for a package, file format or task. Each page carries install commands, a quick start and the current scope limits.</p>
+      </div>
+      <div class="lib-controls">
+        <label class="lib-search" for="lib-search">
+          <span class="visually-hidden">Search libraries</span>
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="lib-search" type="search" placeholder="Search package, task or keyword…" autocomplete="off" spellcheck="false">
+          <kbd class="lib-kbd" aria-hidden="true">/</kbd>
+        </label>
+        <div class="lib-filters" role="group" aria-label="Filter by category">
+          <button type="button" class="lib-filter is-active" data-filter="all" aria-pressed="true">All <span>24</span></button>
+          <button type="button" class="lib-filter" data-filter="data-qc" aria-pressed="false">Data QC &amp; compliance <span>6</span></button>
+          <button type="button" class="lib-filter" data-filter="reservoir" aria-pressed="false">Reservoir &amp; geoscience <span>8</span></button>
+          <button type="button" class="lib-filter" data-filter="well-data" aria-pressed="false">Well &amp; seismic data <span>5</span></button>
+          <button type="button" class="lib-filter" data-filter="tooling" aria-pressed="false">Interfaces &amp; data intelligence <span>5</span></button>
+        </div>
+      </div>
+      <p class="lib-result" id="lib-result" aria-live="polite">Showing all 24 libraries.</p>
+      <div class="lib-groups" id="lib-groups">
+      <section class="lib-group" id="data-qc" data-cat="data-qc">
+        <div class="lib-group__head">
+          <div><h3>Data QC &amp; compliance</h3><p>Row-level checks, cross-file reconciliations and evidence packs for production, emissions, acquisitions and regulatory filings.</p></div>
+          <span class="lib-group__count">6 libraries</span>
+        </div>
+        <div class="lib-grid">
+          <a class="lib-card" href="/libraries/haql-qc/" data-cat="data-qc" data-lang="python" data-search="haql-qc haql-qc row-level production data qc with an audit trail a reviewer can verify without rerunning the tool. deterministic checks for missing, negative, duplicate and contradictory production records. every finding cites a rule id, source row and input sha-256. data qc &amp; compliance python python 3.9+ · standard library 0.5.0 stable rule ids with severities and json/jsonl output, including duplicate well-days, negative rates, meter rollover, date gaps, shut-in contradictions, implausible rates and cumulative jumps. read-only by design: source files are hashed with sha-256 and never rewritten. declared units and schema-aware column detection, including messy operator exports. optional ed25519 attestation: sign a run and let a third party verify the report against the published key hash. optional xlsx input via `haql-qc[xlsx]`; csv/json workflows use the standard library only. validated against the volve daily export (15,634 rows, 80 findings) and monthly export (526 rows, clean). findings are advisory; source data is not corrected. `--require-license` is an opt-in signed-token check for token workflows; without it the cli runs normally.">
+            <div class="lib-card__top"><h4>haql-qc</h4><span class="lib-chip lib-chip--live">PyPI live</span></div>
+            <span class="lib-card__tag">Row-level production data QC with an audit trail a reviewer can verify without rerunning the tool.</span>
+            <span class="lib-card__sum">Deterministic checks for missing, negative, duplicate and contradictory production records. Every finding cites a rule ID, source row and input SHA-256.</span>
+            <span class="lib-card__meta"><span>Python</span><span>v0.5.0</span><span>MIT</span></span>
+            <span class="lib-card__more">Explore library <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="lib-card" href="/libraries/haql-closeout/" data-cat="data-qc" data-lang="python" data-search="haql-closeout haql-closeout month-end closeout qc that checks whether the month ties together before it is locked. checks well tests against daily rates, downtime against production, field balance, date continuity, cumulative monotonicity, negatives and duplicates. data qc &amp; compliance python python 3.9+ · standard library 0.1.0 seven named checks: well-test vs daily, downtime vs production, date continuity, field balance, decreasing cumulatives, negative rates and duplicates. deterministic json report with source-row citations and an optional ed25519-signed attestation. column discovery and explicit unit declarations. cli controls for `--list-rules`, `--columns`, `--fail-on` and ci-friendly exit codes. a crashed rule exits non-zero and is recorded under `rule_errors`; a partial audit is never reported as clean. checks are read-only and advisory; they never rewrite production data. designed for monthly csv exports; see the guide for expected columns and thresholds.">
+            <div class="lib-card__top"><h4>haql-closeout</h4><span class="lib-chip lib-chip--live">PyPI live</span></div>
+            <span class="lib-card__tag">Month-end closeout QC that checks whether the month ties together before it is locked.</span>
+            <span class="lib-card__sum">Checks well tests against daily rates, downtime against production, field balance, date continuity, cumulative monotonicity, negatives and duplicates.</span>
+            <span class="lib-card__meta"><span>Python</span><span>v0.1.0</span><span>MIT</span></span>
+            <span class="lib-card__more">Explore library <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="lib-card" href="/libraries/haql-45q/" data-cat="data-qc" data-lang="python" data-search="haql-45q haql-45q 45q carbon-sequestration mrv packager: mass balance, subpart rr readiness and credit schedule. turns capture, injection, monitoring and lab csvs into a deterministic certification pack with statutory credit rates and an offline-verifiable bundle. data qc &amp; compliance python python 3.9+ · standard library 0.1.0 annual mass balance (`captured − injected − emissions ≈ 0`) with per-facility checks. storage formation consistency, leak-event detection and emission tolerance. subpart rr quarterly coverage, mva plan checks and reporting-deadline clock. 12-year credit window with post-ira ($85 / $60 / $180) and inflation-adjusted pre-ira rate schedules. form-8933-ready `credits.csv`, a self-contained html certification pack and an ed25519-signed inspection bundle verifiable offline. credit rates are statutory values from §45q as amended by the inflation reduction act (2022); pre-ira figures use irs-published annual amounts. not tax advice. missing subpart rr filing fields produce an unverified-filing finding rather than a positive claim that no report exists.">
+            <div class="lib-card__top"><h4>haql-45q</h4><span class="lib-chip lib-chip--live">PyPI live</span></div>
+            <span class="lib-card__tag">45Q carbon-sequestration MRV packager: mass balance, Subpart RR readiness and credit schedule.</span>
+            <span class="lib-card__sum">Turns capture, injection, monitoring and lab CSVs into a deterministic certification pack with statutory credit rates and an offline-verifiable bundle.</span>
+            <span class="lib-card__meta"><span>Python</span><span>v0.1.0</span><span>MIT</span></span>
+            <span class="lib-card__more">Explore library <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="lib-card" href="/libraries/haql-emission/" data-cat="data-qc" data-lang="python" data-search="haql-emission haql-emission emissions mrv packager for ghg inventories and eu ets allowance positions. recomputes flare and vent emissions from activity data, checks reporting coverage and calculates eu ets allowance positions with row-level evidence. data qc &amp; compliance python python 3.9+ · standard library 0.1.0 activity-to-inventory mass balance with row-level findings. independent flare and vent quantification from flow/volume inputs and standard emission factors. reporting coverage checks using ghgrp-style premises; ghgrp facilities do not run eu ets tests. eu ets allowance position with configurable excess-emissions penalty rate (directive 2003/87/ec art. 16(3), default €100/t). ar4, ar5 and ar6 global-warming-potential sets selectable by configuration; json/html pack and `--fail-on` exit threshold. eu ets allowance and penalty rules run only when `scheme` is `ets`; a ghgrp facility reports them as not applicable. an unrecognised `gwp_set` produces `em230`; missing filing fields for a past march 31 deadline produce `em220` (unverified filing), not a claim that no report exists.">
+            <div class="lib-card__top"><h4>haql-emission</h4><span class="lib-chip lib-chip--pending">PyPI queued</span></div>
+            <span class="lib-card__tag">Emissions MRV packager for GHG inventories and EU ETS allowance positions.</span>
+            <span class="lib-card__sum">Recomputes flare and vent emissions from activity data, checks reporting coverage and calculates EU ETS allowance positions with row-level evidence.</span>
+            <span class="lib-card__meta"><span>Python</span><span>v0.1.0</span><span>MIT</span></span>
+            <span class="lib-card__more">Explore library <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="lib-card" href="/libraries/haql-rrc/" data-cat="data-qc" data-lang="python" data-search="haql-rrc haql-rrc texas rrc production filing qc, deadline clock and fine exposure. checks production exports before they are filed with the railroad commission, with per-rule findings, calendar math and weighted penalty exposure. data qc &amp; compliance python python 3.9+ · haql-qc loader 0.1.0 per-rule production filing checks with column-role detection and row-level citations. reporting deadline clock, including month-rollover calendar math. fine-exposure calculation by rrc penalty category with optional operator-supplied rates. `--rule` filtering, `--text-column` suppression and ci-friendly exit codes. machine-readable `rrc-audit.json` plus a self-contained offline `rrc-audit.html`. built around texas rrc production-report conventions; confirm penalty rates and filing requirements with the commission or counsel. start with the demo directory to see accepted columns and report shape.">
+            <div class="lib-card__top"><h4>haql-rrc</h4><span class="lib-chip lib-chip--pending">PyPI queued</span></div>
+            <span class="lib-card__tag">Texas RRC production filing QC, deadline clock and fine exposure.</span>
+            <span class="lib-card__sum">Checks production exports before they are filed with the Railroad Commission, with per-rule findings, calendar math and weighted penalty exposure.</span>
+            <span class="lib-card__meta"><span>Python</span><span>v0.1.0</span><span>MIT</span></span>
+            <span class="lib-card__more">Explore library <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="lib-card" href="/libraries/haql-dataroom/" data-cat="data-qc" data-lang="python" data-search="haql-dataroom haql-dataroom a&amp;d dataroom qc across production, well master, rrc, revenue, tax, reserves and las headers. cross-checks the seller&#x27;s acquisition package before a deal closes and writes an offline red-flag sheet with row-level evidence. data qc &amp; compliance python python 3.9+ · standard library 0.1.0 cross-file rules `dr001`–`dr015` plus required-input reporting across seven input types. synonym-based header mapping and filename hints; explicit `--map` overrides take priority. well identity normalisation for texas api prefixes and text well ids. built-in demo package (`haql-dataroom demo`) and non-interactive batch mode for ci. machine-readable `dataroom-audit.json` and a self-contained offline html red-flag sheet. tuned against texas rrc conventions; other jurisdictions may need explicit column maps. las files are parsed header-only and read budgets bound large files. a missing required input is reported as `dr000_required_input_missing` rather than silently passing.">
+            <div class="lib-card__top"><h4>haql-dataroom</h4><span class="lib-chip lib-chip--live">PyPI live</span></div>
+            <span class="lib-card__tag">A&amp;D dataroom QC across production, well master, RRC, revenue, tax, reserves and LAS headers.</span>
+            <span class="lib-card__sum">Cross-checks the seller&#x27;s acquisition package before a deal closes and writes an offline red-flag sheet with row-level evidence.</span>
+            <span class="lib-card__meta"><span>Python</span><span>v0.1.0</span><span>MIT</span></span>
+            <span class="lib-card__more">Explore library <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </section>
+      <section class="lib-group" id="reservoir" data-cat="reservoir">
+        <div class="lib-group__head">
+          <div><h3>Reservoir &amp; geoscience</h3><p>Simulation, tank modelling, PVT, flow assurance, decline curves, history matching, optimisation and potential-fields inversion.</p></div>
+          <span class="lib-group__count">8 libraries</span>
+        </div>
+        <div class="lib-grid">
+          <a class="lib-card" href="/libraries/haql-rs/" data-cat="reservoir" data-lang="c++" data-search="haql-rs haql-rs physics-informed neural-network reservoir simulator in one static c++ binary. pinn reservoir engine for single-phase, black-oil two-phase and three-phase waterflood models, with eclipse import and validation benchmarks. reservoir &amp; geoscience c++ c++20 · cmake ≥ 3.20 · static binary 0.1.6 single-phase, two-phase black-oil and three-phase waterflood physics. custom autograd tape, branched mlp, tanh activations and adam optimiser written from scratch. one static binary on one cpu thread, fully offline; no external ml libraries. cli commands for the interactive assistant, training, point prediction, validation and status. eclipse deck import, csv export and configurable well, rock and fluid settings. research engine: the haql labs assurance guide separates independent delivered-run assurance from the optional in-house engine, which is labelled r&amp;d. check the current validation scope before relying on it for a project decision. the optional `haql-rs chat` command needs `haql_api_key`; simulation commands run locally. optional license-key management commands remain in the cli.">
+            <div class="lib-card__top"><h4>haql-rs</h4><span class="lib-chip lib-chip--pending">PyPI queued</span></div>
+            <span class="lib-card__tag">Physics-informed neural-network reservoir simulator in one static C++ binary.</span>
+            <span class="lib-card__sum">PINN reservoir engine for single-phase, black-oil two-phase and three-phase waterflood models, with ECLIPSE import and validation benchmarks.</span>
+            <span class="lib-card__meta"><span>C++</span><span>v0.1.6</span><span>MIT</span></span>
+            <span class="lib-card__more">Explore library <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="lib-card" href="/libraries/haql-pyres/" data-cat="reservoir" data-lang="python" data-search="haql-pyres haql-pyres single-cell (tank) reservoir modelling: material balance, aquifers, co₂ and h₂ storage. havlena-odeh material balance, four analytical aquifer models, co₂/h₂ storage estimates and plotly charts for tank-style reservoir analysis. reservoir &amp; geoscience python python 3.9+ · numpy, scipy, plotly 0.1.0 havlena-odeh oil and gas material-balance solver with pressure prediction. pot, schilthuis (steady-state), fetkovich (pseudo-steady) and van everdingen-hurst (unsteady radial, with superposition) aquifers. fluids: black oil (standing), dry gas (papay z), brine, co₂ (redlich-kwong) and h₂ (abel). co₂ storage capacity with trapping mechanism breakdown and pressure limits. h₂ cushion/working gas estimates, seasonal cycling and plotly charts for pressure, influx, drive indices, p/z and storage. tank models only: no spatial grid or 3d flow. use `haql-rs` for the pinn field solver. the active repository is `haql-lab/haql-pyres`; the older duplicate `pyres` repository is archived.">
+            <div class="lib-card__top"><h4>haql-pyres</h4><span class="lib-chip lib-chip--pending">PyPI queued</span></div>
+            <span class="lib-card__tag">Single-cell (tank) reservoir modelling: material balance, aquifers, CO₂ and H₂ storage.</span>
+            <span class="lib-card__sum">Havlena-Odeh material balance, four analytical aquifer models, CO₂/H₂ storage estimates and Plotly charts for tank-style reservoir analysis.</span>
+            <span class="lib-card__meta"><span>Python</span><span>v0.1.0</span><span>MIT</span></span>
+            <span class="lib-card__more">Explore library <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="lib-card" href="/libraries/haql-pvt/" data-cat="reservoir" data-lang="python" data-search="haql-pvt haql-pvt black-oil pvt correlations with zero dependencies. standing, vasquez-beggs, beggs-robinson, papay and lee-gonzalez-eakin correlations for oil, gas and water properties. reservoir &amp; geoscience python python 3.9+ · standard library 0.1.0 solution gor: standing (1947) and vasquez-beggs (1980). bubble point and oil fvf: standing and vasquez-beggs. oil viscosity: beggs-robinson (1975); gas viscosity: lee-gonzalez-eakin (1966). z-factor: papay (1968); gas fvf derived from z. water properties (bw, cw, cf, μw) via mccain / hall. zero third-party dependencies. correlations are empirical fits: check each correlation&#x27;s validity range and the units table in the repository readme. oil temperature is entered in °f, gas temperature in °r; pressures are psia.">
+            <div class="lib-card__top"><h4>haql-pvt</h4><span class="lib-chip lib-chip--live">PyPI live</span></div>
+            <span class="lib-card__tag">Black-oil PVT correlations with zero dependencies.</span>
+            <span class="lib-card__sum">Standing, Vasquez-Beggs, Beggs-Robinson, Papay and Lee-Gonzalez-Eakin correlations for oil, gas and water properties.</span>
+            <span class="lib-card__meta"><span>Python</span><span>v0.1.0</span><span>MIT</span></span>
+            <span class="lib-card__more">Explore library <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="lib-card" href="/libraries/haql-pipesim/" data-cat="reservoir" data-lang="python" data-search="haql-pipesim haql-pipesim multiphase flow, inflow performance and tubing lift curves in pure python. beggs-brill multiphase flow, vogel and straight-line ipr, forchheimer inflow, tubing traverses and vlp curves. reservoir &amp; geoscience python python 3.9+ · standard library 0.1.0 beggs-brill (1973) inclined-pipe holdup, flow pattern and pressure gradient. vogel (1968) solution-gas-drive ipr and straight-line pi inflow. forchheimer ipr with a chen (1979) friction factor. tubing pressure traverse from wellhead to bottomhole and vlp curve generation. plain python calls returning dicts and lists; zero third-party dependencies. correlation-based screening library, not a network simulator; check unit conventions and validity limits in the repository readme. the repository includes a sample tubing-traverse script that passes in the release check.">
+            <div class="lib-card__top"><h4>haql-pipesim</h4><span class="lib-chip lib-chip--live">PyPI live</span></div>
+            <span class="lib-card__tag">Multiphase flow, inflow performance and tubing lift curves in pure Python.</span>
+            <span class="lib-card__sum">Beggs-Brill multiphase flow, Vogel and straight-line IPR, Forchheimer inflow, tubing traverses and VLP curves.</span>
+            <span class="lib-card__meta"><span>Python</span><span>v0.1.0</span><span>MIT</span></span>
+            <span class="lib-card__more">Explore library <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="lib-card" href="/libraries/haql-forecast/" data-cat="reservoir" data-lang="python" data-search="haql-forecast haql-forecast decline-curve analysis with arps and duong models. fit arps (exponential, hyperbolic, harmonic) and duong decline models to monthly production and estimate eur from the cli or python. reservoir &amp; geoscience python python 3.9+ · standard library 0.1.0 arps exponential, hyperbolic and harmonic models. duong model for shale and tight wells. eur and effective decline estimates. cli with model selection and csv export (`-m arps|duong|all`, `-o`). python api (`fit_arps`, `fit_duong`) returning fitted parameters and eur. decline curves extrapolate observed trends; they are not a physics-based reservoir forecast. choose the model to match the well&#x27;s flow regime. the repository&#x27;s python usage script passes against the packaged code.">
+            <div class="lib-card__top"><h4>haql-forecast</h4><span class="lib-chip lib-chip--live">PyPI live</span></div>
+            <span class="lib-card__tag">Decline-curve analysis with Arps and Duong models.</span>
+            <span class="lib-card__sum">Fit Arps (exponential, hyperbolic, harmonic) and Duong decline models to monthly production and estimate EUR from the CLI or Python.</span>
+            <span class="lib-card__meta"><span>Python</span><span>v0.1.0</span><span>MIT</span></span>
+            <span class="lib-card__more">Explore library <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="lib-card" href="/libraries/haql-history-match/" data-cat="reservoir" data-lang="python" data-search="haql-history-match haql-history-match history-matching assistant for haql-rs using pso or grid search. search porosity, permeability and initial pressure against observed pressures and saturation with pso or brute-force grids, writing ranked fits to csv. reservoir &amp; geoscience python python 3.9+ · pyyaml · needs haql-rs 0.1.0 pso or brute-force grid search over porosity, permeability and initial pressure ranges. weighted misfit across injector pressure, producer pressure and producer gas saturation. yaml config or flag-only runs; budget controls for pinn epochs, collocation points, swarm size and iterations. best-first csv results with one row per candidate evaluation. reusable `hm` modules for engine wrapping, optimiser, misfit and result i/o. history matching is non-unique: ranked parameter sets are candidates to inspect, not calibrated truth. built on the research `haql-rs` pinn engine; runtimes and convergence depend on the chosen simulation budget.">
+            <div class="lib-card__top"><h4>haql-history-match</h4><span class="lib-chip lib-chip--pending">PyPI queued</span></div>
+            <span class="lib-card__tag">History-matching assistant for haql-rs using PSO or grid search.</span>
+            <span class="lib-card__sum">Search porosity, permeability and initial pressure against observed pressures and saturation with PSO or brute-force grids, writing ranked fits to CSV.</span>
+            <span class="lib-card__meta"><span>Python</span><span>v0.1.0</span><span>MIT</span></span>
+            <span class="lib-card__more">Explore library <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="lib-card" href="/libraries/haql-resopt/" data-cat="reservoir" data-lang="c++" data-search="haql-resopt resopt well-placement and rate-allocation optimisation in c++20. pso, genetic and gradient optimisation for well placement, rate allocation and bhp control with npv and recovery objectives. reservoir &amp; geoscience c++ c++20 · cmake ≥ 3.20 · library 0.1.0 2d/3d well-placement and rate-allocation problem formulations. objectives for net present value and recovery factor. constraints for well spacing, bhp limits and voidage replacement. particle swarm, genetic algorithm and gradient-based optimisers. optional coupling to the haql core when `haql_dir` is set; standalone examples otherwise. library only (no command-line program); see `examples/` for well-placement, rate-allocation and minimal pso programs. haql coupling is optional; standalone builds do not require the simulator.">
+            <div class="lib-card__top"><h4>haql-resopt</h4><span class="lib-chip lib-chip--pending">PyPI queued</span></div>
+            <span class="lib-card__tag">Well-placement and rate-allocation optimisation in C++20.</span>
+            <span class="lib-card__sum">PSO, genetic and gradient optimisation for well placement, rate allocation and BHP control with NPV and recovery objectives.</span>
+            <span class="lib-card__meta"><span>C++</span><span>v0.1.0</span><span>MIT</span></span>
+            <span class="lib-card__more">Explore library <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="lib-card" href="/libraries/haql-moho/" data-cat="reservoir" data-lang="python" data-search="haql-moho moho gravity and magnetic potential-fields tools: prism forward models, regularized inversion and grid processing. 3d gravity and magnetic prism forward modelling, tikhonov-regularized gravity inversion, fft grid tools, visualisation and a cli. reservoir &amp; geoscience python python 3.9+ · numpy, scipy, matplotlib, click 0.1.0 3d gravity forward modelling of rectangular prisms (plouff 1976; nagy et al. 2000). total-field magnetic anomaly modelling from magnetized prisms. damped least-squares gravity inversion with tikhonov regularization, smoothness constraints, bounds and reference models. fft grid processing: upward continuation and vertical derivatives. visualisation plus a `moho` cli and sedimentary-basin / salt-dome examples. current inversion is gravity; magnetic inversion, depth weighting, lp-norm and structural constraints are listed as roadmap items in the repository readme. pypi package `haql-moho`; github repository `haql-lab/moho`; cli command `moho`.">
+            <div class="lib-card__top"><h4>haql-moho</h4><span class="lib-chip lib-chip--pending">PyPI queued</span></div>
+            <span class="lib-card__tag">Gravity and magnetic potential-fields tools: prism forward models, regularized inversion and grid processing.</span>
+            <span class="lib-card__sum">3D gravity and magnetic prism forward modelling, Tikhonov-regularized gravity inversion, FFT grid tools, visualisation and a CLI.</span>
+            <span class="lib-card__meta"><span>Python</span><span>v0.1.0</span><span>MIT</span></span>
+            <span class="lib-card__more">Explore library <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </section>
+      <section class="lib-group" id="well-data" data-cat="well-data">
+        <div class="lib-group__head">
+          <div><h3>Well &amp; seismic data</h3><p>Readers, petrophysics, directional survey geometry and units for the files engineers already have.</p></div>
+          <span class="lib-group__count">5 libraries</span>
+        </div>
+        <div class="lib-grid">
+          <a class="lib-card" href="/libraries/haql-units/" data-cat="well-data" data-lang="python" data-search="haql-units haql-units zero-dependency oil &amp; gas unit conversion with provenance. converts field and si units through module functions or a generic `convert()` api, with dimension-checked quantities and cited conversion factors. well &amp; seismic data python python 3.9+ · standard library 0.1.0 module-level helpers for length, volume, pressure, permeability, viscosity, temperature, gradient, mass and area. generic `convert(value, from_unit, to_unit)` api for ad-hoc conversions. conversion provenance records the exact factor, base unit, standard and citation (for example nist sp 811). dimension-checked `quantity` arithmetic that raises `typeerror` on mismatched dimensions. python 3.9+ standard library only; no numpy or pandas requirement. conversion factors are explicit; units are never inferred from column names. the test suite checks conversions against nist sp 811 references.">
+            <div class="lib-card__top"><h4>haql-units</h4><span class="lib-chip lib-chip--live">PyPI live</span></div>
+            <span class="lib-card__tag">Zero-dependency oil &amp; gas unit conversion with provenance.</span>
+            <span class="lib-card__sum">Converts field and SI units through module functions or a generic <code>convert()</code> API, with dimension-checked quantities and cited conversion factors.</span>
+            <span class="lib-card__meta"><span>Python</span><span>v0.1.0</span><span>MIT</span></span>
+            <span class="lib-card__more">Explore library <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="lib-card" href="/libraries/haql-coords/" data-cat="well-data" data-lang="python" data-search="haql-coords haql-coords directional survey geometry, wgs84 utm conversion and as-drilled survey certificates. minimum curvature trajectories, vertical section, dls qc, utm/lat-lon conversion and deterministic sha-256 survey certificates. well &amp; seismic data python python 3.9+ · standard library 0.1.0 minimum curvature well path from `surveystation` lists. dog-leg severity and inclination/azimuth/depth checks with configurable dls limits in `check_survey()`. vertical section along a target azimuth. wgs84 lat/lon ↔ utm conversion with zone exceptions for norway and svalbard. deterministic as-drilled `survey_certificate()` with sha-256 checksum. same stations in produce a byte-identical certificate; changing any station changes the checksum. utm conversion uses wgs84 and includes the standard norway (32v) and svalbard zone exceptions.">
+            <div class="lib-card__top"><h4>haql-coords</h4><span class="lib-chip lib-chip--live">PyPI live</span></div>
+            <span class="lib-card__tag">Directional survey geometry, WGS84 UTM conversion and as-drilled survey certificates.</span>
+            <span class="lib-card__sum">Minimum curvature trajectories, vertical section, DLS QC, UTM/lat-lon conversion and deterministic SHA-256 survey certificates.</span>
+            <span class="lib-card__meta"><span>Python</span><span>v0.1.0</span><span>MIT</span></span>
+            <span class="lib-card__more">Explore library <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="lib-card" href="/libraries/haql-lasio/" data-cat="well-data" data-lang="python" data-search="haql-lasio haql-lasio zero-dependency las 2.0 well-log reader. parse las 2.0 headers, curve definitions and ascii data with wrapped-line, null-value and ebcdic support. well &amp; seismic data python python 3.9+ · standard library 0.1.0 parses las 2.0 sections and curve definitions. space- or comma-delimited ascii data with wrapped lines and null values. ebcdic text-header decoding. simple api: `lasreader(path).read()`, `curve_names()`, `depth()`, `values(name)`. zero third-party dependencies; returns plain dicts and lists. las 2.0 only; las 3.0 is not supported. returns plain python data, so it composes directly with `haql-wireline` calculations.">
+            <div class="lib-card__top"><h4>haql-lasio</h4><span class="lib-chip lib-chip--pending">PyPI queued</span></div>
+            <span class="lib-card__tag">Zero-dependency LAS 2.0 well-log reader.</span>
+            <span class="lib-card__sum">Parse LAS 2.0 headers, curve definitions and ASCII data with wrapped-line, null-value and EBCDIC support.</span>
+            <span class="lib-card__meta"><span>Python</span><span>v0.1.0</span><span>MIT</span></span>
+            <span class="lib-card__more">Explore library <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="lib-card" href="/libraries/haql-segy/" data-cat="well-data" data-lang="python" data-search="haql-segy haql-segy zero-dependency seg-y seismic file reader. read seg-y textual headers, binary headers, trace headers and samples with ibm float, integer and ieee float formats. well &amp; seismic data python python 3.9+ · standard library 0.1.0 textual header, binary header dictionary, trace headers and sample data. sample formats: ibm float (1), 4-byte integer (2), ieee float (5). `read()` for full traces and `read_trace_headers()` for fast header-only access. `generate_sample_segy()` for creating test files. zero third-party dependencies; python 3.9+. read-only reader: no seismic processing or general seg-y writing (the sample-file generator is for tests). supports sample format codes 1, 2 and 5; other seg-y format codes are not decoded.">
+            <div class="lib-card__top"><h4>haql-segy</h4><span class="lib-chip lib-chip--pending">PyPI queued</span></div>
+            <span class="lib-card__tag">Zero-dependency SEG-Y seismic file reader.</span>
+            <span class="lib-card__sum">Read SEG-Y textual headers, binary headers, trace headers and samples with IBM float, integer and IEEE float formats.</span>
+            <span class="lib-card__meta"><span>Python</span><span>v0.1.0</span><span>MIT</span></span>
+            <span class="lib-card__more">Explore library <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="lib-card" href="/libraries/haql-wireline/" data-cat="well-data" data-lang="python" data-search="haql-wireline haql-wireline petrophysical evaluation from standard well-log curves. zero-dependency functions for shale volume, porosity, water saturation, permeability and net-pay cutoffs. well &amp; seismic data python python 3.9+ · standard library 0.1.0 vsh: linear, larionov old/new, clavier (1971) and steiber (1970). porosity: density, wyllie sonic, raymer-hunt-gardner, neutron, averages and vsh-corrected effective porosity. sw: archie, simandoux, indonesia and waxman-smits. permeability: timur (1968), morris-biggs (1967) and coates free-fluid / sw models. net-pay flag and net-thickness cutoffs with typical sandstone/carbonate starting points. correlation methods are screening tools: calibrate parameters and cutoffs to local rock and fluid data. the quick-start call sequence is exercised by the repository&#x27;s test script.">
+            <div class="lib-card__top"><h4>haql-wireline</h4><span class="lib-chip lib-chip--pending">PyPI queued</span></div>
+            <span class="lib-card__tag">Petrophysical evaluation from standard well-log curves.</span>
+            <span class="lib-card__sum">Zero-dependency functions for shale volume, porosity, water saturation, permeability and net-pay cutoffs.</span>
+            <span class="lib-card__meta"><span>Python</span><span>v0.1.0</span><span>MIT</span></span>
+            <span class="lib-card__more">Explore library <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </section>
+      <section class="lib-group" id="tooling" data-cat="tooling">
+        <div class="lib-group__head">
+          <div><h3>Interfaces &amp; data intelligence</h3><p>Local dashboards, terminal data-intelligence tools and C++ infrastructure for working with field data.</p></div>
+          <span class="lib-group__count">5 libraries</span>
+        </div>
+        <div class="lib-grid">
+          <a class="lib-card" href="/libraries/haql-copilot/" data-cat="tooling" data-lang="python" data-search="haql-copilot haql-copilot local-first well surveillance and what-if simulation dashboard. fastapi dashboard around the haql pinn engine: train a baseline, run what-if rate scenarios and compare pressure and saturation results. interfaces &amp; data intelligence python python 3.10+ · fastapi · needs haql-rs 0.1.0 dashboard plus `/status`, `/train`, `/whatif` and prediction endpoints. baseline training and scenario runs via the `haql-rs` binary; `haql_bin` / `haql_root` point at the engine. api-key protection when bound beyond localhost (`haql_api_key_server`). jinja2 dashboard with locally served assets and fastapi/uvicorn backend. dependencies: fastapi, uvicorn, jinja2, pyyaml, python-multipart. the reference `server.py` still validates a signed haql token (`haql_license` or `~/.haql/license.key`) on simulation endpoints and returns http 402 without one. the repository source is mit; review the readme before deploying. binds to 127.0.0.1 by default. set `haql_api_key_server` before exposing it on any other interface.">
+            <div class="lib-card__top"><h4>haql-copilot</h4><span class="lib-chip lib-chip--pending">PyPI queued</span></div>
+            <span class="lib-card__tag">Local-first well surveillance and what-if simulation dashboard.</span>
+            <span class="lib-card__sum">FastAPI dashboard around the haql PINN engine: train a baseline, run what-if rate scenarios and compare pressure and saturation results.</span>
+            <span class="lib-card__meta"><span>Python</span><span>v0.1.0</span><span>MIT</span></span>
+            <span class="lib-card__more">Explore library <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="lib-card" href="/libraries/haql-web/" data-cat="tooling" data-lang="python" data-search="haql-web haql-web no-code streamlit interface for the haql-rs reservoir engine. adjust rock, pressure and well controls in a local streamlit ui, run haql-rs and inspect pressure/saturation heatmaps and well results. interfaces &amp; data intelligence python python 3.9+ · streamlit · needs haql-rs 0.1.0 sidebar controls for rock, pressure, well rates/targets and grid resolution. 2d pressure and gas-saturation heatmaps with well locations. well results table for injector/producer pressures and saturation. expandable raw terminal output for debugging runs. subprocess integration with `haql-rs` via `haql_bin`; installs the `haql-web` console command. requires a compiled `haql-rs` (c++20) binary; the package itself is an interface, not a simulator. runs as a local streamlit app, not a hosted service or multi-user backend.">
+            <div class="lib-card__top"><h4>haql-web</h4><span class="lib-chip lib-chip--pending">PyPI queued</span></div>
+            <span class="lib-card__tag">No-code Streamlit interface for the haql-rs reservoir engine.</span>
+            <span class="lib-card__sum">Adjust rock, pressure and well controls in a local Streamlit UI, run haql-rs and inspect pressure/saturation heatmaps and well results.</span>
+            <span class="lib-card__meta"><span>Python</span><span>v0.1.0</span><span>MIT</span></span>
+            <span class="lib-card__more">Explore library <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="lib-card" href="/libraries/haql-insight/" data-cat="tooling" data-lang="python" data-search="haql-insight haql-insight terminal data-intelligence workbench for pipeline and field datasets. click cli and textual tui for profiling, anomaly detection, pattern discovery, correlation and forecasting on csv and parquet pipeline data. interfaces &amp; data intelligence python python 3.10+ · textual tui · click cli 0.2.0 commands for `analyze`, `detect` (isolation forest), `patterns` (frequent itemsets), `correlate` and `forecast`. reads csv, excel and parquet; uses duckdb and sqlite for local processing and caching. textual tui plus scriptable click cli (`haql insight ...`). optional local http, filesystem and memory integrations. python 3.10+; installs numpy, pandas, pyarrow, duckdb, scipy, textual and related dependencies. anomaly detection and forecasting are statistical aids, not causal or engineering guarantees. the github repository is `haql-lab/haql-insight`; the pypi package is `haql-insight`. the unified `haql` command also dispatches `haql rs` to a local haql-rs binary when one is installed.">
+            <div class="lib-card__top"><h4>haql-insight</h4><span class="lib-chip lib-chip--pending">PyPI queued</span></div>
+            <span class="lib-card__tag">Terminal data-intelligence workbench for pipeline and field datasets.</span>
+            <span class="lib-card__sum">Click CLI and Textual TUI for profiling, anomaly detection, pattern discovery, correlation and forecasting on CSV and Parquet pipeline data.</span>
+            <span class="lib-card__meta"><span>Python</span><span>v0.2.0</span><span>MIT</span></span>
+            <span class="lib-card__more">Explore library <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="lib-card" href="/libraries/haql-insight-cpp/" data-cat="tooling" data-lang="c++" data-search="haql-insight-cpp haql-insight-cpp c++17 command-line toolkit for classifying and querying sensitive pipeline data. data classification for pii and secrets, encrypted vault, dataframe query engine, sandboxing, redaction and audit logging in one c++17 binary. interfaces &amp; data intelligence c++ c++17 · cmake ≥ 3.20 · openssl 0.2.0 automatic sensitivity classification for pii, secrets and credentials. encrypted key-value vault (`vault set` / `vault get`). dataframe-style loading, filtering and export for csv, json and zstd. input sanitisation, file sandbox and egress monitoring. automatic redaction of sensitive patterns and severity-level audit logging; vendored cli11, nlohmann/json and fmt. openssl development headers are required when building from source; there are no prebuilt wheels on pypi. the c++ binary is also named `haql-insight`; the python `haql-insight` tui is a separate implementation in its own repository.">
+            <div class="lib-card__top"><h4>haql-insight-cpp</h4><span class="lib-chip lib-chip--pending">PyPI queued</span></div>
+            <span class="lib-card__tag">C++17 command-line toolkit for classifying and querying sensitive pipeline data.</span>
+            <span class="lib-card__sum">Data classification for PII and secrets, encrypted vault, DataFrame query engine, sandboxing, redaction and audit logging in one C++17 binary.</span>
+            <span class="lib-card__meta"><span>C++</span><span>v0.2.0</span><span>MIT</span></span>
+            <span class="lib-card__more">Explore library <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="lib-card" href="/libraries/haql-memory/" data-cat="tooling" data-lang="c++" data-search="haql-memory haql-memory header-only c++20 project memory and graph store. one self-contained header for projects, entities, relations, events and artifacts in a single json graph file, plus a small cli. interfaces &amp; data intelligence c++ c++20 · cmake ≥ 3.20 · header-only 0.1.0 domain model: `project`, `entity`, `relation`, `event`, `artifact`. single-header c++20 implementation with no external dependencies. json persistence to one file; `haql_memory` overrides `~/.haql/memory.json`. mutex-guarded writes, lazy project loading and explicit save. cli `haql-memory` for project, entity, relation, log, search and list commands. data lives in a single json file; use `haql_memory` to choose a project-specific path and back it up like any other file. include it from c++ with `#include &lt;haql/memory/memory.h&gt;`.">
+            <div class="lib-card__top"><h4>haql-memory</h4><span class="lib-chip lib-chip--pending">PyPI queued</span></div>
+            <span class="lib-card__tag">Header-only C++20 project memory and graph store.</span>
+            <span class="lib-card__sum">One self-contained header for projects, entities, relations, events and artifacts in a single JSON graph file, plus a small CLI.</span>
+            <span class="lib-card__meta"><span>C++</span><span>v0.1.0</span><span>MIT</span></span>
+            <span class="lib-card__more">Explore library <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </section>
+      </div>
+      <p class="lib-empty" id="lib-empty" hidden>No libraries match that search. Try a package name, file format or category — or <button type="button" class="btn--text" id="lib-clear">clear the search</button>.</p>
+    </div>
+  </section>
+
+  <section class="lib-sec lib-sec--alt" id="start">
+    <div class="wrap">
+      <div class="lib-sec__head">
+        <p class="kicker"><b>02</b> Quick start</p>
+        <h2>Install from PyPI, or build from source.</h2>
+        <p class="lede">Python packages publish wheels and source distributions. The four C++ packages publish source distributions only and compile during installation with CMake — no prebuilt Linux-only wheels.</p>
+      </div>
+      <div class="lib-start-grid">
+        <article class="lib-step"><span class="lib-step__no">01</span><h3>Python packages</h3><p>Install any package by name. Most use only the standard library; the reservoir, geophysics and insight tools pull their declared scientific dependencies automatically.</p></article>
+        <article class="lib-step"><span class="lib-step__no">02</span><h3>C++ packages</h3><p><code>haql-rs</code>, <code>haql-memory</code> and <code>haql-resopt</code> need CMake ≥ 3.20 and a C++20 compiler. <code>haql-insight-cpp</code> uses C++17 and also needs OpenSSL development headers.</p></article>
+        <article class="lib-step"><span class="lib-step__no">03</span><h3>From source</h3><p>Every repository is public under the haql-lab GitHub organisation. Clone, open an issue or send a pull request; the file tools have no build step and the C++ libraries configure with CMake.</p></article>
+      </div>
+      <div class="panel lib-start-panel">
+        <div class="panel__bar"><span class="dot"></span><span>install examples</span></div>
+        <pre class="panel__body"># Python packages (20)
+pip install haql-qc haql-units haql-coords haql-pvt haql-forecast
+
+# C++ packages (4) build from source during install
+pip install haql-rs haql-memory haql-resopt haql-insight-cpp
+
+# From source
+git clone https://github.com/haql-lab/haql-qc.git
+
+# Check what a package provides
+haql-qc --help · haql-coords --help · moho --help · haql-rs --help</pre>
+      </div>
+      <p class="fine lib-start-fine">Pending packages marked <span class="lib-chip lib-chip--pending">PyPI queued</span> are staged in the current rollout. Until a package appears on PyPI, install it from its GitHub repository. C++ build prerequisites are listed on each library page.</p>
+    </div>
+  </section>
+
+  <section class="lib-sec" id="principles">
+    <div class="wrap">
+      <div class="lib-sec__head">
+        <p class="kicker"><b>03</b> Principles</p>
+        <h2>What open source means here.</h2>
+        <p class="lede">These are working libraries extracted from field-data work, not demo repositories. The source is open; the scope limits are written down too.</p>
+      </div>
+      <div class="lib-principles">
+        <article class="lib-principle"><span class="lib-principle__no">01</span><h3>MIT, without gates on the source</h3><p>Every repository carries an MIT <code>LICENSE</code>. Use, modify and redistribute the code, including inside a commercial workflow.</p></article>
+        <article class="lib-principle"><span class="lib-principle__no">02</span><h3>Local-first and deterministic</h3><p>The file tools and simulators run on your machine. Inputs are read, outputs are new files; every audit report records the input SHA-256 and a stable rule ID.</p></article>
+        <article class="lib-principle"><span class="lib-principle__no">03</span><h3>Evidence over adjectives</h3><p>Validation notes name the dataset or benchmark and the limits. Where something is a research engine, a tank model or an empirical correlation, the page says so.</p></article>
+        <article class="lib-principle"><span class="lib-principle__no">04</span><h3>Source builds for C++</h3><p>The four C++ libraries ship as source on PyPI and compile with CMake. No prebuilt binary tied to one machine or distro — build flags and prerequisites are on each page.</p></article>
+        <article class="lib-principle"><span class="lib-principle__no">05</span><h3>Token code stays visible</h3><p>Some apps still contain signed-token checks (for example <code>haql-qc --require-license</code> or the <code>haql-copilot</code> server endpoints). The source is MIT and each page states what the code currently enforces.</p></article>
+        <article class="lib-principle"><span class="lib-principle__no">06</span><h3>No telemetry, no tracker</h3><p>These pages are static HTML on GitHub Pages, with no cookies, analytics or backend. Optional chat/provider features in individual apps use API keys you supply.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="lib-cta">
+    <div class="wrap lib-cta__in">
+      <div>
+        <p class="kicker"><b>04</b> Repository</p>
+        <h2>Read the code. Open an issue.</h2>
+        <p>All 24 repositories live under the <a href="https://github.com/haql-lab" rel="noopener">haql-lab GitHub organisation</a>. The commercial product guides and the open-source library catalogue share the same static site.</p>
+      </div>
+      <div class="cta">
+        <a class="btn btn--p" href="https://github.com/haql-lab" rel="noopener">Browse GitHub ↗</a>
+        <a class="btn btn--s" href="/docs/index.html">Product guides</a>
+        <a class="btn btn--s" href="/index.html">Haql Labs home</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="ftr lib-ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div class="ftr__brand">
+        <a class="brand" href="/libraries/" aria-label="Haql Labs open-source libraries">
+          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" focusable="false"><rect width="32" height="32" rx="7" fill="#4F9BFF"/><path fill="#0B1B33" d="M6.5 8.6 L10.5 7.75 L10.5 24.25 L6.5 23.4 Z"/><path fill="#0B1B33" d="M21.5 7.75 L25.5 8.6 L25.5 23.4 L21.5 24.25 Z"/><path d="M3.6 18.75 C 9.9 18.75, 11.4 15.6, 16 15.6 C 20.6 15.6, 22.1 12.9, 28.4 12.9" fill="none" stroke="#F6F4EE" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+          <span class="brand__word">haql<span class="brand__lab">Labs</span></span>
+        </a>
+        <p>24 MIT-licensed Python and C++ libraries for oil and gas data, reservoir engineering and subsurface workflows. Part of Haql Labs.</p>
+      </div>
+      <div class="ftr__col">
+        <h2>Catalogue</h2>
+        <ul>
+          <li><a href="/libraries/">All 24 libraries</a></li>
+          <li><a href="/libraries/#data-qc">Data QC &amp; compliance</a></li>
+          <li><a href="/libraries/#reservoir">Reservoir &amp; geoscience</a></li>
+          <li><a href="/libraries/#well-data">Well &amp; seismic data</a></li>
+          <li><a href="/libraries/#tooling">Interfaces &amp; data intelligence</a></li>
+        </ul>
+      </div>
+      <div class="ftr__col">
+        <h2>Popular</h2>
+        <ul>
+          <li><a href="/libraries/haql-qc/">haql-qc</a></li>
+          <li><a href="/libraries/haql-rs/">haql-rs</a></li>
+          <li><a href="/libraries/haql-units/">haql-units</a></li>
+          <li><a href="/libraries/haql-coords/">haql-coords</a></li>
+          <li><a href="/libraries/haql-moho/">haql-moho</a></li>
+        </ul>
+      </div>
+      <div class="ftr__col">
+        <h2>Haql Labs</h2>
+        <ul>
+          <li><a href="/index.html">Main site</a></li>
+          <li><a href="/docs/index.html">Product guides</a></li>
+          <li><a href="/downloads.html">Downloads</a></li>
+          <li><a href="https://github.com/haql-lab" rel="noopener">GitHub organisation</a></li>
+          <li><a href="mailto:kunleaz100@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftr__bottom">
+      <p>© <span id="yr">2026</span> Haql Labs. Libraries MIT-licensed. Some apps retain token checks; each library page says what the code currently does.</p>
+      <p>No cookies, no trackers, no analytics, no backend.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/libraries.js" defer></script>
+</body>
+</html>

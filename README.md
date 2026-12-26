@@ -40,6 +40,22 @@ One page per product:
 - `docs/qc/`, `docs/closeout/`, `docs/revenue/`, `docs/dataroom/`,
   `docs/45q/`, `docs/emission/`, `docs/rrc/`, `docs/units/`, `docs/coords/` —
   public guides for the corresponding products
+- `libraries/index.html` — searchable open-source library catalogue: 24
+  MIT-licensed Python and C++ libraries grouped into Data QC & compliance,
+  Reservoir & geoscience, Well & seismic data, and Interfaces & data
+  intelligence
+- `libraries/<slug>/index.html` — one page per library (package slug; `moho`
+  publishes as `haql-moho`, `resopt` as `haql-resopt`, `Haql-insight` as
+  `haql-insight`) with install commands, quick start, scope notes and links.
+  Pages show live/queued PyPI status and note where source retains optional
+  token checks.
+
+## Open-source library catalogue
+The `/libraries/` subsite is static HTML generated from the library repository
+metadata and READMEs. It shares the main site's CSS, JS, fonts and deployment;
+its own layer is `assets/css/libraries.css` and `assets/js/libraries.js`. No
+CDN, analytics, telemetry or backend is used. Regenerate the static pages
+when the PyPI rollout or library documentation changes.
 
 ## Photography
 The homepage uses self-hosted field photography under public-domain, CC0 and

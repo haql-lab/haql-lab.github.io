@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>haql-rs — Physics-informed neural-network reservoir simulator in one static C++ binary. | Haql Labs open-source libraries</title>
+<meta name="description" content="PINN reservoir engine for single-phase, black-oil two-phase and three-phase waterflood models, with ECLIPSE import and validation benchmarks.">
+<link rel="canonical" href="https://haql-lab.github.io/libraries/haql-rs/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haql Labs">
+<meta property="og:title" content="haql-rs — Physics-informed neural-network reservoir simulator in one static C++ binary. | Haql Labs open-source libraries">
+<meta property="og:description" content="PINN reservoir engine for single-phase, black-oil two-phase and three-phase waterflood models, with ECLIPSE import and validation benchmarks.">
+<meta property="og:url" content="https://haql-lab.github.io/libraries/haql-rs/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f2efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16140e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/docs.css">
+<link rel="stylesheet" href="/assets/css/libraries.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "haql-rs", "description": "PINN reservoir engine for single-phase, black-oil two-phase and three-phase waterflood models, with ECLIPSE import and validation benchmarks.", "version": "0.1.6", "programmingLanguage": "C++", "codeRepository": "https://github.com/haql-lab/haql-rs", "license": "https://opensource.org/license/mit", "author": {"@type": "Organization", "name": "Haql Labs"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="brand" href="/libraries/" aria-label="Haql Labs — open-source libraries">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" focusable="false"><rect width="32" height="32" rx="7" fill="#0B1B33"/><path fill="#F6F4EE" d="M6.5 8.6 L10.5 7.75 L10.5 24.25 L6.5 23.4 Z"/><path fill="#F6F4EE" d="M21.5 7.75 L25.5 8.6 L25.5 23.4 L21.5 24.25 Z"/><path d="M3.6 18.75 C 9.9 18.75, 11.4 15.6, 16 15.6 C 20.6 15.6, 22.1 12.9, 28.4 12.9" fill="none" stroke="#4F9BFF" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+      <span class="brand__word">haql<span class="brand__lab">Labs</span></span>
+      <span class="lib-brand-tag">open source</span>
+    </a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="nav" aria-label="Open-source libraries">
+      <a href="/libraries/">Catalogue</a>
+      <a href="/libraries/#start">Quick start</a>
+      <a href="/libraries/#principles">Principles</a>
+      <a href="/docs/index.html">Guides</a>
+      <a href="https://github.com/haql-lab" rel="noopener">GitHub</a>
+      <a class="nav__cta" href="/index.html">Haql Labs ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="doc-hero lib-detail-hero">
+    <div class="wrap">
+      <nav class="lib-crumb" aria-label="Breadcrumb">
+        <a href="/libraries/">Open-source libraries</a><span aria-hidden="true">/</span>
+        <a href="/libraries/#reservoir">Reservoir &amp; geoscience</a><span aria-hidden="true">/</span>
+        <span aria-current="page">haql-rs</span>
+      </nav>
+      <div class="lib-detail-top">
+        <div class="lib-detail-copy">
+          <p class="eyebrow">Reservoir &amp; geoscience · C++ library</p>
+          <h1>haql-rs</h1>
+          <p class="lede">Physics-informed neural-network reservoir simulator in one static C++ binary.</p>
+          <div class="doc-badges">
+            <span class="doc-badge doc-badge--ok">MIT license</span>
+            <span class="doc-badge doc-badge--accent">C++ · v0.1.6</span>
+            <span class="doc-badge lib-badge--pending">PyPI queued</span>
+            <span class="doc-badge">C++20 · CMake ≥ 3.20 · static binary</span>
+          </div>
+        </div>
+        <dl class="lib-facts">
+          <div><dt>Package</dt><dd><code>haql-rs</code></dd></div>
+          <div><dt>Repository</dt><dd><a href="https://github.com/haql-lab/haql-rs" rel="noopener">haql-lab/haql-rs</a></dd></div>
+          <div><dt>Language</dt><dd>C++</dd></div>
+          <div><dt>Version</dt><dd>0.1.6</dd></div>
+          <div><dt>Runtime</dt><dd>C++20 · CMake ≥ 3.20 · static binary</dd></div>
+          <div><dt>PyPI</dt><dd><span class="lib-pending-text">Rollout pending</span></dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap doc-layout lib-detail-layout">
+    <aside class="doc-side" aria-label="On this page and related libraries">
+      <span class="doc-side__label">On this page</span>
+      <a href="#overview">Overview</a>
+      <a href="#features">What it does</a>
+      <a href="#install">Install</a>
+      <a href="#quickstart">Quick start</a>
+      <a href="#notes">Good to know</a>
+      <a href="#links">Links</a>
+      <a href="#related">Related</a>
+      <hr>
+      <span class="doc-side__label">Reservoir &amp; geoscience</span>
+          <span class="lib-side-current" aria-current="page">haql-rs</span>
+          <a href="/libraries/haql-pyres/">haql-pyres</a>
+          <a href="/libraries/haql-pvt/">haql-pvt</a>
+          <a href="/libraries/haql-pipesim/">haql-pipesim</a>
+          <a href="/libraries/haql-forecast/">haql-forecast</a>
+          <a href="/libraries/haql-history-match/">haql-history-match</a>
+          <a href="/libraries/haql-resopt/">haql-resopt</a>
+          <a href="/libraries/haql-moho/">haql-moho</a>
+      <hr>
+      <a href="/libraries/">← All libraries</a>
+      <a href="/index.html">Haql Labs ↗</a>
+    </aside>
+
+    <article class="doc-main lib-doc">
+      <p class="doc-meta">Open-source library · C++ · v0.1.6 · MIT · <a href="https://github.com/haql-lab/haql-rs" rel="noopener">GitHub</a></p>
+
+      <section id="overview">
+        <h2>Overview</h2>
+        <p>haql-rs is a self-contained C++20 reservoir simulator. It models single-phase flow, two-phase black-oil and three-phase waterflood cases with a physics-informed neural network, a branched MLP and Adam optimiser — no ML framework, no Python runtime and no GPU required.</p>
+        <p>PINN reservoir engine for single-phase, black-oil two-phase and three-phase waterflood models, with ECLIPSE import and validation benchmarks.</p>
+      </section>
+
+      <section id="features">
+        <h2>What it does</h2>
+        <ul class="lib-features">
+          <li>Single-phase, two-phase black-oil and three-phase waterflood physics.</li>
+          <li>Custom autograd tape, branched MLP, tanh activations and Adam optimiser written from scratch.</li>
+          <li>One static binary on one CPU thread, fully offline; no external ML libraries.</li>
+          <li>CLI commands for the interactive assistant, training, point prediction, validation and status.</li>
+          <li>ECLIPSE deck import, CSV export and configurable well, rock and fluid settings.</li>
+        </ul>
+      </section>
+
+      <section id="install">
+        <h2>Install</h2>
+        <div class="doc-callout doc-callout--warn"><p><strong>PyPI status:</strong> <code>haql-rs</code> v0.1.6 is queued in the current rollout. Until it appears on PyPI, install from the <a href="https://github.com/haql-lab/haql-rs" rel="noopener">GitHub repository</a>.</p></div>
+        <div class="panel lib-install-panel">
+          <div class="panel__bar"><span class="dot"></span><span>install — haql-rs</span></div>
+          <pre class="panel__body">pip install haql-rs
+# builds from source with scikit-build-core; needs CMake &gt;= 3.20
+# and a C++20 compiler
+
+# or from source:
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j&quot;$(nproc)&quot;</pre>
+        </div>
+        <p>Source distribution only on PyPI; pip compiles the binary during installation.</p>
+      </section>
+
+      <section id="quickstart">
+        <h2>Quick start</h2>
+        <div class="panel lib-quick-panel">
+          <div class="panel__bar"><span class="dot"></span><span>shell — run, validate, predict</span></div>
+          <pre class="panel__body">haql-rs run -e 50 -n 800 -q
+haql-rs validate -q
+haql-rs predict --x 0.5 --y 0.5 --t 100 --dim
+haql-rs status</pre>
+        </div>
+      </section>
+
+      <section id="notes">
+        <h2>Good to know</h2>
+        <ul class="lib-notes">
+          <li>Research engine: the Haql Labs assurance guide separates independent delivered-run assurance from the optional in-house engine, which is labelled R&amp;D. Check the current validation scope before relying on it for a project decision.</li>
+          <li>The optional <code>haql-rs chat</code> command needs <code>HAQL_API_KEY</code>; simulation commands run locally. Optional license-key management commands remain in the CLI.</li>
+        </ul>
+      </section>
+
+      <section id="links">
+        <h2>Links</h2>
+        <div class="lib-linkgrid">
+          <a class="lib-linkcard" href="https://github.com/haql-lab/haql-rs" rel="noopener"><b>GitHub repository</b><span class="lib-linkcard__title">haql-lab/haql-rs</span><span class="lib-linkcard__sub">Source, issues and README</span></a>
+          <div class="lib-linkcard lib-linkcard--muted"><b>PyPI package</b><span class="lib-linkcard__title">haql-rs · queued</span><span class="lib-linkcard__sub">Version 0.1.6 staged for rollout</span></div>
+          <a class="lib-linkcard" href="/docs/engine/technical-reference.html"><b>Guide</b><span class="lib-linkcard__title">Engine technical reference</span><span class="lib-linkcard__sub">Plain-language walkthrough on haql-lab.github.io</span></a>
+          <a class="lib-linkcard" href="https://github.com/haql-lab/haql-rs#readme" rel="noopener"><b>README</b><span class="lib-linkcard__title">haql-rs README</span><span class="lib-linkcard__sub">Full reference and examples on GitHub</span></a>
+        </div>
+      </section>
+
+      <section id="related">
+        <h2>Related libraries</h2>
+        <div class="doc-grid lib-related-grid">
+          <a class="doc-card doc-card--link" href="/libraries/haql-pyres/"><span class="doc-card__tag">Reservoir &amp; geoscience · Python</span><h3>haql-pyres</h3><p>Havlena-Odeh material balance, four analytical aquifer models, CO₂/H₂ storage estimates and Plotly charts for tank-style reservoir analysis.</p><span class="doc-card__more">Explore library →</span></a>
+          <a class="doc-card doc-card--link" href="/libraries/haql-pvt/"><span class="doc-card__tag">Reservoir &amp; geoscience · Python</span><h3>haql-pvt</h3><p>Standing, Vasquez-Beggs, Beggs-Robinson, Papay and Lee-Gonzalez-Eakin correlations for oil, gas and water properties.</p><span class="doc-card__more">Explore library →</span></a>
+        </div>
+      </section>
+
+      <nav class="doc-pager" aria-label="Previous and next library">
+        <a href="/libraries/haql-dataroom/"><span aria-hidden="true">←</span> haql-dataroom</a>
+        <a href="/libraries/haql-pyres/">haql-pyres <span aria-hidden="true">→</span></a>
+      </nav>
+    </article>
+  </div>
+</main>
+<footer class="ftr lib-ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div class="ftr__brand">
+        <a class="brand" href="/libraries/" aria-label="Haql Labs open-source libraries">
+          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" focusable="false"><rect width="32" height="32" rx="7" fill="#4F9BFF"/><path fill="#0B1B33" d="M6.5 8.6 L10.5 7.75 L10.5 24.25 L6.5 23.4 Z"/><path fill="#0B1B33" d="M21.5 7.75 L25.5 8.6 L25.5 23.4 L21.5 24.25 Z"/><path d="M3.6 18.75 C 9.9 18.75, 11.4 15.6, 16 15.6 C 20.6 15.6, 22.1 12.9, 28.4 12.9" fill="none" stroke="#F6F4EE" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+          <span class="brand__word">haql<span class="brand__lab">Labs</span></span>
+        </a>
+        <p>24 MIT-licensed Python and C++ libraries for oil and gas data, reservoir engineering and subsurface workflows. Part of Haql Labs.</p>
+      </div>
+      <div class="ftr__col">
+        <h2>Catalogue</h2>
+        <ul>
+          <li><a href="/libraries/">All 24 libraries</a></li>
+          <li><a href="/libraries/#data-qc">Data QC &amp; compliance</a></li>
+          <li><a href="/libraries/#reservoir">Reservoir &amp; geoscience</a></li>
+          <li><a href="/libraries/#well-data">Well &amp; seismic data</a></li>
+          <li><a href="/libraries/#tooling">Interfaces &amp; data intelligence</a></li>
+        </ul>
+      </div>
+      <div class="ftr__col">
+        <h2>Popular</h2>
+        <ul>
+          <li><a href="/libraries/haql-qc/">haql-qc</a></li>
+          <li><a href="/libraries/haql-rs/">haql-rs</a></li>
+          <li><a href="/libraries/haql-units/">haql-units</a></li>
+          <li><a href="/libraries/haql-coords/">haql-coords</a></li>
+          <li><a href="/libraries/haql-moho/">haql-moho</a></li>
+        </ul>
+      </div>
+      <div class="ftr__col">
+        <h2>Haql Labs</h2>
+        <ul>
+          <li><a href="/index.html">Main site</a></li>
+          <li><a href="/docs/index.html">Product guides</a></li>
+          <li><a href="/downloads.html">Downloads</a></li>
+          <li><a href="https://github.com/haql-lab" rel="noopener">GitHub organisation</a></li>
+          <li><a href="mailto:kunleaz100@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftr__bottom">
+      <p>© <span id="yr">2026</span> Haql Labs. Libraries MIT-licensed. Some apps retain token checks; each library page says what the code currently does.</p>
+      <p>No cookies, no trackers, no analytics, no backend.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/libraries.js" defer></script>
+</body>
+</html>

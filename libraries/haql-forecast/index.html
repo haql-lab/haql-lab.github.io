@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>haql-forecast — Decline-curve analysis with Arps and Duong models. | Haql Labs open-source libraries</title>
+<meta name="description" content="Fit Arps (exponential, hyperbolic, harmonic) and Duong decline models to monthly production and estimate EUR from the CLI or Python.">
+<link rel="canonical" href="https://haql-lab.github.io/libraries/haql-forecast/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haql Labs">
+<meta property="og:title" content="haql-forecast — Decline-curve analysis with Arps and Duong models. | Haql Labs open-source libraries">
+<meta property="og:description" content="Fit Arps (exponential, hyperbolic, harmonic) and Duong decline models to monthly production and estimate EUR from the CLI or Python.">
+<meta property="og:url" content="https://haql-lab.github.io/libraries/haql-forecast/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f2efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16140e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/docs.css">
+<link rel="stylesheet" href="/assets/css/libraries.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "haql-forecast", "description": "Fit Arps (exponential, hyperbolic, harmonic) and Duong decline models to monthly production and estimate EUR from the CLI or Python.", "version": "0.1.0", "programmingLanguage": "Python", "codeRepository": "https://github.com/haql-lab/haql-forecast", "license": "https://opensource.org/license/mit", "author": {"@type": "Organization", "name": "Haql Labs"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="brand" href="/libraries/" aria-label="Haql Labs — open-source libraries">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" focusable="false"><rect width="32" height="32" rx="7" fill="#0B1B33"/><path fill="#F6F4EE" d="M6.5 8.6 L10.5 7.75 L10.5 24.25 L6.5 23.4 Z"/><path fill="#F6F4EE" d="M21.5 7.75 L25.5 8.6 L25.5 23.4 L21.5 24.25 Z"/><path d="M3.6 18.75 C 9.9 18.75, 11.4 15.6, 16 15.6 C 20.6 15.6, 22.1 12.9, 28.4 12.9" fill="none" stroke="#4F9BFF" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+      <span class="brand__word">haql<span class="brand__lab">Labs</span></span>
+      <span class="lib-brand-tag">open source</span>
+    </a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="nav" aria-label="Open-source libraries">
+      <a href="/libraries/">Catalogue</a>
+      <a href="/libraries/#start">Quick start</a>
+      <a href="/libraries/#principles">Principles</a>
+      <a href="/docs/index.html">Guides</a>
+      <a href="https://github.com/haql-lab" rel="noopener">GitHub</a>
+      <a class="nav__cta" href="/index.html">Haql Labs ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="doc-hero lib-detail-hero">
+    <div class="wrap">
+      <nav class="lib-crumb" aria-label="Breadcrumb">
+        <a href="/libraries/">Open-source libraries</a><span aria-hidden="true">/</span>
+        <a href="/libraries/#reservoir">Reservoir &amp; geoscience</a><span aria-hidden="true">/</span>
+        <span aria-current="page">haql-forecast</span>
+      </nav>
+      <div class="lib-detail-top">
+        <div class="lib-detail-copy">
+          <p class="eyebrow">Reservoir &amp; geoscience · Python library</p>
+          <h1>haql-forecast</h1>
+          <p class="lede">Decline-curve analysis with Arps and Duong models.</p>
+          <div class="doc-badges">
+            <span class="doc-badge doc-badge--ok">MIT license</span>
+            <span class="doc-badge doc-badge--accent">Python · v0.1.0</span>
+            <span class="doc-badge doc-badge--ok">PyPI live</span>
+            <span class="doc-badge">Python 3.9+ · standard library</span>
+          </div>
+        </div>
+        <dl class="lib-facts">
+          <div><dt>Package</dt><dd><code>haql-forecast</code></dd></div>
+          <div><dt>Repository</dt><dd><a href="https://github.com/haql-lab/haql-forecast" rel="noopener">haql-lab/haql-forecast</a></dd></div>
+          <div><dt>Language</dt><dd>Python</dd></div>
+          <div><dt>Version</dt><dd>0.1.0</dd></div>
+          <div><dt>Runtime</dt><dd>Python 3.9+ · standard library</dd></div>
+          <div><dt>PyPI</dt><dd><a href="https://pypi.org/project/haql-forecast/" rel="noopener">PyPI · live</a></dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap doc-layout lib-detail-layout">
+    <aside class="doc-side" aria-label="On this page and related libraries">
+      <span class="doc-side__label">On this page</span>
+      <a href="#overview">Overview</a>
+      <a href="#features">What it does</a>
+      <a href="#install">Install</a>
+      <a href="#quickstart">Quick start</a>
+      <a href="#notes">Good to know</a>
+      <a href="#links">Links</a>
+      <a href="#related">Related</a>
+      <hr>
+      <span class="doc-side__label">Reservoir &amp; geoscience</span>
+          <a href="/libraries/haql-rs/">haql-rs</a>
+          <a href="/libraries/haql-pyres/">haql-pyres</a>
+          <a href="/libraries/haql-pvt/">haql-pvt</a>
+          <a href="/libraries/haql-pipesim/">haql-pipesim</a>
+          <span class="lib-side-current" aria-current="page">haql-forecast</span>
+          <a href="/libraries/haql-history-match/">haql-history-match</a>
+          <a href="/libraries/haql-resopt/">haql-resopt</a>
+          <a href="/libraries/haql-moho/">haql-moho</a>
+      <hr>
+      <a href="/libraries/">← All libraries</a>
+      <a href="/index.html">Haql Labs ↗</a>
+    </aside>
+
+    <article class="doc-main lib-doc">
+      <p class="doc-meta">Open-source library · Python · v0.1.0 · MIT · <a href="https://github.com/haql-lab/haql-forecast" rel="noopener">GitHub</a></p>
+
+      <section id="overview">
+        <h2>Overview</h2>
+        <p>haql-forecast fits Arps exponential, hyperbolic and harmonic decline models plus the Duong model for unconventional wells to time-series production data. It reports model parameters, effective decline and estimated ultimate recovery (EUR).</p>
+        <p>Fit Arps (exponential, hyperbolic, harmonic) and Duong decline models to monthly production and estimate EUR from the CLI or Python.</p>
+      </section>
+
+      <section id="features">
+        <h2>What it does</h2>
+        <ul class="lib-features">
+          <li>Arps exponential, hyperbolic and harmonic models.</li>
+          <li>Duong model for shale and tight wells.</li>
+          <li>EUR and effective decline estimates.</li>
+          <li>CLI with model selection and CSV export (<code>-m arps|duong|all</code>, <code>-o</code>).</li>
+          <li>Python API (<code>fit_arps</code>, <code>fit_duong</code>) returning fitted parameters and EUR.</li>
+        </ul>
+      </section>
+
+      <section id="install">
+        <h2>Install</h2>
+        <div class="doc-callout doc-callout--ok"><p><strong>Published on PyPI:</strong> <code>haql-forecast</code> v0.1.0 is live at <a href="https://pypi.org/project/haql-forecast/" rel="noopener">pypi.org/project/haql-forecast/</a>.</p></div>
+        <div class="panel lib-install-panel">
+          <div class="panel__bar"><span class="dot"></span><span>install — haql-forecast</span></div>
+          <pre class="panel__body">pip install haql-forecast</pre>
+        </div>
+        <p>Python 3.9+. No third-party dependencies.</p>
+      </section>
+
+      <section id="quickstart">
+        <h2>Quick start</h2>
+        <div class="panel lib-quick-panel">
+          <div class="panel__bar"><span class="dot"></span><span>shell / python — fit and export</span></div>
+          <pre class="panel__body"># CLI: CSV with time (months) and rate columns
+haql-forecast production.csv --model all -o forecast.csv
+
+# Python
+from haql_forecast import fit_arps, fit_duong
+arps = fit_arps(rate, time, b=0.4)
+print(arps.EUR, arps.D_eff)
+duong = fit_duong(rate, time)</pre>
+        </div>
+      </section>
+
+      <section id="notes">
+        <h2>Good to know</h2>
+        <ul class="lib-notes">
+          <li>Decline curves extrapolate observed trends; they are not a physics-based reservoir forecast. Choose the model to match the well&#x27;s flow regime.</li>
+          <li>The repository&#x27;s Python usage script passes against the packaged code.</li>
+        </ul>
+      </section>
+
+      <section id="links">
+        <h2>Links</h2>
+        <div class="lib-linkgrid">
+          <a class="lib-linkcard" href="https://github.com/haql-lab/haql-forecast" rel="noopener"><b>GitHub repository</b><span class="lib-linkcard__title">haql-lab/haql-forecast</span><span class="lib-linkcard__sub">Source, issues and README</span></a>
+          <a class="lib-linkcard" href="https://pypi.org/project/haql-forecast/" rel="noopener"><b>PyPI package</b><span class="lib-linkcard__title">haql-forecast</span><span class="lib-linkcard__sub">Version 0.1.0</span></a>
+          <a class="lib-linkcard" href="https://github.com/haql-lab/haql-forecast#readme" rel="noopener"><b>README</b><span class="lib-linkcard__title">haql-forecast README</span><span class="lib-linkcard__sub">Full reference and examples on GitHub</span></a>
+        </div>
+      </section>
+
+      <section id="related">
+        <h2>Related libraries</h2>
+        <div class="doc-grid lib-related-grid">
+          <a class="doc-card doc-card--link" href="/libraries/haql-history-match/"><span class="doc-card__tag">Reservoir &amp; geoscience · Python</span><h3>haql-history-match</h3><p>Search porosity, permeability and initial pressure against observed pressures and saturation with PSO or brute-force grids, writing ranked fits to CSV.</p><span class="doc-card__more">Explore library →</span></a>
+          <a class="doc-card doc-card--link" href="/libraries/haql-resopt/"><span class="doc-card__tag">Reservoir &amp; geoscience · C++</span><h3>haql-resopt</h3><p>PSO, genetic and gradient optimisation for well placement, rate allocation and BHP control with NPV and recovery objectives.</p><span class="doc-card__more">Explore library →</span></a>
+        </div>
+      </section>
+
+      <nav class="doc-pager" aria-label="Previous and next library">
+        <a href="/libraries/haql-pipesim/"><span aria-hidden="true">←</span> haql-pipesim</a>
+        <a href="/libraries/haql-history-match/">haql-history-match <span aria-hidden="true">→</span></a>
+      </nav>
+    </article>
+  </div>
+</main>
+<footer class="ftr lib-ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div class="ftr__brand">
+        <a class="brand" href="/libraries/" aria-label="Haql Labs open-source libraries">
+          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" focusable="false"><rect width="32" height="32" rx="7" fill="#4F9BFF"/><path fill="#0B1B33" d="M6.5 8.6 L10.5 7.75 L10.5 24.25 L6.5 23.4 Z"/><path fill="#0B1B33" d="M21.5 7.75 L25.5 8.6 L25.5 23.4 L21.5 24.25 Z"/><path d="M3.6 18.75 C 9.9 18.75, 11.4 15.6, 16 15.6 C 20.6 15.6, 22.1 12.9, 28.4 12.9" fill="none" stroke="#F6F4EE" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+          <span class="brand__word">haql<span class="brand__lab">Labs</span></span>
+        </a>
+        <p>24 MIT-licensed Python and C++ libraries for oil and gas data, reservoir engineering and subsurface workflows. Part of Haql Labs.</p>
+      </div>
+      <div class="ftr__col">
+        <h2>Catalogue</h2>
+        <ul>
+          <li><a href="/libraries/">All 24 libraries</a></li>
+          <li><a href="/libraries/#data-qc">Data QC &amp; compliance</a></li>
+          <li><a href="/libraries/#reservoir">Reservoir &amp; geoscience</a></li>
+          <li><a href="/libraries/#well-data">Well &amp; seismic data</a></li>
+          <li><a href="/libraries/#tooling">Interfaces &amp; data intelligence</a></li>
+        </ul>
+      </div>
+      <div class="ftr__col">
+        <h2>Popular</h2>
+        <ul>
+          <li><a href="/libraries/haql-qc/">haql-qc</a></li>
+          <li><a href="/libraries/haql-rs/">haql-rs</a></li>
+          <li><a href="/libraries/haql-units/">haql-units</a></li>
+          <li><a href="/libraries/haql-coords/">haql-coords</a></li>
+          <li><a href="/libraries/haql-moho/">haql-moho</a></li>
+        </ul>
+      </div>
+      <div class="ftr__col">
+        <h2>Haql Labs</h2>
+        <ul>
+          <li><a href="/index.html">Main site</a></li>
+          <li><a href="/docs/index.html">Product guides</a></li>
+          <li><a href="/downloads.html">Downloads</a></li>
+          <li><a href="https://github.com/haql-lab" rel="noopener">GitHub organisation</a></li>
+          <li><a href="mailto:kunleaz100@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftr__bottom">
+      <p>© <span id="yr">2026</span> Haql Labs. Libraries MIT-licensed. Some apps retain token checks; each library page says what the code currently does.</p>
+      <p>No cookies, no trackers, no analytics, no backend.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/libraries.js" defer></script>
+</body>
+</html>
