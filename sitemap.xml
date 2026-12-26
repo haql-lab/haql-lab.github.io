@@ -156,36 +156,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://haql-lab.github.io/libraries/haql-qc/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://haql-lab.github.io/libraries/haql-closeout/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://haql-lab.github.io/libraries/haql-45q/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://haql-lab.github.io/libraries/haql-emission/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://haql-lab.github.io/libraries/haql-rrc/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://haql-lab.github.io/libraries/haql-dataroom/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://haql-lab.github.io/libraries/haql-rs/</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
@@ -247,11 +217,6 @@
   </url>
   <url>
     <loc>https://haql-lab.github.io/libraries/haql-wireline/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://haql-lab.github.io/libraries/haql-copilot/</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>

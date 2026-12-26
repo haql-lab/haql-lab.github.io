@@ -42,10 +42,11 @@ One page per product:
 - `docs/qc/`, `docs/closeout/`, `docs/revenue/`, `docs/dataroom/`,
   `docs/45q/`, `docs/emission/`, `docs/rrc/`, `docs/units/`, `docs/coords/` —
   public guides for the corresponding products
-- `libraries/index.html` — searchable open-source library catalogue: 24
-  MIT-licensed Python and C++ libraries grouped into Data QC & compliance,
-  Reservoir & geoscience, Well & seismic data, and Interfaces & data
-  intelligence
+- `libraries/index.html` — searchable open-source library catalogue: 17
+  MIT-licensed Python and C++ libraries grouped into Reservoir & geoscience,
+  Well & seismic data, and Interfaces & data intelligence. Commercial
+  subscription tools (haql-qc, haql-closeout, haql-45q, haql-emission,
+  haql-rrc, haql-dataroom, haql-copilot) are deliberately excluded
 - `libraries/<slug>/index.html` — one page per library (package slug; `moho`
   publishes as `haql-moho`, `resopt` as `haql-resopt`, `Haql-insight` as
   `haql-insight`) with install commands, quick start, scope notes and links.
